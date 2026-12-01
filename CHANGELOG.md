@@ -10,6 +10,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 - New project `tidningsrundan` (26 projects): five curated text modules in `src/content/project-modules.json` — Overview, How the route is made, The app, Development journal and Roadmap — written from the private project's README and working notes. No repository link, source module or code; `project-repositories.json` records it as `needs-repository` with a documentation-only note. Nine topic keywords in `src/lib/project-topics.ts`. No portal artwork yet.
 - Left out on purpose: route data, mailbox positions, maps and the names of private people.
 
+### Fixed — CI and daily publish with screenshots outside Git (2026-12-01)
+- `tests/project-modules.test.mjs` required every gallery image to exist under `public/`; since screenshots moved to server media on 2026-11-25 they are not in a checkout, so `Test and build` and every `Daily publish` run from 2026-11-25 to 2026-12-01 failed and nothing was published. `/screenshots/` images now count as present when `src/content/server-media.json` lists them, as `npm run content:check` already did.
+- Verification: in a fresh clone without `public/screenshots/`, `npm run test:grid` (239 passed) and `npm run build` passed. Claude Code (Claude Opus 5.5).
+
 ### Fixed — Project pages without portal artwork (2026-12-01)
 - `src/pages/projects/[project]/index.astro` showed a broken image and put `…/undefined` into the structured data for a project without `portalArtwork`; both are now left out in that case.
 - Verification: `npm run content:check`, `npm run test:grid` (239 passed) and `npm run build` (323 pages) passed; the project page and journal page were checked in headless Chrome. Claude Code (Claude Opus 5.5).

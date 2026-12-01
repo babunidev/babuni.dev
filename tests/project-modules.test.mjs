@@ -5,16 +5,20 @@ import {selectModules,moduleHasContent,moduleRevealPlan,MODULE_OFFSETS,safeEmbed
 import {moduleVacancies,occupiedCell,restingCell} from '../src/lib/bloom-geometry.ts';
 import {sourceCell,seededRandom} from '../src/lib/grid-shifts.ts';
 import {shiftAvoidsBloom} from '../src/lib/grid-focus.ts';
+import {readManifest} from '../scripts/server-media.mjs';
 const catalog=JSON.parse(readFileSync(new URL('../src/content/project-modules.json',import.meta.url)));
 const resolve=m=>({...m,body:m.document?readFileSync(new URL('../'+m.document,import.meta.url),'utf8'):m.body});
 const fixture=Array.from({length:12},(_,i)=>({id:'example-'+i,type:'text',title:'Example '+i,preview:'Preview '+i,body:'Body '+i}));
 const shortFixture=fixture.slice(0,5);
+// Screenshots are server media, not in Git: listed in the manifest instead of present in public/.
+const serverMedia=readManifest();
+const published=src=>src.startsWith('/screenshots/')?Boolean(serverMedia[src]):existsSync(new URL('../public'+src,import.meta.url));
 test('current catalog maintains unique module IDs and existing local media assets',()=>{
  for(const [projectId,raw] of Object.entries(catalog)){
   const modules=raw.map(resolve);
   assert.equal(new Set(modules.map(m=>m.id)).size,modules.length,projectId);
   for(const m of modules){
-   for(const image of m.images??[])assert.ok(existsSync(new URL('../public'+image.src,import.meta.url)),projectId);
+   for(const image of m.images??[])assert.ok(published(image.src),projectId+': '+image.src);
    for(const src of videosForModule(m).flatMap(video=>[video.src,video.poster]).filter(Boolean))assert.ok(existsSync(new URL('../public'+src,import.meta.url)),projectId);
   }
  }
