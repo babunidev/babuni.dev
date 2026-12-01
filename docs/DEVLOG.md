@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-01 — Tidningsrundan, without the code
+
+The newspaper round got its own route planner and Android app over one week, and it was too much fun to leave off the portfolio. I asked for the documentation only: no GitHub link and no code, because the route data holds the mailbox positions of real households. Claude Code (Claude Opus 5.5) wrote five text modules from the project's README and working notes, kept place names to the villages and left out people's names, maps and route data. A project without portal artwork showed a broken image on its page, so the AI made the page skip the image in that case. Content check, 239 tests and the build passed; the pages were checked in headless Chrome, not yet on my phone. The portal artwork is still to come.
+
 ## 2026-11-25 — No screenshots in Git
 
 After seeing the numbers I decided against keeping screenshots on GitHub at all, in every project: GitHub is for the software and the images that belong to it. Visitors load the pictures from my server anyway, so the screenshots now live in a media folder there, outside the site's release folders, and GitHub only keeps a list of them with a checksum for each. Claude Code (Claude Opus 5.5) moved the Button Game set and the 67 older verification screenshots there, and wrote the upload script. Its first idea needed a server setup step with my password; I asked why other projects publish with the existing deploy key alone, and Claude replaced that step with a link inside each release, so everything runs with the same key. Analubia stays off the website until I have decided how publicly I can work on it.

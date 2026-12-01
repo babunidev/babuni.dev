@@ -16,6 +16,17 @@ export const projectKeywordPools:Readonly<Record<string,readonly string[]>>=Obje
     "Target portrait",
     "Lua"
   ],
+  "tidningsrundan": [
+    "Route optimization",
+    "Magazine delivery",
+    "Left side only",
+    "Turn-by-turn navigation",
+    "Android app",
+    "OpenStreetMap",
+    "Mailbox recording",
+    "Stallarholmen",
+    "Selaön"
+  ],
   "eldgrim": [
     "Character project",
     "Amberhearth",

@@ -6,6 +6,14 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Tidningsrundan, a documentation-only project (2026-12-01)
+- New project `tidningsrundan` (26 projects): five curated text modules in `src/content/project-modules.json` — Overview, How the route is made, The app, Development journal and Roadmap — written from the private project's README and working notes. No repository link, source module or code; `project-repositories.json` records it as `needs-repository` with a documentation-only note. Nine topic keywords in `src/lib/project-topics.ts`. No portal artwork yet.
+- Left out on purpose: route data, mailbox positions, maps and the names of private people.
+
+### Fixed — Project pages without portal artwork (2026-12-01)
+- `src/pages/projects/[project]/index.astro` showed a broken image and put `…/undefined` into the structured data for a project without `portalArtwork`; both are now left out in that case.
+- Verification: `npm run content:check`, `npm run test:grid` (239 passed) and `npm run build` (323 pages) passed; the project page and journal page were checked in headless Chrome. Claude Code (Claude Opus 5.5).
+
 ### Added — BABUNI.DEV screenshots (2026-11-25)
 - 171 BABUNI.DEV screenshots from 13–25 November 2026 on the server media folder. 47 of them were added to the *Visual history* gallery (now 115 images), to 14 entries of `docs/DEVLOG.md` and to a new dated section of `docs/VISUAL_DOCUMENTATION.md`.
 - With this, every screenshot folder except Analubia (on hold) is published: 1,695 files (81 MB) listed in `src/content/server-media.json`.

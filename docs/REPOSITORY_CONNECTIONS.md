@@ -37,6 +37,7 @@ The checked-in catalog has **25 project IDs**: **22 connected mappings**, **2 ne
 
 - Local AI (local-ai-workstation)
 - babuni.musik (mighty-morkah)
+- Tidningsrundan (tidningsrundan) — documentation only by Babuni's decision (2026-12-01); the code stays private
 
 These mappings are marked `needs-repository` in the current catalog. This is not proof that a suitable repository cannot exist under another name or account. Connecting a source requires a deliberate mapping change and public-source review.
 

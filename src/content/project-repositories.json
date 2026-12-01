@@ -178,5 +178,9 @@
       "templates",
       "assets"
     ]
+  },
+  "tidningsrundan": {
+    "status": "needs-repository",
+    "note": "Documentation only, by Babuni's decision on 2026-12-01: the project's code and route data stay private (they contain household mailbox positions) and no repository is linked. Curated text modules in project-modules.json."
   }
 }

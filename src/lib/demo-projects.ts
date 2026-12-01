@@ -3,7 +3,8 @@
  * (53 initial candidates, 2026-10-26; 42 retained after GuildChatBridge restoration on 2026-11-01;
  * public repositories added on 2026-11-10 with AI-drafted summaries; the talent atlas
  * was withdrawn by Babuni the same day; on 2026-11-19 Babuni merged 21 finished
- * 1.12/3.3.5 addons into the single Classic WoW Addons project, see merged-projects.ts).
+ * 1.12/3.3.5 addons into the single Classic WoW Addons project, see merged-projects.ts;
+ * on 2026-12-01 Babuni added Tidningsrundan as a documentation-only project).
  * Removed duplicates and non-projects are documented in the source inventory.
  * Remaining provisional entries still need review. This is a data snapshot:
  * revisit/verify the source before promoting an entry to real portfolio content.
@@ -19,7 +20,7 @@ export interface DemoProject {
   /** Optional public URL for artwork clipped by the shared circular portal. */
   portalArtwork?: string;
 }
-export const DEMO_PROJECT_COUNT=25;
+export const DEMO_PROJECT_COUNT=26;
 export const demoProjects:readonly DemoProject[]=[
   {
     "id": "babuni-dev",
@@ -220,5 +221,12 @@ export const demoProjects:readonly DemoProject[]=[
     "shortSummary": "Character and narrative project for Eldgrim, who initiated the Amberhearth fellowship, with a guild-chat recorder and a proposed local agent.",
     "evidence": "repo",
     "tint": "#c98a4b"
+  },
+  {
+    "id": "tidningsrundan",
+    "name": "Tidningsrundan",
+    "shortSummary": "Left-side-only navigation for a monthly magazine round in Stallarholmen and on Selaön, built from mailboxes recorded on real drives.",
+    "evidence": "human-confirmed",
+    "tint": "#3f9a7f"
   }
 ];
