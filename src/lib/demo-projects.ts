@@ -224,6 +224,7 @@ export const demoProjects:readonly DemoProject[]=[
   },
   {
     "id": "tidningsrundan",
+    "portalArtwork": "/portal-content/Tidningsrundan.webp",
     "name": "Tidningsrundan",
     "shortSummary": "Left-side-only navigation for a monthly magazine round in Stallarholmen and on Selaön, built from mailboxes recorded on real drives.",
     "evidence": "human-confirmed",

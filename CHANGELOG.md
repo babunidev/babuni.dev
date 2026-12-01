@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Tidningsrundan portal artwork (2026-12-01)
+- `public/portal-content/Tidningsrundan.webp` (900×900, 51 KB), assigned in `src/lib/demo-projects.ts`: a winter night road with a car, a magazine flying into a mailbox row on the driver's left and a left-turn navigation badge. Drawn by Claude Code (Claude Opus 5.5) as SVG at Babuni's request, not human-supplied art; the SVG original is in `portal-artwork-originals/` outside the repository. No project map, photo or data was used.
+- Verification: `npm run test:grid` (239 passed) and `npm run build` passed; the project page was checked in headless Chrome.
+
 ### Added — Tidningsrundan, a documentation-only project (2026-12-01)
 - New project `tidningsrundan` (26 projects): five curated text modules in `src/content/project-modules.json` — Overview, How the route is made, The app, Development journal and Roadmap — written from the private project's README and working notes. No repository link, source module or code; `project-repositories.json` records it as `needs-repository` with a documentation-only note. Nine topic keywords in `src/lib/project-topics.ts`. No portal artwork yet.
 - Left out on purpose: route data, mailbox positions, maps and the names of private people.
