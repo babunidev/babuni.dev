@@ -6778,5 +6778,269 @@
  "/screenshots/rocket-game-42/2026-11-21/website-deeplink-phone.webp": {
   "bytes": 65632,
   "sha256": "55e982ba8ebb6205d05c7d2283556655cedcdc7be04f0d14f2e60c3de7cbcc9d"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-android-build-check.webp": {
+  "bytes": 12136,
+  "sha256": "c15c10142d22a01cb251d9a3ae8ad1e6c2f60076da5a31daee420ad284f10dcf"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-big-mailbox-button.webp": {
+  "bytes": 14688,
+  "sha256": "4d6a69f4352d39b7dc4221662891ba1a3612deb7c7f2bcd15e1efe9bab2f1c36"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-driving-selaon.webp": {
+  "bytes": 15690,
+  "sha256": "5fdee8af148f760738b5bead0dd69349e90d5fd0f656918ebacba3f1fc0d4fdc"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-driving-svenska.webp": {
+  "bytes": 16540,
+  "sha256": "590eb223143c347010f0bbe2116dfc31ec3e382fe0e2cd3eabf319045d77e1c4"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-four-rounds.webp": {
+  "bytes": 10910,
+  "sha256": "6dbd0b43f6c1d5ee4aa088bc2e40038bde24245d54f744791c8ed750be397c4f"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-good-job.webp": {
+  "bytes": 9918,
+  "sha256": "929814b985c2caa2735d630f5a692bed032761766c21c3b4c55beedb2d04660a"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-mailbox-count-editor.webp": {
+  "bytes": 9592,
+  "sha256": "596c8591d7eac9064910f98b930b38ab089d10742153a2c414d949b113ea69d5"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-mailbox-number-picker.webp": {
+  "bytes": 9852,
+  "sha256": "8cec73bca101fa4eeb3850621ea13ab976859e34bd2d239ae705fec34ca75eea"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-mailbox-saved.webp": {
+  "bytes": 16442,
+  "sha256": "639ff84b6db36ba2ac650c171a0a7b69c0b1b2cced7992fefdb72c6401a81ff4"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-menu-work-time.webp": {
+  "bytes": 9584,
+  "sha256": "b1c31177e448663c690f25403e71262be54399fa82dfd6d42a311e73edae8555"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-paused.webp": {
+  "bytes": 12962,
+  "sha256": "03d4486d36d45193deee13edbc0e449b6787b89d2df86a5004f666154c92256f"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-sim-dark.webp": {
+  "bytes": 12678,
+  "sha256": "0ed7a394045ef5845e164e67f6ef407fd7dd21a159f82df010641db36689c17c"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/thumbs/tidningsrundan-stop-reminder.webp": {
+  "bytes": 13208,
+  "sha256": "284ac663e72f7bb4713248a739f40ec3d9e001e0ea6bed5b057b86a78fa6149e"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-android-build-check.webp": {
+  "bytes": 61278,
+  "sha256": "962ed84bba95a46c539bfda4ab406197ad071676c02c2c31eb35f26110aac8a6"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-big-mailbox-button.webp": {
+  "bytes": 81336,
+  "sha256": "ac34eea8e4167fb938b21a297b5fe4eaea0553f769b360fa7856cccd11fc6a3d"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-driving-selaon.webp": {
+  "bytes": 91230,
+  "sha256": "8f9868febf3fb3f01a59a5df0aea92b55b5482c1419ace508d7255c1e22d4bea"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-driving-svenska.webp": {
+  "bytes": 97710,
+  "sha256": "1169b0c8b01d9fd0d16a0f2c20adf6ad4aa1ea0cb3eb21bfb6b260a3a7ebefa7"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-four-rounds.webp": {
+  "bytes": 63124,
+  "sha256": "e745a0b13595f118efd1ae9911ce1dc10e7347584d1fb164eec18767c8872a9b"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-good-job.webp": {
+  "bytes": 54634,
+  "sha256": "5efb3586fc69136b3c4d995bcbf2e063efa4a12eae90bf559500a2385b3e5281"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-mailbox-count-editor.webp": {
+  "bytes": 52940,
+  "sha256": "37eb5077bb47a34c2e306dc565cb909def7b4583db2a2fd0c4834c2e57e82496"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-mailbox-number-picker.webp": {
+  "bytes": 49614,
+  "sha256": "58b6c0ea6e1a899883a2ef5d6c5ccb1713a40570509e38573cbb5fc996dd6a02"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-mailbox-saved.webp": {
+  "bytes": 97030,
+  "sha256": "1378e2fd7af37196f91c2a78781c91518fa15757a3e295315fabc539e4038315"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-menu-work-time.webp": {
+  "bytes": 48874,
+  "sha256": "dbf77a473f14d051a1aa3159861129fdeeb4c2a0cb4117542a77de168cdb946a"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-paused.webp": {
+  "bytes": 74970,
+  "sha256": "16d567a0758e21350eb967bd16b26d1256aee7d0742e6ca4d587638033d10a2f"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-sim-dark.webp": {
+  "bytes": 72222,
+  "sha256": "452a15cd0c345690abaf295c8269b1e00a4d513cb80307c45bd13f2d73267b6a"
+ },
+ "/screenshots/tidningsrundan/2026-11-25/tidningsrundan-stop-reminder.webp": {
+  "bytes": 76372,
+  "sha256": "bc034c908f0d1c1bafd55ba4eab6f2bbef9dc38fe42f0e609ff823fa75c17708"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/thumbs/tidningsrundan-v2-green-delivered.webp": {
+  "bytes": 13896,
+  "sha256": "2d782109a6795d8c7f9abeebef9c81044e515a2b344fb127e53dcc3c6a712859"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/thumbs/tidningsrundan-v2-known-hold-move.webp": {
+  "bytes": 11034,
+  "sha256": "c9922afb31e9e9c0e8dac0fe344bfd9137985aa23ae251953217553d45253f5e"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/thumbs/tidningsrundan-v4-check-house-4.webp": {
+  "bytes": 14782,
+  "sha256": "abf6aefad3534b02d228726411cd6d3b72461040b2ceece042dea28f48b1e31a"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/thumbs/tidningsrundan-v4-end-question.webp": {
+  "bytes": 9068,
+  "sha256": "b5f9bcbf94817329691ce31a91c50398a626114c5446e41e5d168389ddffab54"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/thumbs/tidningsrundan-v4-round-picker.webp": {
+  "bytes": 11072,
+  "sha256": "8d2394db783eb6f19391bed24b1aadf24c8a0de971b764e6ca593bd1b19d2e38"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/thumbs/tidningsrundan-v4-stop-no-mailbox-button.webp": {
+  "bytes": 15500,
+  "sha256": "50775eb73b4ae219f6460f25afccd7e9c257b6e9806491d4a2d741fd8154c82c"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/tidningsrundan-v2-green-delivered.webp": {
+  "bytes": 79042,
+  "sha256": "c132771c17abce9fe85b9b86c95062901b192d3b4249f3bd587aecebad669d7f"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/tidningsrundan-v2-known-hold-move.webp": {
+  "bytes": 54498,
+  "sha256": "365b248b8d1a764602bd9f2cb84e48791d2fe214add84bb65cc83a1e9537642b"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/tidningsrundan-v4-check-house-4.webp": {
+  "bytes": 81018,
+  "sha256": "e863c6a3d8f66d33de4d25387a82f45d5279010d2810b0024f068f4b19e69f70"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/tidningsrundan-v4-end-question.webp": {
+  "bytes": 50774,
+  "sha256": "ebf3fffef46049fc09e24916dbd6dd8750cc375790a3ac2dc6b882a89491a6fc"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/tidningsrundan-v4-round-picker.webp": {
+  "bytes": 63024,
+  "sha256": "df5d8708dbec533bd7e968a260f219174e81d20023131ee4dd9c3be6f627fa7a"
+ },
+ "/screenshots/tidningsrundan/2026-11-26/tidningsrundan-v4-stop-no-mailbox-button.webp": {
+  "bytes": 88478,
+  "sha256": "cd87cb1632b698202456f6d07c42f35a6e5f525cf0b6c1cc11bd4882ab67f137"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/thumbs/tidningsrundan-v4-green-count.webp": {
+  "bytes": 9306,
+  "sha256": "2eff14449d6fa3151a77c95f8fb60406dce0b86bdd7e1f7ff4e40e9fe356bff2"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/thumbs/tidningsrundan-v4-jump-question.webp": {
+  "bytes": 13004,
+  "sha256": "6a08747d66e14731c2797bf4d322baf4b52df39572f59aee74dbb4a278be8046"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/thumbs/tidningsrundan-v4-list.webp": {
+  "bytes": 9208,
+  "sha256": "1525ca35db57e3f3e6176208d1bf29bcba0655947cef74547492f96d2a203cec"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/thumbs/tidningsrundan-v4-preview-step.webp": {
+  "bytes": 11248,
+  "sha256": "85c452929956db461017fb136a248a97866b4d376bc4410dc21f740518c3f78e"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/thumbs/tidningsrundan-v4-rounds.webp": {
+  "bytes": 12246,
+  "sha256": "16439a3d04ccfc67ffa5083955b500df183265bf016604b3e52d089ef70e645f"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/thumbs/tidningsrundan-v5-rounds.webp": {
+  "bytes": 11500,
+  "sha256": "5a07f466758101b4cbaba262511dc4a320d31784dc731e88f3db5604c4b45ed4"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/tidningsrundan-v4-green-count.webp": {
+  "bytes": 54314,
+  "sha256": "7f1d9f5468728daa919e0aa1d57f40624954af2872789408a1668591948ed4df"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/tidningsrundan-v4-jump-question.webp": {
+  "bytes": 73160,
+  "sha256": "f81681bee65654077bdf3155e798eafc7712811ea90a7e970cb243828bc3c195"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/tidningsrundan-v4-list.webp": {
+  "bytes": 49866,
+  "sha256": "53dac0d8fc01c1b3f2af0bd87f1777fc1069af3a14394745c3cead0bae5466c3"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/tidningsrundan-v4-preview-step.webp": {
+  "bytes": 61288,
+  "sha256": "294ff5c761aa789585d946b48b7a2e3bd057da84da1df84b29f9816b3a9975f5"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/tidningsrundan-v4-rounds.webp": {
+  "bytes": 81686,
+  "sha256": "9b923f257d9439c9bc097991f89fac19bb9025a4afd8fc277103834a99ca4e94"
+ },
+ "/screenshots/tidningsrundan/2026-11-27/tidningsrundan-v5-rounds.webp": {
+  "bytes": 78388,
+  "sha256": "8c0371ad91827ed00d4bde4ed80f7458e874575dbc26f548462f8036a7836d81"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v6-far-from-route.webp": {
+  "bytes": 10314,
+  "sha256": "2e9d149e05b472b5346eeba7eee9a51db839ba904b921a3a88d3186927b27205"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v6-history-day-on-map.webp": {
+  "bytes": 14220,
+  "sha256": "c588ac3231223f662656b2589e04bcad1a225c369fc6d16a19c0ef48e73de937"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v6-history.webp": {
+  "bytes": 7440,
+  "sha256": "c1cc9af2e2592816925c5f0d44c3330a07731a6b1fae07ba5333629de5d77bd5"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v6-round-picker.webp": {
+  "bytes": 10316,
+  "sha256": "5ae0f6e96901d433b2d4f9164ec4cdaa141d9732aa77e1428031c09a0aa82d35"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v6-start-screen.webp": {
+  "bytes": 13908,
+  "sha256": "bf4c685af1906b5ffd456defccd83266e390e94cfe40a43978bd82427730e8eb"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v7-known-with-no-mailbox.webp": {
+  "bytes": 15830,
+  "sha256": "3743493d35269b27c9d90e499432f514406c767b0d1e6345293bdc4d8007b92e"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v7-mode-choice.webp": {
+  "bytes": 7980,
+  "sha256": "a8585ccf1ddb4930ccfb215f02a45a01b9901946f35ecb77c9a2af9519a5ca48"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/thumbs/tidningsrundan-v7-round-list-after.webp": {
+  "bytes": 11526,
+  "sha256": "e3d1354ef43574108ce88fad0f5516d31566eeb2c9b5250623fce40fc029b93e"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v6-far-from-route.webp": {
+  "bytes": 56644,
+  "sha256": "c5d77fa9f975b7e668a4d8ed407b292c067d289239c7c36935cb6fa463e78f8e"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v6-history-day-on-map.webp": {
+  "bytes": 76900,
+  "sha256": "8aafb0dee5bacb62605cd6bad7adac324de6add17a35ad7b4d7418336a2394ef"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v6-history.webp": {
+  "bytes": 41074,
+  "sha256": "c87c44f9aea1cd4e021a4315543bd1ae9fc802cd8bd1666f3afb3d42baf9044e"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v6-round-picker.webp": {
+  "bytes": 58882,
+  "sha256": "d6b4c9b6a666a39707cc1c0994e87df6ba20a0581f25e557f3879906f402088f"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v6-start-screen.webp": {
+  "bytes": 87290,
+  "sha256": "a6ff562b15ea241e076581c4455fc3975d1cb0ba1479040ed5da6669a2b4020e"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v7-known-with-no-mailbox.webp": {
+  "bytes": 87066,
+  "sha256": "367c3671a734d866d52aa781a72e95b5c4ba06bbe601343f0bb3ba8ea5c88695"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v7-mode-choice.webp": {
+  "bytes": 44390,
+  "sha256": "0bd59a594a4e441d50d5ef4fa8f12884beeb072d5a735ada6615540a3d96c660"
+ },
+ "/screenshots/tidningsrundan/2026-12-01/tidningsrundan-v7-round-list-after.webp": {
+  "bytes": 64566,
+  "sha256": "d83757c9d053a7ca65e9cd5c4279b99d0f5111cf9a0b7180e7a510430b37eaff"
  }
 }

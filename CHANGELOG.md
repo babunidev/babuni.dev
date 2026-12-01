@@ -6,6 +6,11 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Tidningsrundan screenshots (2026-12-01)
+- 33 of the 71 Tidningsrundan development screenshots (25 November – 1 December 2026, simulated drives) on the server media folder, listed in `src/content/server-media.json`; near-duplicates left out. A *Screenshots* gallery with 16 of them, and all 33 in five entries of the project journal (imported again from the project folder).
+- By Babuni's decision the street maps are unedited; the start point's name (eight images) and a neighbouring round named after a private person (one image) are blurred in the published copies. Originals unchanged.
+- Verification: `npm run content:check`, `npm run test:grid` (242 passed) and `npm run build` passed. Claude Code (Claude Opus 5.5).
+
 ### Changed — Tidningsrundan: the full document set (2026-12-01)
 - Tidningsrundan now has the same ten standard modules as the repository-backed projects (Overview, Concept, Development journal, Changelog, Architecture, Design, Decisions, Human–AI collaboration, Roadmap, Content), replacing the five hand-written ones. They are imported from the documents in the private project folder, which Claude Code (Claude Opus 5.5) wrote on Babuni's request the same day.
 - Added `scripts/import-private-docs.mjs`: reads only the standard documents of a listed documentation-only project from a local folder, prepares them like imported repository documents, points links between them to their module pages, keeps other links as text only, and writes text modules into `src/content/project-modules.json`. Non-text modules stay. Added `tests/private-docs.test.mjs` (fictional fixtures).

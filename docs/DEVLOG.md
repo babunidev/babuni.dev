@@ -12,6 +12,8 @@ The newspaper round got its own route planner and Android app over one week, and
 
 Then I noticed that the project's documentation was thinner than my other projects'. Claude Code (Claude Opus 5.5) wrote the full standard set in the project folder itself, from its code, configuration and notes, and a small import script now brings those ten documents to the website as modules, with the links between them working and nothing else from the folder. The code still stays private.
 
+Last, the screenshots. None of the 71 from developing the app were published yet. Claude looked at every one and asked how to handle the street maps, which show a dot at each real mailbox; I decided to keep the maps as they are and blur the start point's name and the neighbouring round's name. 33 went up, in the journal and in a gallery.
+
 ## 2026-11-25 — No screenshots in Git
 
 After seeing the numbers I decided against keeping screenshots on GitHub at all, in every project: GitHub is for the software and the images that belong to it. Visitors load the pictures from my server anyway, so the screenshots now live in a media folder there, outside the site's release folders, and GitHub only keeps a list of them with a checksum for each. Claude Code (Claude Opus 5.5) moved the Button Game set and the 67 older verification screenshots there, and wrote the upload script. Its first idea needed a server setup step with my password; I asked why other projects publish with the existing deploy key alone, and Claude replaced that step with a link inside each release, so everything runs with the same key. Analubia stays off the website until I have decided how publicly I can work on it.
