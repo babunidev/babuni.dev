@@ -10,6 +10,10 @@ The small bloom renders content previews. A module's Read more opens the draggab
 
 Project definitions live in `src/content/project-modules.json`, keyed by stable project ID. Module IDs are unique within a project and independent of position. The content catalog can contain more than eight entries.
 
+## Documentation-only projects (private code)
+
+A project whose code stays private (status `needs-repository`) can still publish its standard documents. List it in `PRIVATE_PROJECTS` in `scripts/import-private-docs.mjs`, then run `node --experimental-strip-types scripts/import-private-docs.mjs <project-id> <local-folder>`. Only the ten standard document paths are read; links between them point to their module pages and other relative links keep their text only. The result is ordinary text modules in `project-modules.json`: review them for private names and data, then check, test, build and commit. Re-run the command after the project's documents change. Current use: Tidningsrundan (2026-12-01).
+
 ## Media files and publication
 
 - `public/media/babuni-dev/images/` — sketches and artwork (screenshots are in server media, below).
