@@ -124,9 +124,7 @@ const structured={'@context':'https://schema.org','@graph':[
     100%{opacity:1;transform:scale(1)}
   }
   .grid-tile--placeholder .tile-portal-cluster,.grid-tile--placeholder .tile-name,.grid-tile--placeholder .tile-select{display:none}
-  .grid-tile--placeholder .tile-face{background:radial-gradient(ellipse at 42% 40%,#49494a,#363638 65%,#2d2d2f);border-color:#646466;box-shadow:inset 0 0 0 4px #393837,inset 0 0 0 5px #6a6258}
-  .grid-tile--placeholder .tile-face::before{border-color:#777068;opacity:.43}
-  .grid-tile--placeholder .tile-face::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #81818466;box-shadow:inset 2px 2px 3px #1117,1px 1px 1px #aaa2;pointer-events:none}
+  .grid-tile--placeholder .tile-face::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid rgba(58,50,40,.45);box-shadow:inset 2px 2px 3px rgba(40,34,28,.25),1px 1px 0 rgba(255,255,255,.45);pointer-events:none}
   .grid-tile--placeholder[data-neutral-variant="1"] .tile-face::after{border-radius:50%;transform:translate(-50%,-50%);}
   .grid-tile--placeholder[data-neutral-variant="2"] .tile-face::after{transform:translate(-50%,-50%);width:18px;height:18px;}
   .tile-face::before{content:'';position:absolute;inset:9px;border:1px solid #4a4238;opacity:.3;pointer-events:none}

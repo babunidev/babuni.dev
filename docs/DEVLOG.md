@@ -8,6 +8,11 @@ For specific decisions, implementation changes and technical measurements, see [
 
 ## 2026-12-02 — Each project in its own colour
 
+Right after that I asked for the empty placeholder fields to get a colour too. Claude gave the three of them quieter tones — pebble, lichen and birch bark — so they belong to the colourful wall but still read as empty.
+
+![Placeholder tiles in quiet pastel tones at the right edge](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-placeholder-tiles-desktop.webp)
+
+
 The grey stone of the tiles had started to bother me. I asked for every project tile to have its own ground colour, soft pastel tones from nature that suit the project, so the website becomes colourful but stays calm. Claude Code (Claude Opus 5.5) chose 26 tones — glacier for The Great Iceflow Relay, fern for GatherMap, amber for Amberbrew Story, newsprint for Tidningsrundan, lilac for BABUNI.DEV — and kept the stone shading over each colour so the tiles still look carved. The titles turned dark so they stay readable on the light faces. The first browser capture showed every tile in the same beige: a default colour on the tile face was hiding the project's own; the AI moved it one level up. Tests and the build passed and both captures look right; my own look on the phone is still to come.
 
 ![Pastel project tiles on a desktop screen](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-tiles-desktop-2.webp) ![Pastel project tiles on a phone-sized screen](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-tiles-mobile-2.webp)

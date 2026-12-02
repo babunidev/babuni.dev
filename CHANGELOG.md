@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Placeholder tiles in pastel too (2026-12-02)
+- The three empty filler tiles now have quiet natural pastel grounds as well (pebble, lichen, birch bark; `placeholderTileColors` in `src/lib/project-tile-colors.ts`), chosen by their neutral variant, with the same stone shading as project tiles and a darkened engraved symbol. Their dark-stone overrides in `src/pages/index.astro` are removed.
+- Verification: `npm run test:grid` (242 passed), `npm run build`, headless-Chrome capture at 1440 px. Claude Code (Claude Opus 5.5).
+
 ### Changed — A natural pastel colour for each project tile (2026-12-02)
 - Every project tile now has its own ground colour instead of the shared dark stone: 26 soft nature tones (moss, fern, glacier, heather, amber, wheat, slate …) chosen per project in the new `src/lib/project-tile-colors.ts`, keyed by stable project ID; a project without a chosen colour gets a stable hue from its ID. `src/scripts/grid.ts` sets `--tile-color` on each tile; the face mixes the stone shading (lighter centre, darker edge, inset rims) into that colour with `color-mix()` in `src/pages/index.astro`.
 - For the lighter faces the engraved title is now dark brown with a light edge, the frame line, diamond markers and the *Recently updated* label are darkened. Empty placeholder tiles keep the dark stone. Portals, artwork, geometry and all timings are unchanged.

@@ -1663,6 +1663,10 @@
   "bytes": 9688,
   "sha256": "3ec7194a4692f849ed86b453a5caa40700b37e7466fa2d3bc91a60261c782c39"
  },
+ "/screenshots/babuni-dev/2026-12-02/pastel-placeholder-tiles-desktop.webp": {
+  "bytes": 103572,
+  "sha256": "7f43120e67e040347215c415b5270b5a9b46603ebca46191d93da0ee1e62abd7"
+ },
  "/screenshots/babuni-dev/2026-12-02/pastel-tiles-desktop-2.webp": {
   "bytes": 112904,
   "sha256": "12d67fc209aaba4093b8ebb6ec922b6180b5955cce09c51fc9306710f1c192b9"
@@ -1670,6 +1674,10 @@
  "/screenshots/babuni-dev/2026-12-02/pastel-tiles-mobile-2.webp": {
   "bytes": 43886,
   "sha256": "066123636d86e8326844a3ee60a89673ab244759dab2647bcad6826c4e36f601"
+ },
+ "/screenshots/babuni-dev/2026-12-02/thumbs/pastel-placeholder-tiles-desktop.webp": {
+  "bytes": 18132,
+  "sha256": "b924694410a3a7ea69d125e4c6abf9bd1337e72f5df27e8638c6ee776933c982"
  },
  "/screenshots/babuni-dev/2026-12-02/thumbs/pastel-tiles-desktop-2.webp": {
   "bytes": 19016,

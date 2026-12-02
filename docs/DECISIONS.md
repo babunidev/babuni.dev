@@ -12,7 +12,7 @@ Give the decision a date or stable identifier, status, human direction, alternat
 
 ## D-2026-12-02 — Each project tile has its own natural pastel colour
 **Status:** accepted direction (Babuni, 2026-12-02); the individual tones are an AI choice, not yet reviewed by Babuni.
-**Decision:** project tiles no longer share the dark grey stone. Each project has a soft nature-inspired ground colour that fits it, stored by stable project ID in `src/lib/project-tile-colors.ts`; the stone shading is mixed over it. Titles and small marks are dark for contrast. Placeholder tiles stay dark stone.
+**Decision:** project tiles no longer share the dark grey stone. Each project has a soft nature-inspired ground colour that fits it, stored by stable project ID in `src/lib/project-tile-colors.ts`; the stone shading is mixed over it. Titles and small marks are dark for contrast. Placeholder tiles got quieter pastel tones the same day (Babuni: they must have a colour too), replacing the first version's dark stone.
 **Alternatives (AI-considered):** reuse the existing portal `tint` (too saturated, and almost hidden now that every project has artwork); a colour computed only from the ID (no fit to the project; kept as the fallback for new projects).
 **Open:** Babuni's review of single tones on a phone; whether the bloom cards and reader should pick up the project colour.
 

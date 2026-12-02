@@ -189,6 +189,12 @@ AI headless-Chrome captures from the temporary 127.0.0.1:4329 preview, at 1280 a
 
 AI headless-Chrome captures from the temporary 127.0.0.1:4329 preview at 1280 and 390 pixels. Every Button Game big-bloom card carries the round project icon top left; in the reader the icon and the share button form a row above the title. In the same run, the reader icon returned to the big bloom and a card icon returned to the small bloom. Browser simulations, not a physical phone test.
 
+## 2026-12-02 — Pastel placeholder tiles
+
+![Placeholder tiles in quiet pastel tones at the right edge](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-placeholder-tiles-desktop.webp)
+
+AI headless-Chrome capture from the local dev server at 1440 pixels. The right-hand column shows the three empty filler tiles in pebble, lichen and birch-bark tones. Not a physical device test.
+
 ## 2026-12-02 — Pastel project tiles
 
 ![Pastel project tiles on a desktop screen](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-tiles-desktop-2.webp)

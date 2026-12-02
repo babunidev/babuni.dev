@@ -41,3 +41,11 @@ export function tileColorForProject(id:string):string{
   for(const char of id)hash=(hash*31+char.charCodeAt(0))>>>0;
   return `hsl(${hash%360} 28% 78%)`;
 }
+
+/** Empty filler tiles (Babuni, 2026-12-02: they get a colour too). Quieter than the
+ * projects so they still read as empty: pebble, lichen, birch bark. */
+export const placeholderTileColors:readonly string[]=['hsl(30 12% 76%)','hsl(96 14% 76%)','hsl(40 18% 81%)'];
+export function tileColorForPlaceholder(variant:number):string{
+  const count=placeholderTileColors.length;
+  return placeholderTileColors[((variant%count)+count)%count];
+}
