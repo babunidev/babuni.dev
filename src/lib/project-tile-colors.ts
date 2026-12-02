@@ -31,6 +31,7 @@ export const projectTileColors:Readonly<Record<string,string>>={
   'clearviewforever':'hsl(204 40% 83%)',        // clear sky
   'eldgrim':'hsl(302 16% 76%)',                 // dusky plum
   'tidningsrundan':'hsl(44 22% 84%)',           // newsprint
+  'babunivibez':'hsl(78 26% 79%)',              // olive grove in morning sun
 };
 
 /** A project without a chosen colour still gets a stable soft hue from its ID. */

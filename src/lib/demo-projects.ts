@@ -233,7 +233,7 @@ export const demoProjects:readonly DemoProject[]=[
   {
     "id": "babunivibez",
     "name": "BabuniVibez",
-    "shortSummary": "One personal daily message inspired by world wisdom. An offline-first web app in development.",
+    "shortSummary": "One personal daily message inspired by world wisdom. An installable web app that works offline.",
     "evidence": "repo",
     "tint": "#778b62"
   }

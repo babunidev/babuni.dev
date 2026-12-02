@@ -1644,29 +1644,41 @@
   ],
   "babunivibez": [
     {
+      "id": "play",
+      "type": "resources",
+      "title": "Open BabuniVibez",
+      "preview": "Open the installable web app in a new tab.",
+      "links": [
+        {
+          "label": "Open / install BabuniVibez",
+          "href": "https://vibez.babuni.dev/"
+        }
+      ]
+    },
+    {
       "id": "overview",
       "type": "text",
       "title": "BabuniVibez",
       "preview": "A little wisdom for every day, personally woven for you.",
-      "body": "## One day. One message.\n\nWith BabuniVibez, my aim is to bring the world's philosophical, cultural and symbolic traditions together in one quiet daily message. A birthday is enough to begin. The application uses a locally stored random value and the date to select and combine thoughts from its own library.\n\nThe first release is being prepared as an installable web app. No app store, account or paid AI service is needed. Daily use is designed to work offline once the complete package has been saved on the device.\n\n**Development status:** the web application and offline installation layer exist in source. Browser/device verification and public hosting are still pending. The app is not yet available to install from this page.\n\nThe wisdom is intended for reflection, not predictions or scientific personality assessment.",
-      "source": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/README.md",
-      "credit": "Creative direction: Babuni. Reader copy prepared with ChatGPT (GPT-6.2) from the public project documentation."
+      "body": "## One day. One message.\n\nWith BabuniVibez, my aim is to bring the world's philosophical, cultural and symbolic traditions together in one quiet daily message. A birthday is enough to begin. The app combines the date with a random value stored only on the device to choose and weave together thoughts from its own library of 477 texts, from historical works to original reflections.\n\nThe first release is an installable web app at [vibez.babuni.dev](https://vibez.babuni.dev/). No app store, account or paid AI service is needed, and daily use works offline once the app has been opened online and shows **Offline ready**. A German and Swedish preview is included.\n\n**Status:** online as a first beta since 2 December 2026. Automated Chromium and WebKit checks pass; tests on physical phones are still in progress.\n\nThe wisdom is meant for reflection, not predictions or scientific personality assessment.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/README.md",
+      "credit": "Creative direction: Babuni. Reader copy prepared with ChatGPT (GPT-6.2) and updated for the launch by Claude Code (Claude Opus 5.5) from the public project documentation."
     },
     {
       "id": "installation",
       "type": "text",
       "title": "Install BabuniVibez",
-      "preview": "A web app for supported Android, iPhone, iPad and desktop browsers. Public installation is not available yet.",
-      "body": "## Installation after launch\n\nThe web app will open on its own HTTPS address, separate from the portfolio. Once public hosting and browser verification are complete, the install link will appear here.\n\n1. Open BabuniVibez while connected to the internet.\n2. Android or desktop: use your supported browser's install option. iPhone or iPad: in Safari, open Share and choose Add to Home Screen.\n3. Open the installed app once online and wait until it says **Offline ready**.\n4. Enter your birthday. Your daily message will be calculated locally.\n\nNo APK or App Store download is required. Browser storage may be cleared or evicted, and installation availability varies by device. Automatic reminders while the app is closed and offline are not supported in this first release.",
-      "source": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/PWA_INSTALLATION.md"
+      "preview": "A web app for Android, iPhone, iPad and desktop browsers. No app store needed.",
+      "body": "## Install in a minute\n\n1. Open [vibez.babuni.dev](https://vibez.babuni.dev/) while connected to the internet.\n2. Android or desktop: use the browser's **Install app** option. iPhone or iPad: in Safari, open **Share** and choose **Add to Home Screen**.\n3. Open the installed app once online and wait until it says **Offline ready**.\n4. Enter your birthday. Your daily message is calculated on the device.\n\nThe whole app is about 110 KB to download. No APK or App Store download is required. Browser storage may be cleared or evicted, and installation options vary by device. Automatic reminders while the app is closed are not part of this first release.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/PWA_INSTALLATION.md"
     },
     {
       "id": "privacy",
       "type": "text",
       "title": "Privacy & local data",
-      "preview": "Your birthday stays on your device. No account, tracking or remote message generation is planned.",
-      "body": "BabuniVibez is designed to keep the birthday and a locally generated personal seed in browser storage. The app calculates messages using its bundled library, without sending the profile to a server. Local settings allow the profile to be erased.\n\nInitial loading and static updates require HTTPS. The hosting service can see ordinary connection metadata such as an IP address. Browser and operating-system storage policies may remove local data, and backups cannot be universally prevented by a website. The final public hosting setup and device behavior still need verification.",
-      "source": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/WEB_SECURITY.md"
+      "preview": "Your birthday stays on your device. No account, tracking or remote message generation.",
+      "body": "BabuniVibez keeps the birthday and a locally generated personal seed in browser storage. The daily message is calculated with the bundled library; the page itself is not allowed to send data anywhere, and no cookies, analytics or third-party scripts are used. The profile can be erased in the settings.\n\nThe first download and later updates use HTTPS. Like any web host, the server sees ordinary connection details such as an IP address and which app files were requested, never the birthday or the message. Browser and operating-system storage policies may remove local data, and device backups cannot be prevented by a website.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/WEB_SECURITY.md"
     },
     {
       "id": "resources",
@@ -1680,15 +1692,15 @@
         },
         {
           "label": "Project concept",
-          "href": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/CONCEPT.md"
+          "href": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/CONCEPT.md"
         },
         {
           "label": "Development journal",
-          "href": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/DEVLOG.md"
+          "href": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/DEVLOG.md"
         },
         {
           "label": "Roadmap",
-          "href": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/ROADMAP.md"
+          "href": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/ROADMAP.md"
         }
       ]
     }

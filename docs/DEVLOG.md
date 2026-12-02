@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-02 — BabuniVibez opens from the portfolio
+
+Once the app was online at vibez.babuni.dev, I asked for it to appear on the website as a project. Claude Code (Claude Opus 5.5) brought the prepared landing page onto the current main branch, added an **Open / install BabuniVibez** button that leads to the app, rewrote the installation and privacy notes for the live beta, and gave the tile its own olive pastel. Content check, all 242 grid tests and the build passed; the page was viewed locally in Chrome before publishing. Tests on physical phones are still ahead.
+
 ## 2026-12-02 — Each project in its own colour
 
 Right after that I asked for the empty placeholder fields to get a colour too. Claude gave the three of them quieter tones — pebble, lichen and birch bark — so they belong to the colourful wall but still read as empty.

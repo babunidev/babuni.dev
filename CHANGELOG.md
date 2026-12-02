@@ -6,6 +6,12 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — BabuniVibez is linked and published (2026-12-02)
+- BabuniVibez project page now opens the live app: a `play` resources module with **Open / install BabuniVibez** linking to https://vibez.babuni.dev/.
+- Overview, installation and privacy modules updated from "not yet available" to the live first beta; sources pinned to BabuniVibez commit 2e3baa0.
+- Pastel tile colour for `babunivibez` (olive grove in morning sun).
+- Verification: `npm run content:check`, `npm run test:grid` (242 passed), `npm run build` (335 pages, public page check passed); local desktop Chrome view of `/projects/babunivibez/`. Claude Code (Claude Opus 5.5).
+
 ### Changed — Placeholder tiles in pastel too (2026-12-02)
 - The three empty filler tiles now have quiet natural pastel grounds as well (pebble, lichen, birch bark; `placeholderTileColors` in `src/lib/project-tile-colors.ts`), chosen by their neutral variant, with the same stone shading as project tiles and a darkened engraved symbol. Their dark-stone overrides in `src/pages/index.astro` are removed.
 - Verification: `npm run test:grid` (242 passed), `npm run build`, headless-Chrome capture at 1440 px. Claude Code (Claude Opus 5.5).

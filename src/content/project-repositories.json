@@ -185,6 +185,6 @@
   },
   "babunivibez": {
     "status": "needs-confirmation",
-    "note": "Public repository babunidev/BabuniVibez is identified. Curated project modules are pinned to public source 8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2. The automatic repository snapshot is not yet configured because the existing snapshot archive could not be uploaded through the connector. Change to connected and sync the snapshot together when preparing the full catalog."
+    "note": "Public repository babunidev/BabuniVibez. The app is live at https://vibez.babuni.dev/ since 2026-12-02. Curated project modules are pinned to public source 2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe. The automatic repository snapshot is not yet configured; change to connected and sync the snapshot together when preparing the full catalog."
   }
 }
