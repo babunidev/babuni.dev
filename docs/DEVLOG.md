@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-02 — A sun for the BabuniVibez tile
+
+After the launch I noticed that the BabuniVibez tile had an empty portal. I asked for the app's own rosette to be used. Claude Code (Claude Opus 5.5) converted the sun from the app icon into the portal artwork, checked that content validation, the grid tests and the build still passed, and viewed the tile locally before publishing.
+
 ## 2026-12-02 — BabuniVibez opens from the portfolio
 
 Once the app was online at vibez.babuni.dev, I asked for it to appear on the website as a project. Claude Code (Claude Opus 5.5) brought the prepared landing page onto the current main branch, added an **Open / install BabuniVibez** button that leads to the app, rewrote the installation and privacy notes for the live beta, and gave the tile its own olive pastel. Content check, all 242 grid tests and the build passed; the page was viewed locally in Chrome before publishing. Tests on physical phones are still ahead.

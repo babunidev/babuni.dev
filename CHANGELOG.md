@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — BabuniVibez portal artwork (2026-12-02)
+- `public/portal-content/BabuniVibez.webp` (512×512, lossless WebP, 810 bytes) made from the BabuniVibez app icon's sun rosette, assigned as `portalArtwork` for `babunivibez`, so the tile no longer shows an empty portal.
+- Verification: `npm run content:check`, `npm run test:grid` (242 passed), `npm run build` (335 pages); tile viewed in the locally served build in desktop Chrome. Claude Code (Claude Opus 5.5).
+
 ### Added — BabuniVibez is linked and published (2026-12-02)
 - BabuniVibez project page now opens the live app: a `play` resources module with **Open / install BabuniVibez** linking to https://vibez.babuni.dev/.
 - Overview, installation and privacy modules updated from "not yet available" to the live first beta; sources pinned to BabuniVibez commit 2e3baa0.

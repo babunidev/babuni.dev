@@ -235,6 +235,7 @@ export const demoProjects:readonly DemoProject[]=[
     "name": "BabuniVibez",
     "shortSummary": "One personal daily message inspired by world wisdom. An installable web app that works offline.",
     "evidence": "repo",
-    "tint": "#778b62"
+    "tint": "#778b62",
+    "portalArtwork": "/portal-content/BabuniVibez.webp"
   }
 ];
