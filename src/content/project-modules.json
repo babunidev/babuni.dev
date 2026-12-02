@@ -1641,5 +1641,56 @@
       "body": "What material the project holds, where it came from, and what may be published.\n\n## Sources\n\n- **OpenStreetMap** roads, addresses, places and building outlines in `data/`, downloaded on 25 November 2026. © OpenStreetMap contributors, ODbL. Parts of the area were out of date at download time.\n- **Map tiles** in the app: OpenStreetMap, and Esri World Imagery for the satellite view, loaded live.\n- **Recordings** `mailboxes-YYYY-MM-DD.json`: exported from the app after each drive (25, 27 and 29 November 2026). Each holds the mailboxes with position, time, road, box count and notes, plus the work log.\n- **Round-border markup** in `data/`: the areas the previous distributor marked on photographed maps of Selaön, turned into polygons.\n- **Route descriptions** that came with the round (two Word documents) and four screenshots of earlier driven tracks from May 2025, in the project root.\n- **Leaflet 1.9.4** in `app/vendor/` (BSD-2-Clause).\n\n## Generated files\n\n- `app/route_data.json`: built by `tools/build_route.py`; never edited by hand.\n- `docs/side-compare-*.json`, `docs/stop-time-fit.json`: measurements behind the delivery-mode decision.\n- `docs/*.png`: map images for checking blocks and the winter round.\n- `docs/build_v7.log` and backups such as `docs/route_data_v6_backup.json` and `docs/app.js.before-v7`: working files from the version 7 build.\n- `Tidningsrundan-<N>.apk`: the installable app versions.\n\n## What is private\n\nThe recordings, the route data, the markup, the photos and map images in `docs/`, the route descriptions and the screenshots of earlier drives from May 2025 show where real households' mailboxes are, or name private people. They stay on this computer and the phone and are not published.\n\n## What is public\n\nOn babuni.dev the project is shown as **documentation only**: the README, the concept, the journal, the decisions, the architecture, the design, this file, the roadmap, the changelog and the collaboration record, with the names of private people left out. No code, no data and no repository link. Also published: 33 development screenshots of the app (simulated drives, 25 November – 1 December 2026), web-sized on the babuni.dev server and shown in the journal and a gallery. The originals are in `~/Pictures/Development Screenshots/GillStallarholmenLogistics/`. By my decision of 1 December the street maps in them are unedited; the start point's name and the neighbouring round's name are blurred. The portal artwork there was drawn by Claude Code for the website and uses no project data.\n",
       "credit": "Babuni's project documentation, imported from the private project folder. Code and route data are not published."
     }
+  ],
+  "babunivibez": [
+    {
+      "id": "overview",
+      "type": "text",
+      "title": "BabuniVibez",
+      "preview": "A little wisdom for every day, personally woven for you.",
+      "body": "## One day. One message.\n\nWith BabuniVibez, my aim is to bring the world's philosophical, cultural and symbolic traditions together in one quiet daily message. A birthday is enough to begin. The application uses a locally stored random value and the date to select and combine thoughts from its own library.\n\nThe first release is being prepared as an installable web app. No app store, account or paid AI service is needed. Daily use is designed to work offline once the complete package has been saved on the device.\n\n**Development status:** the web application and offline installation layer exist in source. Browser/device verification and public hosting are still pending. The app is not yet available to install from this page.\n\nThe wisdom is intended for reflection, not predictions or scientific personality assessment.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/README.md",
+      "credit": "Creative direction: Babuni. Reader copy prepared with ChatGPT (GPT-6.2) from the public project documentation."
+    },
+    {
+      "id": "installation",
+      "type": "text",
+      "title": "Install BabuniVibez",
+      "preview": "A web app for supported Android, iPhone, iPad and desktop browsers. Public installation is not available yet.",
+      "body": "## Installation after launch\n\nThe web app will open on its own HTTPS address, separate from the portfolio. Once public hosting and browser verification are complete, the install link will appear here.\n\n1. Open BabuniVibez while connected to the internet.\n2. Android or desktop: use your supported browser's install option. iPhone or iPad: in Safari, open Share and choose Add to Home Screen.\n3. Open the installed app once online and wait until it says **Offline ready**.\n4. Enter your birthday. Your daily message will be calculated locally.\n\nNo APK or App Store download is required. Browser storage may be cleared or evicted, and installation availability varies by device. Automatic reminders while the app is closed and offline are not supported in this first release.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/PWA_INSTALLATION.md"
+    },
+    {
+      "id": "privacy",
+      "type": "text",
+      "title": "Privacy & local data",
+      "preview": "Your birthday stays on your device. No account, tracking or remote message generation is planned.",
+      "body": "BabuniVibez is designed to keep the birthday and a locally generated personal seed in browser storage. The app calculates messages using its bundled library, without sending the profile to a server. Local settings allow the profile to be erased.\n\nInitial loading and static updates require HTTPS. The hosting service can see ordinary connection metadata such as an IP address. Browser and operating-system storage policies may remove local data, and backups cannot be universally prevented by a website. The final public hosting setup and device behavior still need verification.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/WEB_SECURITY.md"
+    },
+    {
+      "id": "resources",
+      "type": "resources",
+      "title": "Source & development",
+      "preview": "Explore the public code, roadmap and implementation notes.",
+      "links": [
+        {
+          "label": "BabuniVibez on GitHub",
+          "href": "https://github.com/babunidev/BabuniVibez"
+        },
+        {
+          "label": "Project concept",
+          "href": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/CONCEPT.md"
+        },
+        {
+          "label": "Development journal",
+          "href": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/DEVLOG.md"
+        },
+        {
+          "label": "Roadmap",
+          "href": "https://github.com/babunidev/BabuniVibez/blob/8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2/docs/ROADMAP.md"
+        }
+      ]
+    }
   ]
 }

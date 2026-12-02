@@ -6,6 +6,11 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — BabuniVibez landing-page preparation (2026-12-02)
+- Added `babunivibez` project identity, nine topic hints and four curated reader modules: overview, installation, privacy and source links. No live install link until the separate PWA origin is available; portal artwork not assigned yet.
+- Public repository is identified but automatic snapshot import is pending: the large shared snapshot archive could not be transferred. Existing snapshots remain unchanged.
+- Prepared on a separate branch because `main` is automatically published daily. No Astro build, browser test, production merge or deployment verified.
+
 ### Added — Tidningsrundan screenshots (2026-12-01)
 - 33 of the 71 Tidningsrundan development screenshots (25 November – 1 December 2026, simulated drives) on the server media folder, listed in `src/content/server-media.json`; near-duplicates left out. A *Screenshots* gallery with 16 of them, and all 33 in five entries of the project journal (imported again from the project folder).
 - By Babuni's decision the street maps are unedited; the start point's name (eight images) and a neighbouring round named after a private person (one image) are blurred in the published copies. Originals unchanged.

@@ -196,3 +196,7 @@ At Babuni.dev’s request, stable ID `roaremotetrigger` now displays Roar Guild 
 ## 2026-11-01 — Amberbrew Story identity clarification
 
 The current portfolio display title and semantic ID are **Amberbrew Story** (`amberbrew-story`), connected to `babunidev/AmberbrewStory`. The original inventory entry for Buxbrew's character story above is retained as a historical record. This change renames the same project rather than adding another of the 42 catalog identities; its original artwork and source documents remain assigned to it.
+
+## 2026-12-02 — BabuniVibez preparation branch
+
+A new `babunivibez` identity (27 entries on the preparation branch) represents the personal daily wisdom PWA in development. It has four curated reader modules and nine topic hints. Public repository: [BabuniVibez](https://github.com/babunidev/BabuniVibez). No public installation or new portal artwork is claimed; the branch is not merged into main.

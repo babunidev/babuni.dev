@@ -6,6 +6,12 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-02 — A place for BabuniVibez
+
+The first BabuniVibez release should be accessible from my portfolio without an app store. ChatGPT (GPT-6.2) prepared a separate project tile and four reader modules using the public BabuniVibez repository at 8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2. The existing reader is the landing page; no new grid behavior or website layout is needed. A real install link will be added when the separate web app is hosted. The proposed olive tint is provisional, without custom portal artwork.
+
+The portfolio's daily publish workflow follows main, so the AI kept this preparation on a separate branch. Uploading the expanded multi-megabyte repository snapshot failed at the connector; the curated modules link to pinned public documents instead. No existing snapshot was replaced. Static JSON and identity checks were performed; the full Astro build, browser checks and production deployment were not executed.
+
 ## 2026-12-01 — Tidningsrundan, without the code
 
 The newspaper round got its own route planner and Android app over one week, and it was too much fun to leave off the portfolio. I asked for the documentation only: no GitHub link and no code, because the route data holds the mailbox positions of real households. Claude Code (Claude Opus 5.5) wrote five text modules from the project's README and working notes, kept place names to the villages and left out people's names, maps and route data. A project without portal artwork showed a broken image on its page, so the AI made the page skip the image in that case. Content check, 239 tests and the build passed; the pages were checked in headless Chrome, not yet on my phone. Afterwards I asked for an image too. Claude drew one as SVG — a winter night road, the car, a magazine flying into a row of mailboxes on the left and a left-turn sign — without using any of the project's maps or photos, since those show real mailboxes. It is AI-made artwork, not mine.
