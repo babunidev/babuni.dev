@@ -76,7 +76,7 @@ const structured={'@context':'https://schema.org','@graph':[
   /* Bloom temporarily displaces the entire right-hand run, freeing a real cell. */
   .grid-viewport.is-bloom-opening .grid-tile--bloom-shifted,
   .grid-viewport.is-bloom-closing .grid-tile--bloom-returning{transition:transform 520ms cubic-bezier(.22,.75,.25,1)}
-  .grid-tile--selected .tile-face{border-color:#d8bd91;box-shadow:inset 0 0 0 4px #393837,inset 0 0 0 5px #b39973,0 0 15px rgba(224,190,138,.48)}
+  .grid-tile--selected .tile-face{border-color:#d8bd91;box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--tile-color) 80%,#3a332b),inset 0 0 0 5px #b39973,0 0 15px rgba(224,190,138,.48)}
   .tile-select{position:absolute;inset:0;z-index:4;appearance:none;border:0;background:transparent;cursor:pointer;pointer-events:auto}
   .grid-tile.keyboard-highlight .tile-face,.grid-bloom-module.keyboard-highlight{outline:3px solid #e3c99b;outline-offset:-7px}
   .tile-select:focus-visible{outline:3px solid #e3c99b;outline-offset:-10px}
@@ -108,9 +108,12 @@ const structured={'@context':'https://schema.org','@graph':[
   .grid-bloom-module .bloom-summary{flex-shrink:0}
   @media(max-width:520px){.grid-bloom-module{padding:9px;gap:6px}.bloom-kicker{font-size:8px}.bloom-title{font-size:15px}.bloom-summary{font-size:13px}.bloom-close{font-size:10px;padding:3px 7px}}
 
-  .tile-face{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;position:relative;border:1px solid #686461;background:radial-gradient(ellipse at 42% 40%,#55514e 0%,#423f3e 50%,#292929 100%);box-shadow:inset 0 0 0 4px #393837,inset 0 0 0 5px #6a6258}
+  /* Each project tile has its own natural pastel ground (--tile-color, set per project ID);
+     the stone shading is mixed into it so the face still reads as carved. */
+  .grid-tile{--tile-color:#cfc8bb}
+  .tile-face{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7%;position:relative;border:1px solid color-mix(in srgb,var(--tile-color) 55%,#3a332b);background:radial-gradient(ellipse at 42% 40%,color-mix(in srgb,var(--tile-color) 82%,white) 0%,var(--tile-color) 50%,color-mix(in srgb,var(--tile-color) 72%,#2f2a24) 100%);box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--tile-color) 80%,#3a332b),inset 0 0 0 5px color-mix(in srgb,var(--tile-color) 55%,#3a332b)}
   /* Activity is a marker on the project, not a positioning rule. */
-  .tile-recent-label{display:none;position:absolute;top:10px;right:10px;z-index:3;max-width:44%;color:#f1d18a;text-align:right;text-shadow:0 1px 3px #14100b;font:700 clamp(9px,calc(var(--tile-size,240px) * .045),11px)/1.2 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none}
+  .tile-recent-label{display:none;position:absolute;top:10px;right:10px;z-index:3;max-width:44%;color:#5b3d12;text-align:right;text-shadow:0 1px 0 rgba(255,255,255,.5);font:700 clamp(9px,calc(var(--tile-size,240px) * .045),11px)/1.2 system-ui,sans-serif;letter-spacing:.02em;pointer-events:none}
   .grid-tile--recent .tile-recent-label{display:block}
   .grid-tile--recent .tile-portal{box-shadow:0 0 0 2px #2b2826,0 0 0 5px #dfb95f,0 0 0 7px #63481e,0 0 16px 4px #dfb95f55,inset 0 0 0 3px #18191e,inset 0 0 24px #08070d}
   /* The child face grows into place; the parent remains free for line movement. */
@@ -121,11 +124,12 @@ const structured={'@context':'https://schema.org','@graph':[
     100%{opacity:1;transform:scale(1)}
   }
   .grid-tile--placeholder .tile-portal-cluster,.grid-tile--placeholder .tile-name,.grid-tile--placeholder .tile-select{display:none}
-  .grid-tile--placeholder .tile-face{background:radial-gradient(ellipse at 42% 40%,#49494a,#363638 65%,#2d2d2f);border-color:#646466}
+  .grid-tile--placeholder .tile-face{background:radial-gradient(ellipse at 42% 40%,#49494a,#363638 65%,#2d2d2f);border-color:#646466;box-shadow:inset 0 0 0 4px #393837,inset 0 0 0 5px #6a6258}
+  .grid-tile--placeholder .tile-face::before{border-color:#777068;opacity:.43}
   .grid-tile--placeholder .tile-face::after{content:"";position:absolute;left:50%;top:50%;width:24px;height:24px;transform:translate(-50%,-50%) rotate(45deg);border:1px solid #81818466;box-shadow:inset 2px 2px 3px #1117,1px 1px 1px #aaa2;pointer-events:none}
   .grid-tile--placeholder[data-neutral-variant="1"] .tile-face::after{border-radius:50%;transform:translate(-50%,-50%);}
   .grid-tile--placeholder[data-neutral-variant="2"] .tile-face::after{transform:translate(-50%,-50%);width:18px;height:18px;}
-  .tile-face::before{content:'';position:absolute;inset:9px;border:1px solid #777068;opacity:.43;pointer-events:none}
+  .tile-face::before{content:'';position:absolute;inset:9px;border:1px solid #4a4238;opacity:.3;pointer-events:none}
   /* One shared portal circle; its three diamond markers use the same radius.
      Anchoring to the portal rather than the label keeps every tile symmetric. */
   .tile-portal-cluster{
@@ -136,7 +140,7 @@ const structured={'@context':'https://schema.org','@graph':[
   }
   .tile-mark{
     position:absolute;width:var(--marker-size);height:var(--marker-size);
-    z-index:2;border:1px solid #b6a487;transform:rotate(45deg);
+    z-index:2;border:1px solid rgba(58,50,40,.6);transform:rotate(45deg);
     transition:background-color 180ms,box-shadow 180ms,border-color 180ms
   }
   .tile-mark--top{left:calc(50% - 3.5px);top:calc(0px - var(--marker-edge-gap) - 7px)}
@@ -166,7 +170,7 @@ const structured={'@context':'https://schema.org','@graph':[
   .tile-portal--artwork{overflow:hidden;isolation:isolate}
   .tile-portal-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;pointer-events:none;z-index:0}
   .tile-portal--artwork::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px #18191e,inset 0 0 12px rgba(8,7,13,.6);pointer-events:none;z-index:1}
-  .tile-name{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:89%;font-size:clamp(15px,calc(var(--tile-size,240px) * var(--project-title-scale,.09)),27px);max-width:89%;text-align:center;letter-spacing:.08em;color:#f0d9b2;text-shadow:0 1px 1px #000;white-space:normal;overflow-wrap:break-word;text-wrap:balance;line-height:1.18}
+  .tile-name{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:89%;font-size:clamp(15px,calc(var(--tile-size,240px) * var(--project-title-scale,.09)),27px);max-width:89%;text-align:center;letter-spacing:.08em;color:#352d24;text-shadow:0 1px 0 rgba(255,255,255,.55),0 -1px 0 rgba(0,0,0,.12);white-space:normal;overflow-wrap:break-word;text-wrap:balance;line-height:1.18}
   .grid-tile--long-title .tile-name{letter-spacing:.025em;line-height:1.12}
   .grid-tile--origin .tile-face{border-color:#ac9a86}
   :root{--header-height:52px;--footer-height:calc(var(--header-height) / 3)}

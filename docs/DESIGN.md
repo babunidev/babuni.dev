@@ -19,6 +19,7 @@ The creative direction is recorded in [Concept](CONCEPT.md); accepted and supers
 
 ## Tile visual
 - Stylized low-detail stone square with slight depth, readable title engraved in the stone, project-dependent minimal engravings.
+- Since 2026-12-02 each project tile has its own natural pastel ground colour that fits the project (moss, fern, glacier, heather, amber …), set by stable project ID in `src/lib/project-tile-colors.ts`, with the stone shading mixed over it and a dark engraved title. Empty placeholder tiles stay dark stone.
 - Recessed colored central portal; project logo or themed image inside it.
 - Three small glowing square points (above, left, right of portal) with outward-spreading translucent topic snippets; the four-point sketch was superseded on 2026-10-26. Angular connector strokes remain a possible future visual refinement.
 - Panels are temporary *information snippets*: purpose, behavior, audience, interesting characteristics.

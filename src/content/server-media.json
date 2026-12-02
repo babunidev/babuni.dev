@@ -1663,6 +1663,22 @@
   "bytes": 9688,
   "sha256": "3ec7194a4692f849ed86b453a5caa40700b37e7466fa2d3bc91a60261c782c39"
  },
+ "/screenshots/babuni-dev/2026-12-02/pastel-tiles-desktop-2.webp": {
+  "bytes": 112904,
+  "sha256": "12d67fc209aaba4093b8ebb6ec922b6180b5955cce09c51fc9306710f1c192b9"
+ },
+ "/screenshots/babuni-dev/2026-12-02/pastel-tiles-mobile-2.webp": {
+  "bytes": 43886,
+  "sha256": "066123636d86e8326844a3ee60a89673ab244759dab2647bcad6826c4e36f601"
+ },
+ "/screenshots/babuni-dev/2026-12-02/thumbs/pastel-tiles-desktop-2.webp": {
+  "bytes": 19016,
+  "sha256": "1b46c698a4deb873d693931ddb30f30530b714d4f84ff25300ee455843e3505e"
+ },
+ "/screenshots/babuni-dev/2026-12-02/thumbs/pastel-tiles-mobile-2.webp": {
+  "bytes": 15760,
+  "sha256": "dd4ec0899116d58a9453aab6598f9eba9c1055d6e70992e3fe68f12a8155a9c2"
+ },
  "/screenshots/babuni-dev/verification/about-link-cards-desktop.webp": {
   "bytes": 311134,
   "sha256": "205a2bd1d1d9750404ac1ec6cef69ab296307b3bf7e52f58688236438a6c30da"

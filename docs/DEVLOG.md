@@ -6,6 +6,12 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-02 — Each project in its own colour
+
+The grey stone of the tiles had started to bother me. I asked for every project tile to have its own ground colour, soft pastel tones from nature that suit the project, so the website becomes colourful but stays calm. Claude Code (Claude Opus 5.5) chose 26 tones — glacier for The Great Iceflow Relay, fern for GatherMap, amber for Amberbrew Story, newsprint for Tidningsrundan, lilac for BABUNI.DEV — and kept the stone shading over each colour so the tiles still look carved. The titles turned dark so they stay readable on the light faces. The first browser capture showed every tile in the same beige: a default colour on the tile face was hiding the project's own; the AI moved it one level up. Tests and the build passed and both captures look right; my own look on the phone is still to come.
+
+![Pastel project tiles on a desktop screen](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-tiles-desktop-2.webp) ![Pastel project tiles on a phone-sized screen](https://www.babuni.dev/screenshots/babuni-dev/2026-12-02/pastel-tiles-mobile-2.webp)
+
 ## 2026-12-01 — Tidningsrundan, without the code
 
 The newspaper round got its own route planner and Android app over one week, and it was too much fun to leave off the portfolio. I asked for the documentation only: no GitHub link and no code, because the route data holds the mailbox positions of real households. Claude Code (Claude Opus 5.5) wrote five text modules from the project's README and working notes, kept place names to the villages and left out people's names, maps and route data. A project without portal artwork showed a broken image on its page, so the AI made the page skip the image in that case. Content check, 239 tests and the build passed; the pages were checked in headless Chrome, not yet on my phone. Afterwards I asked for an image too. Claude drew one as SVG — a winter night road, the car, a magazine flying into a row of mailboxes on the left and a left-turn sign — without using any of the project's maps or photos, since those show real mailboxes. It is AI-made artwork, not mine.

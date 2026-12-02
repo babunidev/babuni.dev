@@ -22,6 +22,7 @@ import {parseGridDeepLink,type GridDeepLink} from '../lib/grid-deep-link';
 import { createManualPanState, panIsMoving, queuePointerTravel, stepManualPan } from '../lib/grid-controls';
 import { ProjectPlacement, spiralIndex, visibleCellBounds, type CellCoordinate } from '../lib/project-placement';
 import {gridProjects as demoProjects,recentlyUpdatedIds} from '../lib/grid-projects';
+import {tileColorForProject} from '../lib/project-tile-colors';
 import { topicLabelsForProject, TOPIC_POINTS, chooseAmbientPoint, topicRevealPlan, type TopicPoint } from '../lib/project-topics';
 import { introSequence, INTRO_SPAWN_STAGGER_MS, INTRO_SPAWN_DURATION_MS } from '../lib/grid-intro';
 import { centeredPan, interpolateCenter,
@@ -409,6 +410,7 @@ if (viewport && world && status) {
       delete slot.element.dataset.projectId;delete slot.element.dataset.projectSummary;
       slot.element.classList.remove('grid-tile--origin','grid-tile--long-title','grid-tile--topic-open');
       slot.element.querySelector('.tile-portal')?.replaceChildren();
+      slot.element.style.removeProperty('--tile-color');
       const name=slot.element.querySelector('.tile-name');if(name)name.textContent='';
       control?.removeAttribute('aria-label');
       return;
@@ -417,6 +419,7 @@ if (viewport && world && status) {
     slot.element.dataset.projectId=project.id;
     slot.element.dataset.projectSummary=project.shortSummary;
     slot.element.style.setProperty('--portal-color',project.tint);
+    slot.element.style.setProperty('--tile-color',tileColorForProject(project.id));
     const titleScale=project.name.length<=12?.105:project.name.length<=18?.09:.075;
     slot.element.style.setProperty('--project-title-scale',String(titleScale));
     slot.element.classList.toggle('grid-tile--origin',isOrigin);

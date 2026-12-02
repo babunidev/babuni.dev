@@ -10,6 +10,12 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-02 — Each project tile has its own natural pastel colour
+**Status:** accepted direction (Babuni, 2026-12-02); the individual tones are an AI choice, not yet reviewed by Babuni.
+**Decision:** project tiles no longer share the dark grey stone. Each project has a soft nature-inspired ground colour that fits it, stored by stable project ID in `src/lib/project-tile-colors.ts`; the stone shading is mixed over it. Titles and small marks are dark for contrast. Placeholder tiles stay dark stone.
+**Alternatives (AI-considered):** reuse the existing portal `tint` (too saturated, and almost hidden now that every project has artwork); a colour computed only from the ID (no fit to the project; kept as the fallback for new projects).
+**Open:** Babuni's review of single tones on a phone; whether the bloom cards and reader should pick up the project colour.
+
 ## D-2026-11-25 — Screenshots live in the server's media folder, not in Git
 **Status:** accepted (Babuni, 2026-11-25). Replaces the same day's first version, which committed small WebP copies to Git (`4c1c30a`).
 **Decision:** Git holds the software and its own images; no screenshots. Screenshots are WebP files in `/var/www/babuni.dev/shared/screenshots/`, served at `/screenshots/<project-id>/<folder>/[thumbs/]<name>.webp` through a `screenshots` link that `publish-site.sh` puts in every release (no nginx change, no administrator step). `src/content/server-media.json` in Git lists each file with size and SHA-256. Development screenshots are WebP quality 85 at most 1600 px plus 480 px thumbnails (proposed by Claude Code, Claude Opus 5.5); journals link them by their `https://www.babuni.dev/screenshots/…` address.
