@@ -20,7 +20,7 @@ export interface DemoProject {
   /** Optional public URL for artwork clipped by the shared circular portal. */
   portalArtwork?: string;
 }
-export const DEMO_PROJECT_COUNT=26;
+export const DEMO_PROJECT_COUNT=27;
 export const demoProjects:readonly DemoProject[]=[
   {
     "id": "babuni-dev",
@@ -229,5 +229,12 @@ export const demoProjects:readonly DemoProject[]=[
     "shortSummary": "Left-side-only navigation for a monthly magazine round in Stallarholmen and on Selaön, built from mailboxes recorded on real drives.",
     "evidence": "human-confirmed",
     "tint": "#3f9a7f"
+  },
+  {
+    "id": "babunivibez",
+    "name": "BabuniVibez",
+    "shortSummary": "One personal daily message inspired by world wisdom. An offline-first web app in development.",
+    "evidence": "repo",
+    "tint": "#778b62"
   }
 ];

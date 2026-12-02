@@ -5,6 +5,7 @@ export const TOPIC_POINTS:readonly TopicPoint[]=['top','left','right'];
 /** Nine curated, provisional keywords per project; no release-status claims. */
 export const WOW_ADDON_IDS:readonly string[]=["clearviewforever", "favorcraft", "flourishforever", "gathermap", "resistforever", "roarforever", "socialforever", "classic-wow-addons"];
 export const projectKeywordPools:Readonly<Record<string,readonly string[]>>=Object.freeze({
+  "babunivibez": ["Daily wisdom","World philosophy","Cultural traditions","Symbolic calendars","Personal reflection","Offline web app","Local privacy","No account","One message a day"],
   "clearviewforever": [
     "World of Warcraft add-on",
     "WoW Forever",

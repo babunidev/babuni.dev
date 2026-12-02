@@ -182,5 +182,9 @@
   "tidningsrundan": {
     "status": "needs-repository",
     "note": "Documentation only, by Babuni's decision on 2026-12-01: the project's code and route data stay private (they contain household mailbox positions) and no repository is linked. Its ten standard documents are imported from the local project folder with scripts/import-private-docs.mjs into curated text modules."
+  },
+  "babunivibez": {
+    "status": "needs-confirmation",
+    "note": "Public repository babunidev/BabuniVibez is identified. Curated project modules are pinned to public source 8b13ce8e4c35dfec1fd43d45233b85ab83fc73d2. The automatic repository snapshot is not yet configured because the existing snapshot archive could not be uploaded through the connector. Change to connected and sync the snapshot together when preparing the full catalog."
   }
 }
