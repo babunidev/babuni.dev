@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — BabuniVibez page: reminders, sharing, six languages (2026-12-03)
+- `babunivibez` overview, installation and privacy modules updated for the live app: 1,000 texts in six languages, the optional daily reminder in the installed app, sharing with a link, and the reminder's server-side data (push address, time, time zone, last-sent date; never birthday or message). Sources and resource links pinned to BabuniVibez commit 2b9f450.
+- Verification: `npm run content:check`, `npm run test:grid` (242 passed), `npm run build` (335 pages); new privacy text present in the built output. Claude Code (Claude Opus 5.5).
+
 ### Added — BabuniVibez portal artwork (2026-12-02)
 - `public/portal-content/BabuniVibez.webp` (512×512, lossless WebP, 810 bytes) made from the BabuniVibez app icon's sun rosette, assigned as `portalArtwork` for `babunivibez`, so the tile no longer shows an empty portal.
 - Verification: `npm run content:check`, `npm run test:grid` (242 passed), `npm run build` (335 pages); tile viewed in the locally served build in desktop Chrome. Claude Code (Claude Opus 5.5).

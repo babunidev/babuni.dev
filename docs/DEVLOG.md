@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-03 — BabuniVibez learns to remind and to share
+
+BabuniVibez now speaks six languages, can remind me every day at a time I choose and lets me pass a day's thought on as a card with a link. The project page still promised that nothing is ever sent and that reminders were missing, so I asked for it to match the app. Claude Code (Claude Opus 5.5) rewrote the overview, installation and privacy notes, including exactly what the reminder stores on the server and what it never sees.
+
 ## 2026-12-02 — A sun for the BabuniVibez tile
 
 After the launch I noticed that the BabuniVibez tile had an empty portal. I asked for the app's own rosette to be used. Claude Code (Claude Opus 5.5) converted the sun from the app icon into the portal artwork, checked that content validation, the grid tests and the build still passed, and viewed the tile locally before publishing.

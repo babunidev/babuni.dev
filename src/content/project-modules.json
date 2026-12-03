@@ -1660,8 +1660,8 @@
       "type": "text",
       "title": "BabuniVibez",
       "preview": "A little wisdom for every day, personally woven for you.",
-      "body": "## One day. One message.\n\nWith BabuniVibez, my aim is to bring the world's philosophical, cultural and symbolic traditions together in one quiet daily message. A birthday is enough to begin. The app combines the date with a random value stored only on the device to choose and weave together thoughts from its own library of 477 texts, from historical works to original reflections.\n\nThe first release is an installable web app at [vibez.babuni.dev](https://vibez.babuni.dev/). No app store, account or paid AI service is needed, and daily use works offline once the app has been opened online and shows **Offline ready**. A German and Swedish preview is included.\n\n**Status:** online as a first beta since 2 December 2026. Automated Chromium and WebKit checks pass; tests on physical phones are still in progress.\n\nThe wisdom is meant for reflection, not predictions or scientific personality assessment.",
-      "source": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/README.md",
+      "body": "## One day. One message.\n\nWith BabuniVibez, my aim is to bring the world's philosophical, cultural and symbolic traditions together in one quiet daily message. A birthday is enough to begin. The app reads the date symbolically, combines it with a random value stored only on the device, and chooses and weaves together thoughts from its own library of 1,000 texts, from historical works to original reflections.\n\nThe first release is an installable web app at [vibez.babuni.dev](https://vibez.babuni.dev/), in English, German, Swedish, French, Lithuanian and Spanish. No app store, account or paid AI service is needed, and daily use works offline once the app has been opened online and shows **Offline ready**. The installed app can remind you every day at a time you choose, and each day's message can be shared as a small card with a link, so anyone who receives it can get their own.\n\n**Status:** online as a beta since 2 December 2026. Automated Chromium and WebKit checks pass; tests on physical phones, including reminder delivery, are still in progress.\n\nThe wisdom is meant for reflection, not predictions or scientific personality assessment.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/2b9f450d42d01ff7ac145e0c8ad9f3d16447d538/README.md",
       "credit": "Creative direction: Babuni. Reader copy prepared with ChatGPT (GPT-6.2) and updated for the launch by Claude Code (Claude Opus 5.5) from the public project documentation."
     },
     {
@@ -1669,16 +1669,16 @@
       "type": "text",
       "title": "Install BabuniVibez",
       "preview": "A web app for Android, iPhone, iPad and desktop browsers. No app store needed.",
-      "body": "## Install in a minute\n\n1. Open [vibez.babuni.dev](https://vibez.babuni.dev/) while connected to the internet.\n2. Android or desktop: use the browser's **Install app** option. iPhone or iPad: in Safari, open **Share** and choose **Add to Home Screen**.\n3. Open the installed app once online and wait until it says **Offline ready**.\n4. Enter your birthday. Your daily message is calculated on the device.\n\nThe whole app is about 110 KB to download. No APK or App Store download is required. Browser storage may be cleared or evicted, and installation options vary by device. Automatic reminders while the app is closed are not part of this first release.",
-      "source": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/PWA_INSTALLATION.md"
+      "body": "## Install in a minute\n\n1. Open [vibez.babuni.dev](https://vibez.babuni.dev/) while connected to the internet.\n2. Android or desktop: use the browser's **Install app** option. iPhone or iPad: in Safari, open **Share** and choose **Add to Home Screen**.\n3. Open the installed app once online and wait until it says **Offline ready**.\n4. Enter your birthday. Your daily message is calculated on the device.\n\nThe whole app is about 110 KB to download. No APK or App Store download is required. Browser storage may be cleared or evicted, and installation options vary by device. An optional daily reminder at a time you choose is available in the installed app; on iPhone and iPad it needs iOS 16.4 or later and the Home Screen app.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/2b9f450d42d01ff7ac145e0c8ad9f3d16447d538/docs/PWA_INSTALLATION.md"
     },
     {
       "id": "privacy",
       "type": "text",
       "title": "Privacy & local data",
-      "preview": "Your birthday stays on your device. No account, tracking or remote message generation.",
-      "body": "BabuniVibez keeps the birthday and a locally generated personal seed in browser storage. The daily message is calculated with the bundled library; the page itself is not allowed to send data anywhere, and no cookies, analytics or third-party scripts are used. The profile can be erased in the settings.\n\nThe first download and later updates use HTTPS. Like any web host, the server sees ordinary connection details such as an IP address and which app files were requested, never the birthday or the message. Browser and operating-system storage policies may remove local data, and device backups cannot be prevented by a website.",
-      "source": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/WEB_SECURITY.md"
+      "preview": "Your birthday stays on your device. Only the reminder settings you choose are stored, and only if you use them.",
+      "body": "BabuniVibez keeps the birthday and a locally generated personal seed in browser storage. The daily message is calculated with the bundled library on the device; no cookies, analytics or third-party scripts are used. The profile can be erased in the settings.\n\nThe optional daily reminder is the only thing the server stores, and only if you turn it on: the push address your browser creates for the app, the time you chose, your time zone and the date of the last reminder. Never the birthday or the message. At the chosen time the server sends an empty, encrypted wake-up; the text in the notification was calculated on your phone in advance. Turning the reminder off or erasing the profile deletes the record. The push services of Google, Apple, Mozilla or Microsoft deliver the wake-up and see its timing.\n\nThe first download and later updates use HTTPS. Like any web host, the server sees ordinary connection details such as an IP address and which app files were requested, never the birthday or the message. Browser and operating-system storage policies may remove local data, and device backups cannot be prevented by a website.",
+      "source": "https://github.com/babunidev/BabuniVibez/blob/2b9f450d42d01ff7ac145e0c8ad9f3d16447d538/docs/PRIVACY.md"
     },
     {
       "id": "resources",
@@ -1692,15 +1692,15 @@
         },
         {
           "label": "Project concept",
-          "href": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/CONCEPT.md"
+          "href": "https://github.com/babunidev/BabuniVibez/blob/2b9f450d42d01ff7ac145e0c8ad9f3d16447d538/docs/CONCEPT.md"
         },
         {
           "label": "Development journal",
-          "href": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/DEVLOG.md"
+          "href": "https://github.com/babunidev/BabuniVibez/blob/2b9f450d42d01ff7ac145e0c8ad9f3d16447d538/docs/DEVLOG.md"
         },
         {
           "label": "Roadmap",
-          "href": "https://github.com/babunidev/BabuniVibez/blob/2e3baa0f4918bc8195eb0aa5654cc330ccbeefbe/docs/ROADMAP.md"
+          "href": "https://github.com/babunidev/BabuniVibez/blob/2b9f450d42d01ff7ac145e0c8ad9f3d16447d538/docs/ROADMAP.md"
         }
       ]
     }
