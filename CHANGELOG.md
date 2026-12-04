@@ -7,7 +7,7 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 ## [Unreleased]
 
 ### Added — Documentation inbox and session-start reminder (2026-12-04)
-- `docs/INBOX.md`: raw, tagged notes captured at every step, processed into the journal, decisions, roadmap and other documents once per feature or day.
+- `docs/INBOX.md`: raw, tagged notes captured at every step, processed into the journal, decisions, roadmap and other documents once per feature or day. Later the same day the inbox became local only: listed in `.gitignore` and removed from the repository.
 - `AGENTS.md`: new section "Capture now, write up later"; the documentation workflow in `docs/DOCUMENTATION.md` and its document table now include the inbox.
 - Outside the repository: a global Claude Code start-up hook (`~/.claude/hooks/doc-inbox-check.sh`, registered in `~/.claude/settings.json`) reports inbox notes from earlier days and a recent commit day without a DEVLOG entry, in every project.
 - Verification: the hook script tested on a throwaway repository (pending notes, missing journal day, example block ignored, silent when clean) and run against babuni.dev and MorkahjaWebApp (silent). Claude Code (Claude Opus 5.5).
