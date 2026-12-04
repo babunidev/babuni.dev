@@ -42,6 +42,7 @@ A small change may need only two or three sentences. Group related micro-steps. 
 | `docs/DESIGN.md` | What are the visual and interaction choices? |
 | `docs/CONTENT.md` | How is the material organized and published? |
 | `docs/AI_COLLABORATION.md` | How do I work with AI here, and who did what? |
+| `docs/INBOX.md` | Which raw notes are still waiting to be written into the documents above? |
 | `AGENTS.md` | What must contributors and AI agents obey in this repository? |
 
 Only `README.md`, `AGENTS.md`, `LICENSE` and `CHANGELOG.md` belong in the repository root; every other document lives in `docs/`. `docs/AI_COLLABORATION.md` keeps the same short text in every repository and receives no dated entries; the journal and the changelog record each contribution, naming the tool and model. Use only files the project needs. Story archives, games, websites, addons and tools need different structures. Canonical world material and historical source archives retain their own authority.
@@ -65,7 +66,7 @@ Do not guess test outcomes, acceptance, dates, commits, quotes or history. Prese
 1. Read `AGENTS.md`, this guide, related documentation and the actual source/history. Resolve contradictions rather than assuming one document is current.
 2. Identify the reader and the document's job. Improve the opening, order and navigation before polishing individual sentences.
 3. Preserve facts, creative decisions, canon, technical restrictions, public privacy boundaries, licensing and third-party credit. Keep significant historical material in a discoverable place.
-4. Make reviewable edits. For substantial implementation, update the relevant roadmap, decision record, changelog and brief development entry alongside code when practical.
+4. Make reviewable edits. Write the changelog entry with every change. Capture the creative's input at once as raw notes in `docs/INBOX.md`, and write the roadmap, decision record and development entry from them once per feature or day, then empty the inbox. A repository's `AGENTS.md` gives the details.
 5. For discussion-only or documentation-only work, say so; never invent an implementation or test. Check relative links, titles, status language and the diff.
 6. Keep credentials, private conversations, real member/player records, tokens, personal information, unpublished secrets and unrelated details out of public repositories.
 

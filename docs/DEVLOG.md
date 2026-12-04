@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-04 — Capture now, write up later
+
+Documenting everything after every small change takes longer than the change itself, yet the journal is only precise because it is written while my wishes are still in the conversation. A write-up done days later would know what changed but not what I wanted or rejected. Claude Code (Claude Opus 5.5) explained where the time goes: reading and reconciling about 9,000 lines across some twenty documents, not committing. So I chose to split the work. Each step now gets its changelog line and one or two raw notes in a single inbox, and the journal, decisions and roadmap are written from those notes once per feature or day. Claude Code wrote the inbox, the rule and a start-up check for all my projects that reminds me when notes from an earlier day are still waiting.
+
 ## 2026-12-03 — BabuniVibez learns to remind and to share
 
 BabuniVibez now speaks six languages, can remind me every day at a time I choose and lets me pass a day's thought on as a card with a link. The project page still promised that nothing is ever sent and that reminders were missing, so I asked for it to match the app. Claude Code (Claude Opus 5.5) rewrote the overview, installation and privacy notes, including exactly what the reminder stores on the server and what it never sees.

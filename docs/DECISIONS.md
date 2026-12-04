@@ -1016,3 +1016,11 @@ To make the reuse terms explicit, I approved MIT for original website software; 
 ## 2026-12-02 — BabuniVibez reader preparation
 
 My direction is to distribute the web app through the portfolio and defer native publication. ChatGPT (GPT-6.2) chose the existing project reader instead of an independent landing-page layout, a provisional olive tint, and a separate preparation branch because main is published daily. This is a reversible implementation choice, not a live publication. The eventual install link and automatic repository snapshot are outstanding. No existing grid movement, project identity or behavior is changed.
+
+
+## 2026-12-04 — Capture documentation input at every step, write it up once per feature or day
+**Status:** Accepted by Babuni.
+**Creative direction (Babuni, 2026-12-04):** The changelog is updated at every step, but not the whole documentation for every small change. My input must not be diluted by documenting later, and I must not forget to document.
+**AI proposal (Claude Code, Claude Opus 5.5), accepted:** One inbox file per project (`docs/INBOX.md`) with tagged raw notes written at every step; processing into DEVLOG, DECISIONS, ROADMAP and the other documents once per feature or day, ideally in the same session; a global start-up hook that reports unprocessed notes from earlier days and a recent commit day without a DEVLOG entry.
+**Alternatives:** Full documentation at every step (too slow for small changes); a DEVLOG written later from commits only (loses the creative's input, the approach first adopted in MorkahjaWebApp's D-083); a separate raw copy of each document (more files to watch, no benefit over one tagged inbox).
+**Evidence:** `AGENTS.md`, `docs/INBOX.md`, `docs/DOCUMENTATION.md`, `~/.claude/hooks/doc-inbox-check.sh` (outside the repository).

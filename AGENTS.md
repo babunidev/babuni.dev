@@ -32,7 +32,15 @@ The repository root holds only `README.md`, `AGENTS.md`, `LICENSE` and `CHANGELO
 - docs/ROADMAP.md: keep status truthful and distinguish planned from built.
 - docs/CONCEPT.md: revise only when Babuni confirms a substantial change to vision.
 
-Prefer documentation updates in the same commit as the implementation. If a discussion changed direction but produced no code, record it as a design entry, **not** an implementation in CHANGELOG.
+If a discussion changed direction but produced no code, record it as a design entry, **not** an implementation in CHANGELOG.
+
+## Capture now, write up later (Babuni, 4 December 2026)
+
+A full documentation pass after every small step costs more than the step. Writing it up only later loses Babuni's input, because the conversation is gone by then. So capture and write-up are separate:
+
+- **At every step, in the same commit:** a `CHANGELOG.md` bullet, plus one or two raw lines in `docs/INBOX.md` under today's date: what Babuni asked for and why, corrections, rejected options and ideas for later, faithfully paraphrased (short quotes only where publishable). Tag each line `[devlog]`, `[decision]`, `[roadmap]`, `[design]`, `[architecture]` or `[content]`. Appending needs no reading of the other documents.
+- **Once per feature or day:** process the inbox into `docs/DEVLOG.md`, `docs/DECISIONS.md`, `docs/ROADMAP.md` and the other documents, then delete the processed notes. Do it in the same session as the work while the conversation is still available; the start-of-day reminder is only the backup.
+- **At session start:** a global Claude Code hook (`~/.claude/hooks/doc-inbox-check.sh`) reports inbox notes from earlier days and a recent working day with commits but no DEVLOG entry. If it does, offer to process them before other work. A DEVLOG entry written only from commits must be marked as a retrospective reconstruction.
 
 ## Sources and privacy
 

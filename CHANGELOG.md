@@ -6,6 +6,12 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Documentation inbox and session-start reminder (2026-12-04)
+- `docs/INBOX.md`: raw, tagged notes captured at every step, processed into the journal, decisions, roadmap and other documents once per feature or day.
+- `AGENTS.md`: new section "Capture now, write up later"; the documentation workflow in `docs/DOCUMENTATION.md` and its document table now include the inbox.
+- Outside the repository: a global Claude Code start-up hook (`~/.claude/hooks/doc-inbox-check.sh`, registered in `~/.claude/settings.json`) reports inbox notes from earlier days and a recent commit day without a DEVLOG entry, in every project.
+- Verification: the hook script tested on a throwaway repository (pending notes, missing journal day, example block ignored, silent when clean) and run against babuni.dev and MorkahjaWebApp (silent). Claude Code (Claude Opus 5.5).
+
 ### Changed — BabuniVibez page: reminders, sharing, six languages (2026-12-03)
 - `babunivibez` overview, installation and privacy modules updated for the live app: 1,000 texts in six languages, the optional daily reminder in the installed app, sharing with a link, and the reminder's server-side data (push address, time, time zone, last-sent date; never birthday or message). Sources and resource links pinned to BabuniVibez commit 2b9f450.
 - Verification: `npm run content:check`, `npm run test:grid` (242 passed), `npm run build` (335 pages); new privacy text present in the built output. Claude Code (Claude Opus 5.5).
