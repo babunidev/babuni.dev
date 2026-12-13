@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-13 — Follow the journey from the play page
+
+To let visitors subscribe without leaving the play reader, I asked for the existing email form below the voting links. ChatGPT (GPT-6.2) reused the cached Follow module and existing sandboxed renderer, keeping the original Follow reader available. Source review only; build, browser rendering and deployment remain unverified.
+
 ## 2026-12-13 — Distinct voting buttons
 
 The matching buttons looked too similar to me, so I asked for BrowserMMORPG to have its own identity, suggesting purple. ChatGPT (GPT-6.2) changed only the second link's styling, choosing violet, white lettering and rounded corners. Source-level review only; build, browser appearance and deployment remain unverified.

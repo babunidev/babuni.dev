@@ -5,6 +5,7 @@ import {appendModuleQr} from './module-qr.ts';
 import {videosForModule,type ProjectModule} from '../lib/project-modules';
 import {renderVideo,stopPlayers} from './module-preview';
 import {renderSignup} from './module-signup';
+import {projectModuleLoader} from '../lib/project-module-loader';
 import {renderDocument} from './document-reader';
 import {createDocumentBody} from './document-body';
 import {installReaderDismissal} from './reader-dismissal';
@@ -68,6 +69,13 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
       secondVote.style.cssText='display:inline-block;padding:6px 12px;background:#6D28D9;color:#fff;border:1px solid #6D28D9;border-radius:6px;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;text-decoration:none;margin-left:8px;margin-top:4px';
       secondVote.rel='nofollow noopener noreferrer';secondVote.target='_blank';
       row.append(vote,document.createComment(' bg-WGo3rtGy '),secondVote);content.append(row);
+      const follow=projectModuleLoader.get('morkahja-rpg')?.find(item=>item.id==='follow'&&item.type==='signup');
+      const signup=follow&&renderSignup(follow);
+      if(signup){
+        const heading=document.createElement('h2');heading.textContent=follow.title;
+        const intro=document.createElement('p');intro.textContent=follow.preview;
+        content.append(heading,intro,signup);
+      }
     }
     if(module.type==='signup'){
       const intro=document.createElement('p');intro.textContent=module.preview;content.append(intro);

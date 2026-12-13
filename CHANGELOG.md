@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Newsletter on Play Morkahja (2026-12-13)
+- Display the existing Follow the journey subscription form below the voting links, reusing the cached project module and sandboxed signup renderer.
+
 ### Changed — BrowserMMORPG voting button (2026-12-13)
 - Give the BrowserMMORPG link its own purple, rounded style; preserve the BrowserGames.cc button and both destinations.
 
