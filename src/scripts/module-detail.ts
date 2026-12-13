@@ -62,7 +62,12 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
       vote.style.cssText='display:inline-block;padding:4px 12px;background:#000;color:#08D97D;border:1px solid #08D97D;font-family:monospace;font-size:12px;text-decoration:none';
       vote.rel='nofollow noopener noreferrer';vote.target='_blank';
       const row=document.createElement('div');row.style.cssText='margin-top:16px;text-align:center';
-      row.append(vote,document.createComment(' bg-WGo3rtGy '));content.append(row);
+      const secondVote=document.createElement('a');
+      secondVote.href='https://browsermmorpg.com/vote.php?id=2067';
+      secondVote.title='Vote on BrowserMMORPG';secondVote.textContent='Vote on BrowserMMORPG';
+      secondVote.style.cssText=vote.style.cssText+';margin-left:8px;margin-top:4px';
+      secondVote.rel='nofollow noopener noreferrer';secondVote.target='_blank';
+      row.append(vote,document.createComment(' bg-WGo3rtGy '),secondVote);content.append(row);
     }
     if(module.type==='signup'){
       const intro=document.createElement('p');intro.textContent=module.preview;content.append(intro);

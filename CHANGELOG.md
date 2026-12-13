@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — BrowserMMORPG voting link (2026-12-13)
+- Add a direct BrowserMMORPG voting button alongside the existing BrowserGames.cc button in the Play Morkahja reader, without external scripts.
+
 ### Added — Morkahja directory backlink (2026-12-13)
 - Add the BrowserGames.cc Vote4Us button below the play link in the public Play Morkahja reader only; no game interface changes or third-party scripts.
 

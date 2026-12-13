@@ -10,6 +10,9 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-13 — BrowserMMORPG direct voting link
+**Status:** Accepted. The creative supplied the direct voting URL and approved a second button rather than the external rating-card script, following AI advice to avoid third-party execution. AI chose matching styling and a descriptive label. Build and live verification remain pending.
+
 ## D-2026-12-13 — Directory backlink in Play Morkahja
 **Status:** Accepted. The creative chose the supplied voting button beneath the play link in the public reader, not in the game or global footer. AI selected native DOM construction, spacing and nofollow for the reciprocal link. Deployment and directory validation remain pending.
 

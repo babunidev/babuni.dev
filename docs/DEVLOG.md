@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-13 — Second directory voting button
+
+After finding the direct BrowserMMORPG voting URL, I approved a second button beside the existing one instead of embedding the external rating-card script. ChatGPT (GPT-6.2) added a matching native link and preserved the first button. The earlier deployment and first button appearance were confirmed by me; the new change has only been reviewed at source level, with build, deployment and voting behavior untested.
+
 ## 2026-12-13 — Morkahja directory listing
 
 For free game discovery, I chose the directory's Vote4Us button beneath the Play Morkahja link in the public reader, rather than adding advertising to the game or global footer. ChatGPT (GPT-6.2) inspected the reader and added the supplied link and verification comment using native DOM elements, with no external scripts. The link opens in a new tab and is marked nofollow. Source inspection only; build, browser checks, deployment and directory approval remain unverified.
