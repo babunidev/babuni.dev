@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-13 — Morkahja directory listing
+
+For free game discovery, I chose the directory's Vote4Us button beneath the Play Morkahja link in the public reader, rather than adding advertising to the game or global footer. ChatGPT (GPT-6.2) inspected the reader and added the supplied link and verification comment using native DOM elements, with no external scripts. The link opens in a new tab and is marked nofollow. Source inspection only; build, browser checks, deployment and directory approval remain unverified.
+
 ## 2026-12-04 — Capture now, write up later
 
 Documenting everything after every small change takes longer than the change itself, yet the journal is only precise because it is written while my wishes are still in the conversation. A write-up done days later would know what changed but not what I wanted or rejected. Claude Code (Claude Opus 5.5) explained where the time goes: reading and reconciling about 9,000 lines across some twenty documents, not committing. So I chose to split the work. Each step now gets its changelog line and one or two raw notes in a single inbox, and the journal, decisions and roadmap are written from those notes once per feature or day. Claude Code wrote the inbox, the rule and a start-up check for all my projects that reminds me when notes from an earlier day are still waiting. Because all my repositories are public, I decided to keep the raw inbox on my own computer only; just the finished entries get published.

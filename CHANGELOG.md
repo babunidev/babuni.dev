@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Morkahja directory backlink (2026-12-13)
+- Add the BrowserGames.cc Vote4Us button below the play link in the public Play Morkahja reader only; no game interface changes or third-party scripts.
+
 ### Added — Documentation inbox and session-start reminder (2026-12-04)
 - `docs/INBOX.md`: raw, tagged notes captured at every step, processed into the journal, decisions, roadmap and other documents once per feature or day. Later the same day the inbox became local only: listed in `.gitignore` and removed from the repository.
 - `AGENTS.md`: new section "Capture now, write up later"; the documentation workflow in `docs/DOCUMENTATION.md` and its document table now include the inbox.

@@ -10,6 +10,9 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-13 — Directory backlink in Play Morkahja
+**Status:** Accepted. The creative chose the supplied voting button beneath the play link in the public reader, not in the game or global footer. AI selected native DOM construction, spacing and nofollow for the reciprocal link. Deployment and directory validation remain pending.
+
 ## D-2026-12-02 — Each project tile has its own natural pastel colour
 **Status:** accepted direction (Babuni, 2026-12-02); the individual tones are an AI choice, not yet reviewed by Babuni.
 **Decision:** project tiles no longer share the dark grey stone. Each project has a soft nature-inspired ground colour that fits it, stored by stable project ID in `src/lib/project-tile-colors.ts`; the stone shading is mixed over it. Titles and small marks are dark for contrast. Placeholder tiles got quieter pastel tones the same day (Babuni: they must have a colour too), replacing the first version's dark stone.

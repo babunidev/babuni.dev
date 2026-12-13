@@ -55,6 +55,15 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
     if(module.type==='video')for(const video of videosForModule(module))content.append(renderVideo(video));
     if(module.type==='resources')for(const item of module.links??[]){const link=document.createElement('a');link.href=item.href;link.textContent=item.label;link.className='bloom-action';link.target='_blank';link.rel='noopener noreferrer';content.append(link);}
     if(module.type==='resources')appendModuleQr(content,module);
+    if(module.type==='resources'&&module.id==='play'&&module.links?.some(item=>item.href==='https://www.babuni.dev/Morkahja/')){
+      const vote=document.createElement('a');
+      vote.href='https://browsergames.cc/vote/253?code=bg-WGo3rtGy';
+      vote.title='Browsergame Links';vote.textContent='Vote4Us';
+      vote.style.cssText='display:inline-block;padding:4px 12px;background:#000;color:#08D97D;border:1px solid #08D97D;font-family:monospace;font-size:12px;text-decoration:none';
+      vote.rel='nofollow noopener noreferrer';vote.target='_blank';
+      const row=document.createElement('div');row.style.cssText='margin-top:16px;text-align:center';
+      row.append(vote,document.createComment(' bg-WGo3rtGy '));content.append(row);
+    }
     if(module.type==='signup'){
       const intro=document.createElement('p');intro.textContent=module.preview;content.append(intro);
       const signup=renderSignup(module);if(signup)content.append(signup);
