@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-13 — Play page visual approval
+
+After the voting buttons and email form were brought together, the resulting layout looked right to me. ChatGPT (GPT-6.2) recorded my visual approval; this is human feedback, not an automated browser test or confirmation of successful voting or email delivery.
+
 ## 2026-12-13 — Follow the journey from the play page
 
 To let visitors subscribe without leaving the play reader, I asked for the existing email form below the voting links. ChatGPT (GPT-6.2) reused the cached Follow module and existing sandboxed renderer, keeping the original Follow reader available. Source review only; build, browser rendering and deployment remain unverified.

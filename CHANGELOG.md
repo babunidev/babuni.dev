@@ -6,6 +6,8 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+- Record Babuni's visual approval of the Play Morkahja voting and newsletter layout (documentation only).
+
 ### Added — Newsletter on Play Morkahja (2026-12-13)
 - Display the existing Follow the journey subscription form below the voting links, reusing the cached project module and sandboxed signup renderer.
 
