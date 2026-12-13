@@ -54,7 +54,7 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
       figure.append(image,caption,fullscreen);content.append(figure);
     }
     if(module.type==='video')for(const video of videosForModule(module))content.append(renderVideo(video));
-    if(module.type==='resources')for(const item of module.links??[]){const link=document.createElement('a');link.href=item.href;link.textContent=item.label;link.className='bloom-action';link.target='_blank';link.rel='noopener noreferrer';content.append(link);}
+    if(module.type==='resources')for(const item of module.links??[]){const link=document.createElement('a');link.href=item.href;link.textContent=item.label;link.className='bloom-action';if(module.id==='play'&&item.href==='https://www.babuni.dev/Morkahja/')link.classList.add('morkahja-play-action');link.target='_blank';link.rel='noopener noreferrer';content.append(link);}
     if(module.type==='resources')appendModuleQr(content,module);
     if(module.type==='resources'&&module.id==='play'&&module.links?.some(item=>item.href==='https://www.babuni.dev/Morkahja/')){
       const vote=document.createElement('a');

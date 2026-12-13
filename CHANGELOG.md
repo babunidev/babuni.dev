@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Morkahja Play button (2026-12-14)
+- Enlarge the game link in the Play reader and use a red-and-gold cut-corner frame inspired by the game's WordButton. Preserve its destination, voting links and newsletter.
+
 - Record Babuni's visual approval of the Play Morkahja voting and newsletter layout (documentation only).
 
 ### Added — Newsletter on Play Morkahja (2026-12-13)

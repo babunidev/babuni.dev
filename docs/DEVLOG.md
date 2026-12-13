@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-14 — A clearer entrance to Morkahja
+
+For visitors arriving from browser game directories, I wanted the Play button to be larger and recognizable as part of Morkahja. ChatGPT (GPT-6.2) inspected the game's WordButton and adapted its red-and-gold cut-corner frame to the portfolio reader, choosing a responsive 320px maximum width and 64px minimum height. The destination and surrounding controls remain unchanged. Source review only; build, browser appearance and deployment remain unverified.
+
 ## 2026-12-13 — Play page visual approval
 
 After the voting buttons and email form were brought together, the resulting layout looked right to me. ChatGPT (GPT-6.2) recorded my visual approval; this is human feedback, not an automated browser test or confirmation of successful voting or email delivery.

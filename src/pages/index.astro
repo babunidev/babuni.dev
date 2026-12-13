@@ -314,6 +314,11 @@ const structured={'@context':'https://schema.org','@graph':[
   .module-document pre{white-space:pre-wrap;padding:16px;background:#15151b;overflow:auto}
   .module-document h2,.module-document h3,.module-document h4{line-height:1.25;margin-top:1.8em}
   .module-document a,.module-detail-content>a{color:#e8d3b0}
+  /* Morkahja WordButton-inspired frame, scoped to the full Play reader. */
+  .module-detail-content>a.morkahja-play-action{display:flex;align-items:center;justify-content:center;width:min(100%,320px);min-height:64px;margin:12px auto;padding:14px 24px;background:#330000e0;color:#ffcc66;font:600 clamp(20px,4vw,26px)/1.2 Georgia,serif;letter-spacing:.02em;text-align:center;border:10px solid transparent;border-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d8b06a%22%20opacity%3D%22.94%22%3E%3Cpath%20d%3D%22M8%203.5H92L96.5%208V92L92%2096.5H8L3.5%2092V8Z%22%2F%3E%3Cpath%20d%3D%22M7%200.5H93L99.5%207V93L93%2099.5H7L0.5%2093V7Z%22%20stroke-dasharray%3D%2224%203%2017%202.5%2030%203.5%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 10 repeat;border-radius:0;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+  .module-detail-content>a.morkahja-play-action:hover,.module-detail-content>a.morkahja-play-action:focus-visible{background-color:#571515;color:#ffe0a3}
+  .module-detail-content>a.morkahja-play-action:focus-visible{outline:none;box-shadow:inset 0 0 0 2px #ffe0a3}
+
   .module-document :not(pre)>code{font-size:.9em;padding:.12em .3em;background:#15151b;border-radius:3px}
   .module-document blockquote{margin:1.2em 0;padding:.1em 1em;border-left:3px solid #ae9875;color:#cfc6bb}
   .module-document li>p{margin:.35em 0}

@@ -10,6 +10,9 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-14 — Prominent Morkahja Play button
+**Status:** Accepted direction. The creative requested a larger button in Morkahja's own design. AI adapted the game's WordButton frame in the full reader only rather than changing the generic resource links. Exact sizing and frame adaptation are AI choices; visual review pending.
+
 ## D-2026-12-13 — Newsletter on Play Morkahja
 **Status:** Accepted direction. The creative requested the existing email subscription form below the voting links. AI chose to reuse the existing Follow module and sandboxed renderer rather than duplicate the mailing-list configuration. The standalone Follow module remains unchanged. Babuni subsequently approved the resulting layout visually; automated browser checks and submission behavior remain unverified.
 
