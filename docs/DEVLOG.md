@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-13 — Distinct voting buttons
+
+The matching buttons looked too similar to me, so I asked for BrowserMMORPG to have its own identity, suggesting purple. ChatGPT (GPT-6.2) changed only the second link's styling, choosing violet, white lettering and rounded corners. Source-level review only; build, browser appearance and deployment remain unverified.
+
 ## 2026-12-13 — Second directory voting button
 
 After finding the direct BrowserMMORPG voting URL, I approved a second button beside the existing one instead of embedding the external rating-card script. ChatGPT (GPT-6.2) added a matching native link and preserved the first button. The earlier deployment and first button appearance were confirmed by me; the new change has only been reviewed at source level, with build, deployment and voting behavior untested.

@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — BrowserMMORPG voting button (2026-12-13)
+- Give the BrowserMMORPG link its own purple, rounded style; preserve the BrowserGames.cc button and both destinations.
+
 ### Added — BrowserMMORPG voting link (2026-12-13)
 - Add a direct BrowserMMORPG voting button alongside the existing BrowserGames.cc button in the Play Morkahja reader, without external scripts.
 

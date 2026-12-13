@@ -65,7 +65,7 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
       const secondVote=document.createElement('a');
       secondVote.href='https://browsermmorpg.com/vote.php?id=2067';
       secondVote.title='Vote on BrowserMMORPG';secondVote.textContent='Vote on BrowserMMORPG';
-      secondVote.style.cssText=vote.style.cssText+';margin-left:8px;margin-top:4px';
+      secondVote.style.cssText='display:inline-block;padding:6px 12px;background:#6D28D9;color:#fff;border:1px solid #6D28D9;border-radius:6px;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;text-decoration:none;margin-left:8px;margin-top:4px';
       secondVote.rel='nofollow noopener noreferrer';secondVote.target='_blank';
       row.append(vote,document.createComment(' bg-WGo3rtGy '),secondVote);content.append(row);
     }
