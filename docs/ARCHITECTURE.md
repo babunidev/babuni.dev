@@ -4,6 +4,10 @@
 
 **How to read this document:** The architecture overview and responsibilities describe current design boundaries. Much of the dated material below records the state of **earlier prototypes**, including work since superseded. Statements such as “not implemented” or “still pending” inside those historical sections apply to their original checkpoints, not automatically to today's repository. Check the present code and [changelog](../CHANGELOG.md) before treating an old note as current. The [concept](CONCEPT.md) explains creative purpose; [design](DESIGN.md) defines interaction; [decisions](DECISIONS.md) tracks choices; the [journal](DEVLOG.md) preserves implementation and verification history.
 
+## Optional aggregate visitor statistics — 2026-12-14
+
+The static site remains static. A separate loopback-only Python/SQLite service accepts a small allowlisted event and increments one daily aggregate; a dedicated Nginx location proxies the endpoint without access logs or browser-identifying headers. No public read API is provided. Production enablement is an explicit operator task; see [visitor statistics](VISITOR_STATISTICS.md).
+
 ## Responsibilities
 
 - **Astro:** routing, layout shell, static content generation, HTML metadata, deployable build.
