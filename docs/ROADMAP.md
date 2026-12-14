@@ -2,7 +2,7 @@
 
 ## Portfolio discovery and interaction — 2026-12-14
 
-- [x] Prioritize recently updated projects in initial living-grid placement. *Live 2026-12-14; BABUNI.DEV keeps the centre until Babuni decides.*
+- [x] Prioritize recently updated projects in initial living-grid placement. *Live 2026-12-14; BABUNI.DEV is always the centre tile.*
 - [x] Website-wide public-content search with results opening the exact grid reader. *Live 2026-12-14 (magnifier in the header).*
 - [x] About contact/feedback form delivering email through an approved private configuration. *Live 2026-12-14: "Write to me" in About, sent through a Porkbun mailbox; recipient and login only on the server. A test message arrived at babuni@babuni.dev (confirmed by Babuni).*
 - [x] About privacy information at the bottom; audit external integrations and server logging. *Done 2026-12-14: checked the server (standard Nginx access log, kept 14 days) and the embeds (YouTube, EmailOctopus sign-up, games with their own policies); About's "Privacy" section says so in two short paragraphs. Babuni decided no server change is needed.*
@@ -10,9 +10,8 @@
 - [x] RSS feeds for published development journal/changelog entries. *Live 2026-12-14: `/rss.xml` and one feed per project.*
 - [x] Share project tiles, bloom modules and readers with content-specific social previews. *Live 2026-12-14 (`/s/…` links); not yet checked in real messengers.*
 - [x] Browser Back/Forward navigation through semantic grid depths. *Live 2026-12-14.*
-- [ ] Explore project status markers; taxonomy and visual implementation remain open.
 
-**Next:** the administrator step was done on 2026-12-14 (404 line, contact service, statistics receiver), and counting is on since Babuni approved it the same evening; Babuni Admin's Statistics tab reads the counts. Babuni checked the site on a phone. Still open: share previews in real messengers, whether the newest project takes the centre, and status markers. Choices made by Claude Code where the roadmap was open are listed in [Decisions](DECISIONS.md) ("How the discovery roadmap was built").
+**Next:** the administrator step was done on 2026-12-14 (404 line, contact service, statistics receiver), and counting is on since Babuni approved it the same evening; Babuni Admin's Statistics tab reads the counts. Babuni checked the site on a phone. Still open: share previews in real messengers. Choices made by Claude Code where the roadmap was open are listed in [Decisions](DECISIONS.md) ("How the discovery roadmap was built").
 
 Keep the existing Projects dropdown and underlying search-engine-readable pages; do not introduce a conventional browsing interface. See [developer handoff](PORTFOLIO_DISCOVERY_ROADMAP.md) for source findings, acceptance criteria and open choices.
 

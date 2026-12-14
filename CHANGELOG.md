@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Fixed — Documentation: only Babuni's ideas on the roadmap (2026-12-14)
+- BABUNI.DEV is always the centre tile; DECISIONS, ROADMAP, the discovery roadmap, DESIGN and the journal no longer call this open (the "open" wording came from ChatGPT's planning text).
+- Removed "project status markers" from ROADMAP and the discovery roadmap, and from the journal: it was ChatGPT's suggestion, not Babuni's idea.
+
 ### Changed — Privacy section in About (2026-12-14)
 - "Website statistics" in About became "Privacy": the counter, the server's standard access log (IP address, time, page, browser; deleted after 14 days), YouTube embeds loading when they appear, newsletter sign-ups and the games' own policies, in two short paragraphs. No server change.
 

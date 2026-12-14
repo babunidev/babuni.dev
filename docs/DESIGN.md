@@ -15,7 +15,7 @@ The creative direction is recorded in [Concept](CONCEPT.md); accepted and supers
 - **Back/Forward** follows the grid's own steps and reuses their normal transitions; nothing jumps or skips the tempo of a running shift.
 
 ## Current design direction — project assortment and activity (2026-10-30)
-- BABUNI.DEV remains the first tile at startup. **Since 2026-12-14 (Babuni's direction)** the other projects start in order of their newest verified public branch-head commit, spiralling outward from the centre, instead of being shuffled once per page load; undated projects follow in catalog order. Grid shifts move existing project identities without reordering them.
+- BABUNI.DEV is always the centre tile (Babuni's rule). **Since 2026-12-14 (Babuni's direction)** the other projects start in order of their newest verified public branch-head commit, spiralling outward from the centre, instead of being shuffled once per page load; undated projects follow in catalog order. Grid shifts move existing project identities without reordering them.
 - Recently updated projects have a gold "Recently updated" label in the tile's upper-right corner and a second gold ring outside the portal rim; styling follows the semantic project identity when DOM slots are recycled.
 - The recent-update marker is separate from placement (placement uses all dated projects; the marker only the newest few). Provisional AI policy: the five newest verified, public branch-head commits within fourteen days. Undated, old, private and invalid records have no marker. Build refreshes the public activity cache, while local development reads the latest available verified cache.
 - The 30 October code changes were recorded, but the specific randomized-order and activity-indicator browser outcome remained unverified in that change record. Preserve the distinction between the approved direction and measured behavior.
@@ -564,7 +564,7 @@ Mighty Morkah displays its supplied WebP through the existing circular mask. Sca
 Elixior displays Elexior.webp through the existing round mask. Scale, positioning and timing remain unchanged.
 
 
-## 2026-10-29 — Chronological first spiral (current ordering)
+## 2026-10-29 — Chronological first spiral (superseded: BABUNI.DEV is always the centre tile)
 
 Babuni.dev requested that newest project work appear first and chose public documentation commit dates for private-code projects. The most recently committed connected public source begins in the center; the remaining dated projects follow newest-first along the existing clockwise spiral. BABUNI.DEV is no longer unconditionally pinned first. Equal-date entries retain catalog order, and projects without verified dates follow in their existing order. Menu categories/alphabetical search do not change.
 

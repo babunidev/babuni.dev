@@ -8,7 +8,7 @@ Built by Claude Code (Claude Opus 5.5) after Babuni approved the plan; each item
 
 | Item | Status |
 | --- | --- |
-| 1. Recent projects first | Live. BABUNI.DEV keeps the centre (open question). |
+| 1. Recent projects first | Live. BABUNI.DEV is always the centre tile. |
 | 2. Full-content search | Live: header magnifier, per-project index loaded on demand. |
 | 3. Contact form | Live: "Write to me" in About, delivered to Babuni through a Porkbun mailbox; test message arrived. |
 | 4. Privacy information | Live: "Privacy" in About covers the counter, the 14-day server log, YouTube, newsletter forms and games. Statistics counting is on. |
@@ -16,13 +16,12 @@ Built by Claude Code (Claude Opus 5.5) after Babuni approved the plan; each item
 | 6. RSS | Live: `/rss.xml` and `/projects/<id>/rss.xml`. |
 | 7. Social sharing | Live: `/s/…` links, one preview card per project. Not checked in real messengers. |
 | 8. Back/Forward | Live. |
-| Status markers | Exploratory, untouched. |
 
 The text below is the original planning record from earlier on 2026-12-14.
 
 ## Accepted direction
 
-1. **Recent projects first.** Replace the randomized startup assortment with priority for recently updated projects. Existing `projectsByActivity` already validates connected public branch-head dates and sorts the dropdown; reuse it for initial tile assignment, not for live reordering. Preserve stable semantic IDs, recycling, shifts and exploration. Whether BABUNI.DEV stays fixed at the initial center or the newest project takes that position is open; preserve current anchor until reviewed. Sorting is placement priority, not a reason to block rendering on network requests.
+1. **Recent projects first.** Replace the randomized startup assortment with priority for recently updated projects. Existing `projectsByActivity` already validates connected public branch-head dates and sorts the dropdown; reuse it for initial tile assignment, not for live reordering. Preserve stable semantic IDs, recycling, shifts and exploration. BABUNI.DEV always stays the centre tile (Babuni's rule; an earlier version of this text wrongly called it open). Sorting is placement priority, not a reason to block rendering on network requests.
 2. **Full-content search in the living grid.** Add a search field and visual results with recognizable project tiles, module/article names and useful excerpts. Choosing a result locates the tile and opens the relevant bloom and exact reader/document. Existing static project/module HTML, prepared Markdown and module catalog are the source foundation; the current Projects dropdown only matches name/summary. AI proposal: build a lightweight public-only index from actual published content, including nested folder documents where available, load it on demand, use stable IDs and safe text rendering. No external search or query tracking. Preserve keyboard, mobile, focus, reduced-motion and deep-link behavior. The existing project selection dropdown is sufficient as direct navigation. Retain crawlable static pages and sitemap; do not promote the conventional directory as a parallel visitor-facing browsing mode.
 3. **Contact and feedback.** Add a small message form inside About that sends an email to an operator-configured address. Proposed fields: message required, optional reply email, no account or newsletter enrollment. Use a fixed same-origin endpoint or other reviewed delivery method; keep SMTP credentials server-side, validate size and address, prevent header injection/open relay, apply proportionate anti-spam/rate limits without unnecessary tracking, display success only after accepted delivery and clear errors. Determine retention, delivery configuration and privacy notice before activation; no recipient address has been supplied or verified.
 4. **Privacy information.** At the bottom of About, describe actual first-party aggregate statistics, server/security logs, contact message processing and external embeds/forms, with a privacy contact and applicable retention/rights information. Audit real Nginx logging and third-party requests/cookies (EmailOctopus, reCAPTCHA, media, game handoffs) before deciding whether opt-in or click-to-load is required. Avoid unnecessary consent banners, not legally required consent. The existing statistics paragraph is a foundation, not a complete notice.
@@ -31,9 +30,9 @@ The text below is the original planning record from earlier on 2026-12-14.
 7. **Social sharing.** Enable sharing the project tile itself, an individual bloom/module and an exact reader/document. Preserve existing native share and clipboard fallback. Existing hash deep links reopen grid states, but fragments are not sent to servers; social preview fetchers generally see the same homepage metadata. Existing static project/module routes already have per-page SEO metadata. AI proposal: use unique server-readable share URLs with static Open Graph metadata and build-generated PNG/JPEG preview cards based on the actual engraved tile or module artwork/content, then open the intended grid state for humans without losing no-JS readable content or canonical SEO. Distinguish selected big-bloom module from full reader in the link contract (current read parameter implies reader). Preserve old shared URLs and merged project aliases. Verify social/messenger previews and real deep-link behavior; third-party caching/rendering varies and cannot be guaranteed.
 8. **Browser Back/Forward.** Explore and implement integration with browser session history. Expected Back order for a normal visit: reader -> big bloom -> small bloom -> living grid -> previous external page. Forward restores recorded stages. AI proposal: semantic state (project, depth, selected module, reader/document) using History API pushState/replaceState/popstate, with one entry per meaningful settled navigation; do not record panning, shifts, hover or redraw. Reuse existing transitions, handle refresh, deep-linked entry, missing content, keyboard, rapid Back/Forward, pending animation and closing controls without history loops or trapping visitors. For direct deep links, respect native prior-page history; decide how in-site close behaves separately. No analytics journey collection.
 
-## Exploratory idea (not approved implementation)
+## Removed: project status markers
 
-**Project status markers.** Consider a compact, curated status presentation on tiles/hover or project details, distinguishing active development, experimental, completed/archived and playable. Playable is an availability dimension independent of development status (e.g. active + playable). Do not infer completion from inactivity or mark projects playable without creative confirmation. Review vocabulary, visual treatment, placement and individual classifications before implementing.
+An earlier version of this roadmap listed "project status markers" as an exploratory idea. That was a suggestion from ChatGPT (GPT-6.2), not Babuni's idea, so it was removed on 2026-12-14.
 
 ## Source inspection and boundaries
 
