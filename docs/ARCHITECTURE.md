@@ -6,7 +6,7 @@
 
 ## Optional aggregate visitor statistics — 2026-12-14
 
-The static site remains static. A separate loopback-only Python/SQLite service accepts a small allowlisted event and increments one daily aggregate; a dedicated Nginx location proxies the endpoint without access logs or browser-identifying headers. No public read API is provided. Production enablement is an explicit operator task; see [visitor statistics](VISITOR_STATISTICS.md).
+The static site remains static. A separate loopback-only Python/SQLite service accepts a small allowlisted event and increments one daily aggregate; a dedicated Nginx location proxies the endpoint without access logs or browser-identifying headers. No public read API is provided. The browser sends events only when built with PUBLIC_VISITOR_STATISTICS=true. Production enablement is an explicit operator task; see [visitor statistics](VISITOR_STATISTICS.md).
 
 ## Responsibilities
 
