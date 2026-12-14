@@ -4,7 +4,7 @@
 
 - [x] Prioritize recently updated projects in initial living-grid placement. *Live 2026-12-14; BABUNI.DEV keeps the centre until Babuni decides.*
 - [x] Website-wide public-content search with results opening the exact grid reader. *Live 2026-12-14 (magnifier in the header).*
-- [x] About contact/feedback form delivering email through an approved private configuration. *Live 2026-12-14: "Write to me" in About, sent through a Porkbun mailbox; recipient and login only on the server. A test message was accepted for delivery; arrival in the inbox still to be confirmed by Babuni.*
+- [x] About contact/feedback form delivering email through an approved private configuration. *Live 2026-12-14: "Write to me" in About, sent through a Porkbun mailbox; recipient and login only on the server. A test message arrived at babuni@babuni.dev (confirmed by Babuni).*
 - [ ] About privacy information at the bottom; audit external integrations and server logging. *After the administrator step, written from what actually runs.*
 - [x] Custom in-style 404 page retaining real HTTP 404 status. *Live 2026-12-14: missing pages return HTTP 404 with the in-style page.*
 - [x] RSS feeds for published development journal/changelog entries. *Live 2026-12-14: `/rss.xml` and one feed per project.*
