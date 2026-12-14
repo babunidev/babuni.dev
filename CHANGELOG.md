@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Recently updated projects start nearest the centre (2026-12-14)
+- `src/lib/grid-projects.ts`: the random once-per-load shuffle is replaced by `orderProjectsForGrid`. BABUNI.DEV keeps the centre; the other projects follow the existing `projectsByActivity` order (newest verified public branch-head commit first, undated in catalog order), so they spiral outward from newest to oldest. Shifts, recycling and project IDs are unchanged; nothing waits for the network. Roadmap item 1 of [the portfolio discovery roadmap](docs/PORTFOLIO_DISCOVERY_ROADMAP.md).
+- Verification: `npm run test:grid` (242 passed), `npm run build` (335 pages); built site viewed in headless Chrome at 1440×900. Claude Code (Claude Opus 5.5).
+
 ### Added — Aggregate visitor statistics (2026-12-14)
 - Add first-party daily page, project, section, reader and About counters, an isolated SQLite collector, private JSON reporting, deployment templates and collector tests. Events contain only fixed public content identifiers; no individual event records or analytics cookies. Events are disabled by default; enable with PUBLIC_VISITOR_STATISTICS=true after server setup. Production activation and privacy/logging audit remain pending.
 

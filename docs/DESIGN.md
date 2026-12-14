@@ -5,9 +5,9 @@ This reference describes the intended visual and interaction behavior of babuni.
 The creative direction is recorded in [Concept](CONCEPT.md); accepted and superseded choices in [Decisions](DECISIONS.md); implementation in [Architecture](ARCHITECTURE.md); and actual changes, tests, and observations in [Changelog](../CHANGELOG.md) and [Development journal](DEVLOG.md). Design acceptance and source implementation must not be conflated.
 
 ## Current design direction — project assortment and activity (2026-10-30)
-- BABUNI.DEV remains the first tile at startup; all other project identities are independently shuffled once per page load. Grid shifts move existing project identities, without re-shuffling them.
+- BABUNI.DEV remains the first tile at startup. **Since 2026-12-14 (Babuni's direction)** the other projects start in order of their newest verified public branch-head commit, spiralling outward from the centre, instead of being shuffled once per page load; undated projects follow in catalog order. Grid shifts move existing project identities without reordering them.
 - Recently updated projects have a gold "Recently updated" label in the tile's upper-right corner and a second gold ring outside the portal rim; styling follows the semantic project identity when DOM slots are recycled.
-- Activity is independent of position. Provisional AI policy: the five newest verified, public branch-head commits within fourteen days. Undated, old, private and invalid records have no marker. Build refreshes the public activity cache, while local development reads the latest available verified cache.
+- The recent-update marker is separate from placement (placement uses all dated projects; the marker only the newest few). Provisional AI policy: the five newest verified, public branch-head commits within fourteen days. Undated, old, private and invalid records have no marker. Build refreshes the public activity cache, while local development reads the latest available verified cache.
 - The 30 October code changes were recorded, but the specific randomized-order and activity-indicator browser outcome remained unverified in that change record. Preserve the distinction between the approved direction and measured behavior.
 
 ## Overall frame

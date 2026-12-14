@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {projectsByActivity,recentlyUpdatedProjectIds} from '../src/lib/project-activity.ts';
 import {latestPublicActivity,refreshProjectActivity,prepareProjectActivity,writeProjectActivity} from '../scripts/sync-project-activity.mjs';
 import {demoProjects} from '../src/lib/demo-projects.ts';
-import {gridProjects,shuffleProjects} from '../src/lib/grid-projects.ts';
+import {gridProjects,orderProjectsForGrid} from '../src/lib/grid-projects.ts';
 import {ProjectPlacement} from '../src/lib/project-placement.ts';
 import {introSequence} from '../src/lib/grid-intro.ts';
 const sha='a'.repeat(40),checkedAt='2026-10-29T10:00:00Z';
@@ -70,7 +70,7 @@ test('mixed refresh preserves failures while updating successful repositories',a
  assert.equal(result.refreshed,2);assert.equal(result.cache['babunidev/old'].committedAt,'2020-01-01T00:00:00Z');
  await assert.rejects(()=>refreshProjectActivity({a:connected('babunidev/a'),b:connected('babunidev/a','other')},{}),/Conflicting/);
 });
-test('shuffled runtime assortment fills the initial spiral without changing IDs or intro timing',()=>{
+test('activity-ordered runtime assortment fills the initial spiral without changing IDs or intro timing',()=>{
  assert.equal(gridProjects[0].id,'babuni-dev');
  assert.deepEqual(gridProjects.map(p=>p.id).sort(),demoProjects.map(p=>p.id).sort());
  const cells=[];for(let y=-2;y<=2;y++)for(let x=-4;x<=4;x++)cells.push({column:x,row:y});
@@ -100,15 +100,15 @@ test('normal refresh and offline preparation never dirty the checked-in fallback
   assert.deepEqual(JSON.parse(readFileSync(join(base,'src/content/project-activity.json'),'utf8'))['babunidev/a'],fresh);
  }finally{rmSync(base,{recursive:true,force:true});}
 });
-test('BABUNI.DEV stays first, other projects reshuffle without mutating catalog',()=>{
+test('BABUNI.DEV stays first, then newest activity; order is stable and catalog untouched',()=>{
  const input=[{id:'a'},{id:'babuni-dev'},{id:'b'},{id:'c'}],before=input.map(x=>x.id);
- const one=shuffleProjects(input,()=>0).map(x=>x.id);
- const two=shuffleProjects(input,()=>.999).map(x=>x.id);
- assert.equal(one[0],'babuni-dev');assert.equal(two[0],'babuni-dev');
- assert.notDeepEqual(one,two);
- assert.deepEqual(one.slice(1).sort(),['a','b','c']);
- assert.deepEqual(two.slice(1).sort(),['a','b','c']);
+ const links={a:connected('babunidev/a'),b:connected('babunidev/b'),'babuni-dev':connected('babunidev/babuni.dev')};
+ const cache={'babunidev/a':value('2026-01-01T00:00:00Z'),'babunidev/b':value('2026-06-01T00:00:00Z'),'babunidev/babuni.dev':value('2026-12-01T00:00:00Z')};
+ const one=orderProjectsForGrid(input,links,cache).map(x=>x.id);
+ assert.deepEqual(one,['babuni-dev','b','a','c'],'newest first, undated last, BABUNI.DEV anchored');
+ assert.deepEqual(orderProjectsForGrid(input,links,cache).map(x=>x.id),one,'same order on every load');
  assert.deepEqual(input.map(x=>x.id),before);
+ assert.throws(()=>orderProjectsForGrid([{id:'a'}],links,cache),/BABUNI.DEV/);
 });
 test('recent markers use validated commit dates, not ordering, stale/private or future records',()=>{
  const p=['first','new','other','old','unlinked','future'].map(id=>({id}));
