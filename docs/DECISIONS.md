@@ -10,6 +10,9 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-14 — Minimal portfolio statistics
+**Status:** Accepted direction; implementation prepared for review, activation deferred. The creative requested visit counts, asked about navigation statistics and wants to avoid analytics consent banners and unnecessary personal data. AI selected daily aggregate counts, fixed project/module IDs, a same-origin collector, Stockholm calendar days, local SQLite and private CLI reporting. No unique visitors, session identifiers, IP-derived hashes, raw URLs, individual journeys or third-party analytics. Dashboard integration remains proposed. See [visitor statistics](VISITOR_STATISTICS.md).
+
 ## D-2026-12-14 — Prominent Morkahja Play button
 **Status:** Accepted direction. The creative requested a larger button in Morkahja's own design. AI adapted the game's WordButton frame in the full reader only rather than changing the generic resource links. Exact sizing and frame adaptation are AI choices; visual review pending.
 
