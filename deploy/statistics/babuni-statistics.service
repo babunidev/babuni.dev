@@ -1,0 +1,21 @@
+[Unit]
+Description=Babuni.dev aggregate statistics
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=babuni-statistics
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/usr/bin/python3 /opt/babuni-statistics/collector.py --db /var/lib/babuni-statistics/counts.sqlite3 serve --catalog /var/www/babuni.dev/current/_project-modules
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
