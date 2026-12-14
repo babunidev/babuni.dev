@@ -16,13 +16,13 @@ Visitors can explore the site at four depths:
 3. **Big bloom:** A chosen module expands into a larger, grid-native arrangement with more substantial previews.
 4. **Full detail:** Documents, galleries, videos, and other material open in dedicated readable views.
 
-The persistent navigation provides direct access to projects, galleries, and the About page. The site preserves the playful, exploratory character of the original toy-box concept while making longer material readable.
+The persistent navigation provides search across everything the projects publish, direct access to projects, and the About page. Browser Back and Forward follow these depths, every step has a shareable link with its own preview, and each project's journal and changelog can be followed by RSS. The site preserves the playful, exploratory character of the original toy-box concept while making longer material readable.
 
 ## Project status
 
 The interactive prototype and its core exploration stages have been implemented. On **29 October 2026**, the creative accepted milestones 1–4 after physical-device and long-session testing. At that checkpoint, the catalog contained **42 retained projects**, with WebP portal artwork assigned to each, and **35 connected public repository sources**. The broader candidate inventory is not the same as the approved public catalog.
 
-A subsequent change on **30 October 2026** retained BABUNI.DEV as the initial tile and shuffled the other projects once per visit. Recently updated projects receive a gold label and portal-ring indicator, based on a provisional activity rule. These changes are recorded in the source and changelog; their browser behavior was not separately verified in that change record.
+A subsequent change on **30 October 2026** retained BABUNI.DEV as the initial tile and shuffled the other projects once per visit; since **14 December 2026** they start in order of recent activity instead. Recently updated projects receive a gold label and portal-ring indicator, based on a provisional activity rule. These changes are recorded in the source and changelog; their browser behavior was not separately verified in that change record.
 
 The first release was staged on the VPS on **31 October 2026**. The [development journal](docs/DEVLOG.md) records subsequent public HTTPS and redirect checks, a successful Certbot renewal dry run, working static asset responses, and successful checks of the existing Arcanite Brothers website and API. These observations verify specific deployment functions, **not** every interaction or performance characteristic of the live site. Later local commits and edits are not necessarily part of the deployed release.
 

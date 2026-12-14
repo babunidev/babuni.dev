@@ -2,17 +2,19 @@
 
 ## Portfolio discovery and interaction — 2026-12-14
 
-- [ ] Prioritize recently updated projects in initial living-grid placement (replace random assortment; anchor behavior open).
-- [ ] Website-wide public-content search with tile/module results opening the exact grid reader.
-- [ ] About contact/feedback form delivering email through an approved private configuration.
-- [ ] About privacy information at the bottom; audit external integrations and server logging.
-- [ ] Custom in-style 404 page retaining real HTTP 404 status.
-- [ ] RSS feeds for published development journal/changelog entries.
-- [ ] Share project tiles, bloom modules and readers with content-specific social previews.
-- [ ] Browser Back/Forward navigation through semantic grid depths.
+- [x] Prioritize recently updated projects in initial living-grid placement. *Live 2026-12-14; BABUNI.DEV keeps the centre until Babuni decides.*
+- [x] Website-wide public-content search with results opening the exact grid reader. *Live 2026-12-14 (magnifier in the header).*
+- [ ] About contact/feedback form delivering email through an approved private configuration. *Waiting for Babuni: recipient and sending account; needs the administrator step.*
+- [ ] About privacy information at the bottom; audit external integrations and server logging. *After the administrator step, written from what actually runs.*
+- [~] Custom in-style 404 page retaining real HTTP 404 status. *Page live at `/404.html`; shown for missing pages only after the Nginx line in `deploy/nginx-babuni.dev.conf` is applied by an administrator.*
+- [x] RSS feeds for published development journal/changelog entries. *Live 2026-12-14: `/rss.xml` and one feed per project.*
+- [x] Share project tiles, bloom modules and readers with content-specific social previews. *Live 2026-12-14 (`/s/…` links); not yet checked in real messengers.*
+- [x] Browser Back/Forward navigation through semantic grid depths. *Live 2026-12-14.*
 - [ ] Explore project status markers; taxonomy and visual implementation remain open.
 
-Keep the existing Projects dropdown and underlying search-engine-readable pages; do not introduce a conventional browsing interface. See [developer handoff](PORTFOLIO_DISCOVERY_ROADMAP.md) for source findings, acceptance criteria and open choices. All items are planned, not implemented.
+**Next:** one administrator step on the server for the 404 line, statistics activation and the contact endpoint, then the contact form and the privacy notice. Still unverified: the new features on a physical phone, and share previews in real messengers. Choices made by Claude Code where the roadmap was open are listed in [Decisions](DECISIONS.md) ("How the discovery roadmap was built").
+
+Keep the existing Projects dropdown and underlying search-engine-readable pages; do not introduce a conventional browsing interface. See [developer handoff](PORTFOLIO_DISCOVERY_ROADMAP.md) for source findings, acceptance criteria and open choices.
 
 ## Visitor statistics — 2026-12-14
 

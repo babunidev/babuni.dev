@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Documentation for the discovery features (2026-12-14)
+- `docs/DEVLOG.md` (journal entry), `docs/DECISIONS.md` (how the roadmap was built, AI choices awaiting confirmation), `docs/ROADMAP.md` and `docs/PORTFOLIO_DISCOVERY_ROADMAP.md` (status per item), `docs/DESIGN.md` (search, share and RSS buttons, missing page, previews), `docs/CONTENT.md` (what search, feeds and previews draw on, and that only dated headings reach RSS), `README.md`. Written from the day's inbox notes. Claude Code (Claude Opus 5.5).
+
 ### Added — Share links with real previews (2026-12-14)
 - Share buttons now copy `/s/<project>/`, `/s/<project>/<module>/` or `/s/<project>/<module>/read/` (`?doc=` for a folder document). These static pages carry their own Open Graph/Twitter title, description and image, then open the same step in the living grid; previously every shared link previewed as the homepage. Old `#project=…` links still work. Roadmap item 7.
 - New share button on a project's tile while its small bloom is open.

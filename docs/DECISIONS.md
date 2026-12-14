@@ -10,6 +10,21 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-14 — How the discovery roadmap was built
+
+**Status:** Accepted: Babuni approved the plan and asked for it to be carried out ("start"). The choices marked *AI choice* were made by Claude Code (Claude Opus 5.5) where the roadmap left a question open; they are implemented and live, but **not yet confirmed by Babuni** and can be revised.
+
+- **Order:** site-only items first (recent projects, Back/Forward, RSS, 404 page), then search, then sharing; the server-side items (privacy audit and notice, contact form, statistics activation) last, because they need Babuni's decisions and an administrator.
+- **Centre tile:** BABUNI.DEV stays in the centre, following the roadmap's "preserve current anchor until reviewed". *Open:* whether the newest project takes the centre.
+- **Back/Forward (AI choice):** one entry per settled step; the address bar shows the step's link; in-site closing steps back through existing entries; a shared-link arrival replaces its entry, so one Back leaves the site. Alternative not taken: pushing every replayed step, which would make Back from a shared link walk through steps the visitor never took.
+- **RSS (AI choice):** both a workshop feed and per-project feeds, since grouping was open; undated entries are left out instead of being given a date; a changelog entry yields to a journal entry of the same project and day.
+- **Search (AI choice):** a separate magnifier button rather than widening the Projects menu, which stays the direct navigation; the index is split per project and loads only when search opens; no query leaves the browser.
+- **Sharing (AI choice):** `/s/…` pages with their own previews, because messengers never see `#…` links; one preview card per project, reused by its modules, instead of one per module (333 PNGs, about 77 MB per release); a share button on the open tile.
+- **404 page:** built and published, but served only after an administrator adds `error_page` to the live Nginx configuration; scoped to `location /` so game paths keep their own handling.
+- **Waiting for Babuni:** the contact form's recipient and sending account; one administrator step on the server (404 line, statistics, contact endpoint); then the privacy notice, written from what actually runs.
+
+See [the 2026-12-14 journal entry](DEVLOG.md), [Architecture](ARCHITECTURE.md) and [the discovery roadmap](PORTFOLIO_DISCOVERY_ROADMAP.md).
+
 ## D-2026-12-14 — Discoverability without replacing the living grid
 
 **Status:** Accepted direction; implementation planned. The creative requested a return to recent-project-first initial placement, full-content search integrated with tile/bloom navigation, an About email contact form and bottom-of-About privacy information, a custom 404, RSS for project updates, improved tile/module sharing, and browser Back/Forward behavior. The previous randomized initial assortment decision is superseded as future direction, not yet as code. The existing dropdown remains sufficient direct navigation; the proposed parallel conventional directory interface was rejected, but its underlying search-engine-readable content remains. Project status indicators are exploratory, not approved for implementation. AI inspected the existing static content layer and proposed build-time search/feed/preview assets and semantic history integration; exact UI, center-tile policy, feed grouping, email delivery and status taxonomy are open. See [portfolio discovery roadmap](PORTFOLIO_DISCOVERY_ROADMAP.md).

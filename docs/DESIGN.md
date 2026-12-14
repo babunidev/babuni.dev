@@ -4,6 +4,15 @@ This reference describes the intended visual and interaction behavior of babuni.
 
 The creative direction is recorded in [Concept](CONCEPT.md); accepted and superseded choices in [Decisions](DECISIONS.md); implementation in [Architecture](ARCHITECTURE.md); and actual changes, tests, and observations in [Changelog](../CHANGELOG.md) and [Development journal](DEVLOG.md). Design acceptance and source implementation must not be conflated.
 
+## Current design direction — finding and sharing (2026-12-14)
+
+- **Search** is a round magnifier button in the header, left of Projects. It opens a panel like the Projects menu, wider, with one field and a list of results. Each result shows the project's portal artwork in a small ring, "Project · Module · Document", the section heading in small type and an excerpt with the matching words highlighted in gold. The Projects menu stays the direct way to a project.
+- **Share buttons** keep their round icon: top right on big-bloom cards and in the reader, and, while a small bloom is open, in the top-left corner of its tile (the top right holds the "Recently updated" label).
+- **RSS button:** journal and changelog readers show a round feed icon left of the share button.
+- **Missing page:** a single engraved stone tile with the dimmed BABUNI.DEV portal and "404" in the engraving, the heading "Nothing grows here", the requested path, a search field and "Back to the living grid".
+- **Share previews:** a 1200×630 card per project: the engraved tile in the project's pastel colour with its portal artwork on the left; "BABUNI.DEV", the project name and its summary on the right, on the site's dark ground.
+- **Back/Forward** follows the grid's own steps and reuses their normal transitions; nothing jumps or skips the tempo of a running shift.
+
 ## Current design direction — project assortment and activity (2026-10-30)
 - BABUNI.DEV remains the first tile at startup. **Since 2026-12-14 (Babuni's direction)** the other projects start in order of their newest verified public branch-head commit, spiralling outward from the centre, instead of being shuffled once per page load; undated projects follow in catalog order. Grid shifts move existing project identities without reordering them.
 - Recently updated projects have a gold "Recently updated" label in the tile's upper-right corner and a second gold ring outside the portal rim; styling follows the semantic project identity when DOM slots are recycled.

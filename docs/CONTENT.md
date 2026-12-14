@@ -61,6 +61,14 @@ The repository has a validated JSON-backed module catalog, imported public-docum
 
 Editorial review remains ongoing. Optional MDX, future media hosting or image variants, and owner-controlled publishing permissions are **not** prerequisites already implemented by the current Markdown/media pipeline. In particular, hiding a project tile alone would not remove its public routes or generated assets; any future visibility control must cover all publication outputs. Do not infer an external project's live-client compatibility merely from imported documentation.
 
+## Derived outputs: search, feeds and share previews (2026-12-14)
+
+Search, RSS and share previews are built from published content only; nothing needs to be authored separately.
+
+- **Search** indexes every published module text, link label, image caption and folder document, split at headings. Good headings make good results.
+- **RSS** picks up only `##`/`###` headings that contain a date (`2026-12-14`). An entry without a date in its heading, such as "Unreleased", never appears in a feed. A changelog entry is left out of the feeds when the journal has an entry for the same project and day.
+- **Share previews** use the project's name, short summary, tile colour and portal artwork; module and reader links use the module title and preview text. A missing short summary or artwork shows in every shared link.
+
 ## Historical content development
 
 The entries below preserve content experiments, publication choices, imports, and rename history. Their dated catalog counts, prototype filenames, pending checks, and temporary source relationships are **historical evidence** and may be superseded by later entries. For the current source and identity mappings, check the repository catalog and [Repository connections](REPOSITORY_CONNECTIONS.md).
