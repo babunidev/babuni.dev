@@ -1,3 +1,4 @@
+import {countVisit} from './visitor-statistics';
 import {headerActivity} from '../lib/header-activity';
 import {installSpatialKeyboard,type KeyboardItem} from './spatial-keyboard';
 import {stepShiftPlayback,type ShiftPlayback} from '../lib/shift-playback';
@@ -139,6 +140,7 @@ if (viewport && world && status) {
   function openReader(module:ProjectModule,trigger:HTMLButtonElement,doc:string|null=null):void {
     const projectId=selectedChoice?.projectId;
     if(!projectId){details.open(module,trigger);return;}
+    countVisit('reader',projectId,module.id);
     const artwork=demoProjects.find(project=>project.id===projectId)?.portalArtwork;
     details.open(module,trigger,{doc,
       icon:artwork?{src:artwork,label:'Back to '+projectName()}:undefined,
@@ -224,6 +226,7 @@ if (viewport && world && status) {
   }
   installSiteNavigation(openProject,trigger=>{
     if(directNavigationTimer!==null){clearTimeout(directNavigationTimer);directNavigationTimer=null;}
+    countVisit('about');
     details.open({id:'about',type:'text',title:'About BABUNI.DEV',preview:'',
       body:aboutText,
       source:'https://github.com/babunidev/babuni.dev/blob/main/src/content/about.md'},trigger);
@@ -887,6 +890,7 @@ if (viewport && world && status) {
       }
       if(keyboard.active())keyboard.focusElement(chosen.element.querySelector<HTMLButtonElement>('.tile-select'));
       activity(`Exploring ${project.name} · small bloom`);
+      countVisit('project',project.id);
       liveStatus.textContent=project.name+': '+modules.length+' preview modules opened.';
       for(const slot of slots)slot.element.style.removeProperty('transition');
       if(moving)resumeMovement();else nextRound(1500);
@@ -988,6 +992,7 @@ if (viewport && world && status) {
         if(keyboard.active())keyboard.focusElement(bloomModules[0]?.querySelector<HTMLButtonElement>('.bloom-read-more')??null);
         else if(activePointer===null)surface.focus({preventScroll:true});
         activity(`Exploring ${project.name} · big bloom`);
+        countVisit('section',project.id,moduleId);
         liveStatus.textContent=project.name+': '+bloomModules.length+' large modules in the living grid.';
         finishDeepLink(project.id);
       });
