@@ -2,7 +2,7 @@
 
 ## Visitor statistics — 2026-12-14
 
-- Aggregate page and navigation counters prepared on a review branch; production activation deferred.
+- Aggregate page and navigation counters prepared for main; production activation deferred behind a build-time flag.
 - Before activation: verify CI, browser event semantics, Nginx privacy/log configuration, isolated service, local privacy notice and existing third-party integrations.
 - Private CLI/JSON reporting first; Babuni.admin presentation is a possible subsequent step.
 
