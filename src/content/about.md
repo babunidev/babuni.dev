@@ -58,3 +58,7 @@ The shop for Anskar's digital artwork.
 ![](/about-links/morkahja.webp)
 **[Morkahja — Play online](https://www.babuni.dev/Morkahja/)**
 The playable online game Morkahja, in its new home on babuni.dev.
+
+## Website statistics
+
+When enabled, the portfolio counts page loads and openings of public projects, sections and readers. These counts are grouped by day; the statistics system does not store visitor identities, IP addresses, cookies, device fingerprints, referrers or individual navigation histories. Global Privacy Control and Do Not Track are respected by the counter. Ordinary server security logs and optional external media, newsletter forms and games are separate from these statistics and may have their own data practices.
