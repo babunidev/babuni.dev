@@ -8,7 +8,7 @@ For specific decisions, implementation changes and technical measurements, see [
 
 ## 2026-12-14 — Counting visits without tracking people
 
-Curiosity about whether anyone was visiting the portfolio led me to ask for simple statistics, without intrusive tracking or a cookie consent banner for analytics. Knowing which parts of the site people explore would be useful too. ChatGPT (GPT-6.2) proposed daily aggregate counters and prepared a separate branch with a small collector, navigation hooks and private reporting. Counts deliberately cannot reconstruct a person's journey or distinguish repeat visits. Production activation, live logging checks and browser verification remain pending.
+Curiosity about whether anyone was visiting the portfolio led me to ask for simple statistics, without intrusive tracking or a cookie consent banner for analytics. Knowing which parts of the site people explore would be useful too. ChatGPT (GPT-6.2) proposed daily aggregate counters and prepared a separate branch with a small collector, navigation hooks and private reporting. Counts deliberately cannot reconstruct a person's journey or distinguish repeat visits. After discussing publication, I asked for the implementation on main and a roadmap entry in Babuni Admin so the local developer can continue the work. The assistant added a build-time activation flag to keep ordinary releases from sending events before the collector is ready. Production activation, live logging checks and browser verification remain pending.
 
 ## 2026-12-14 — A clearer entrance to Morkahja
 
