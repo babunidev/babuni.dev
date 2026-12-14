@@ -47,6 +47,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEPLOY_KEY: ${{ runner.temp }}/deploy_key
+          # Babuni approved visitor statistics on 2026-12-14. Keep this in step
+          # with Babuni Admin's build setting, or the daily rebuild turns counting off.
+          PUBLIC_VISITOR_STATISTICS: 'true'
         run: scripts/publish-site.sh --apply
       - name: Remove deployment key
         if: always()

@@ -1,6 +1,6 @@
 # Minimal visitor statistics
 
-**Status (2026-12-14):** Receiver installed on the server (service `babuni-statistics`, Nginx location) with Babuni's approval; counting is still off because builds run without `PUBLIC_VISITOR_STATISTICS=true` until the privacy check is done. The creative wants to know whether the portfolio is visited and which projects/sections are opened, without following individuals or adding a consent banner for analytics. ChatGPT (GPT-6.2) selected the implementation details below. No deployment approval is implied.
+**Status (2026-12-14):** Receiver installed on the server (service `babuni-statistics`, Nginx location) with Babuni's approval; Babuni approved the About notice and collection the same day. Every publishing build now uses `PUBLIC_VISITOR_STATISTICS=true`: the daily GitHub job (set in `.github/workflows/daily-publish.yml`), manual `scripts/publish-site.sh` runs, and Babuni Admin's saved build setting (switched on in its Statistics tab). The read-only report command for Babuni Admin is installed (`/usr/local/sbin/babuni-statistics-report`, one exact sudo rule for `babunideploy`). The creative wants to know whether the portfolio is visited and which projects/sections are opened, without following individuals or adding a consent banner for analytics. ChatGPT (GPT-6.2) selected the implementation details below. No deployment approval is implied.
 
 ## Measurement
 

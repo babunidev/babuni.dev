@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Visitor statistics switched on (2026-12-14)
+- Babuni approved the About notice and collection. The daily publish job now builds with `PUBLIC_VISITOR_STATISTICS=true`, so a scheduled rebuild no longer turns counting off; manual publishes use the same setting. Babuni Admin's read-only report command is installed on the server.
+
 ### Added — Contact form in About (2026-12-14)
 - New "Write to me" section in About with a message field, an optional reply address and a hidden spam trap (`src/scripts/contact-form.ts`). Success is shown only after the server confirms delivery; a failed delivery keeps the text. `PUBLIC_CONTACT_FORM=false` builds without the section.
 - New delivery service `deploy/contact/` (Python standard library, systemd unit, Nginx location): checks origin, size and reply address, limits 3 messages per client per hour and 50 per day in memory, and sends through an authenticated SMTP mailbox. Messages, addresses and request logs are not stored; the login lives only in a root-only file on the server. 9 unit tests.
