@@ -6,6 +6,11 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — In-style missing page (2026-12-14)
+- `src/pages/404.astro` builds `dist/404.html`: an engraved stone tile with a dimmed BABUNI.DEV portal and "404", the requested path, and a link back to the living grid; `noindex`, absolute links. Roadmap item 5.
+- `deploy/nginx-babuni.dev.conf`: `error_page 404 /404.html` inside `location /` only (game paths keep their own handling) and an `internal` `/404.html`. **Not active yet:** the live Nginx config needs this change and a reload by an administrator; until then missing pages still show Nginx's plain 404 (the status is a real 404 either way).
+- Verification: `npm run build`; dev server returns 404 for a missing path; page viewed in headless Chrome at 1440×900 and 390×844. Claude Code (Claude Opus 5.5).
+
 ### Added — RSS feeds for journals and changelogs (2026-12-14)
 - `/rss.xml` with the newest 60 dated journal and changelog entries of all projects, and `/projects/<id>/rss.xml` for each of the 24 projects with dated entries (`src/lib/feeds.ts`, `src/lib/server/project-feeds.ts`, `src/pages/rss.xml.ts`, `src/pages/projects/[project]/rss.xml.ts`). Undated entries are left out; a changelog entry yields to a journal entry of the same project and day.
 - Feed autodiscovery links on every page (`SeoHead.astro`), an RSS button in journal and changelog readers (`module-detail.ts`, `grid.ts`), and a "Follow by RSS" paragraph in About. Roadmap item 6.

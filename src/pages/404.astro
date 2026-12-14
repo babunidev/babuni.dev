@@ -1,0 +1,52 @@
+---
+// The missing-page screen (Babuni, 2026-12-14). Nginx serves it with a real
+// 404 status for any path that does not exist (deploy/nginx-babuni.dev.conf);
+// it never redirects to the homepage. All links are absolute because it can
+// appear under any path.
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#141518" />
+  <meta name="robots" content="noindex" />
+  <title>Nothing grows here — Babuni.dev</title>
+  <link rel="icon" type="image/webp" sizes="64x64" href="/favicon.webp?v=b-mark-1" />
+</head>
+<body>
+  <main class="missing">
+    <div class="stone" aria-hidden="true">
+      <span class="dot dot--top"></span><span class="dot dot--left"></span><span class="dot dot--right"></span>
+      <div class="portal"><img src="/portal-content/PortalContentBabuniDev.webp" alt="" width="200" height="200" /></div>
+      <span class="engraving">404</span>
+    </div>
+    <h1>Nothing grows here</h1>
+    <p>This path doesn't lead to a project or a page. The living grid is still where you left it.</p>
+    <p class="path" id="missing-path" hidden></p>
+    <a class="back" href="/">Back to the living grid</a>
+  </main>
+  <script>
+    const path=document.getElementById('missing-path');
+    if(path&&location.pathname!=='/404.html'){path.textContent=location.pathname;path.hidden=false;}
+  </script>
+  <style is:global>
+    :root{color-scheme:dark}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at 50% 35%,#24232a,#141518 70%);color:#ead8bd;font:18px/1.6 system-ui,sans-serif}
+    .missing{max-width:34rem;padding:32px 20px;text-align:center}
+    .stone{position:relative;width:min(240px,62vw);aspect-ratio:1;margin:0 auto 28px;border-radius:6px;
+      background:linear-gradient(145deg,#ddd4c4,#bdb3a2);box-shadow:inset 0 0 0 6px #cfc5b3,inset 0 0 0 7px #9f9481,0 18px 40px #0008;display:grid;place-items:center}
+    .portal{width:52%;aspect-ratio:1;border-radius:50%;padding:5%;background:#6f6a63;box-shadow:inset 0 2px 6px #0009,0 1px 0 #fff6}
+    .portal img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;filter:grayscale(.6) brightness(.55)}
+    .engraving{position:absolute;bottom:9%;font:600 clamp(20px,7vw,28px)/1 Georgia,serif;letter-spacing:.12em;color:#5b5348;text-shadow:0 1px 0 #f3ecdf}
+    .dot{position:absolute;width:7px;height:7px;border:1px solid #8a7f6d;transform:rotate(45deg)}
+    .dot--top{top:9%;left:calc(50% - 4px)}.dot--left{left:9%;top:calc(46% - 4px)}.dot--right{right:9%;top:calc(46% - 4px)}
+    h1{margin:0 0 8px;font:500 clamp(28px,6vw,40px)/1.2 Georgia,serif;letter-spacing:.03em;color:#f1e2c8}
+    p{margin:0 0 14px}
+    .path{font:14px/1.4 ui-monospace,monospace;color:#b9a98f;overflow-wrap:anywhere}
+    .back{display:inline-block;margin-top:10px;padding:10px 18px;border:1px solid #c9ad7d;border-radius:4px;color:#f1e2c8;text-decoration:none;background:#282730}
+    .back:hover,.back:focus-visible{border-color:#ffe0a3;color:#ffe0a3;box-shadow:0 0 10px #ffd28244;outline:none}
+  </style>
+</body>
+</html>
