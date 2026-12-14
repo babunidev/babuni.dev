@@ -154,7 +154,10 @@ if (viewport && world && status) {
     countVisit('reader',projectId,module.id);
     readerView={depth:'reader',project:projectId,module:module.id,doc};
     const artwork=demoProjects.find(project=>project.id===projectId)?.portalArtwork;
-    details.open(module,trigger,{doc,
+    const feeds=document.querySelector<HTMLMetaElement>('meta[name="babuni-feeds"]')?.content.split(' ')??[];
+    const feed=(module.id==='journal'||module.id==='changes')&&feeds.includes(projectId)
+      ?{url:`/projects/${projectId}/rss.xml`,label:`Follow ${projectName()} by RSS`}:undefined;
+    details.open(module,trigger,{doc,feed,
       icon:artwork?{src:artwork,label:'Back to '+projectName()}:undefined,
       share:{
       url:current=>moduleShareUrl(projectId,module.id,location,current),

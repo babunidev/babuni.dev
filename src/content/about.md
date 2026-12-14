@@ -59,6 +59,10 @@ The shop for Anskar's digital artwork.
 **[Morkahja — Play online](https://www.babuni.dev/Morkahja/)**
 The playable online game Morkahja, in its new home on babuni.dev.
 
+## Follow by RSS
+
+New development journal and changelog entries from every project arrive in any feed reader through **[babuni.dev/rss.xml](https://www.babuni.dev/rss.xml)**. Each project has its own feed too: open its journal or changelog and use the RSS button at the top. No account, no e-mail address and no tracking.
+
 ## Website statistics
 
 When enabled, the portfolio counts page loads and openings of public projects, sections and readers. These counts are grouped by day; the statistics system does not store visitor identities, IP addresses, cookies, device fingerprints, referrers or individual navigation histories. Global Privacy Control and Do Not Track are respected by the counter. Ordinary server security logs and optional external media, newsletter forms and games are separate from these statistics and may have their own data practices.

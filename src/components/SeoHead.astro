@@ -1,7 +1,12 @@
 ---
 import {SITE_URL,SITE_TITLE,SITE_DESCRIPTION} from '../lib/site';
+import {publicProjects} from '../lib/server/public-projects';
+import {feedPath,hasProjectFeed} from '../lib/server/project-feeds';
 const {title=SITE_TITLE,description=SITE_DESCRIPTION,image='/portal-content/PortalContentBabuniDev.webp',path=Astro.url.pathname}=Astro.props;
 const canonical=new URL(path,SITE_URL).href;
+// Feed readers find the workshop feed everywhere and a project's own feed on its pages.
+const projectId=/^\/projects\/([a-z0-9-]+)\//.exec(path)?.[1];
+const project=projectId&&hasProjectFeed(projectId)?publicProjects.find(p=>p.id===projectId):undefined;
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
@@ -17,6 +22,8 @@ const canonical=new URL(path,SITE_URL).href;
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={new URL(image,SITE_URL).href} />
+<link rel="alternate" type="application/rss+xml" title="Babuni.dev — development journals and changes" href={SITE_URL+feedPath()} />
+{project&&<link rel="alternate" type="application/rss+xml" title={project.name+' — Babuni.dev'} href={SITE_URL+feedPath(project.id)} />}
 
 <script>
   import {countPage} from '../scripts/visitor-statistics';

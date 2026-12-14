@@ -2,6 +2,8 @@
 import SeoHead from '../components/SeoHead.astro';
 import {demoProjects} from '../lib/demo-projects';
 import {projectPath,SITE_URL,SITE_DESCRIPTION} from '../lib/site';
+import {projectFeedEntries} from '../lib/server/project-feeds';
+const feedProjects=[...projectFeedEntries].filter(([,entries])=>entries.length).map(([id])=>id).join(' ');
 const structured={'@context':'https://schema.org','@graph':[
   {'@type':'WebSite','@id':SITE_URL+'/#website',name:'Babuni.dev',url:SITE_URL+'/',description:SITE_DESCRIPTION,inLanguage:'en',author:{'@id':SITE_URL+'/#babuni'}},
   {'@type':'Person','@id':SITE_URL+'/#babuni',name:'Babuni',url:SITE_URL+'/',sameAs:['https://github.com/babunidev']},
@@ -14,6 +16,7 @@ const structured={'@context':'https://schema.org','@graph':[
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#141518" />
   <SeoHead />
+  <meta name="babuni-feeds" content={feedProjects} />
   <link rel="icon" type="image/webp" sizes="64x64" href="/favicon.webp?v=b-mark-1" />
   <script type="application/ld+json" set:html={JSON.stringify(structured).replace(/</g,'\\u003c')} />
 
@@ -226,6 +229,8 @@ const structured={'@context':'https://schema.org','@graph':[
   .bloom-share.is-copied{border-color:#ffe0a3;color:#ffe0a3;box-shadow:0 0 10px #ffd28266}
   .big-bloom-card:has(.bloom-share) .bloom-title{padding-right:34px}
   .module-detail-panel>.bloom-share{top:14px;right:22px;z-index:2}
+  .bloom-feed{position:absolute;top:14px;right:62px;z-index:2;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%}
+  .module-detail-panel:not(.has-share)>.bloom-feed{right:22px}
   .project-icon{position:absolute;top:8px;left:8px;z-index:1;width:32px;height:32px;padding:0;border-radius:50%;overflow:hidden}
   .project-icon img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;pointer-events:none}
   .project-icon:hover,.project-icon:focus-visible{border-color:#ffe0a3;box-shadow:0 0 10px #ffd28266}

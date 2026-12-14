@@ -16,7 +16,10 @@ import {renderProjectIcon} from './project-icon';
 export interface ReaderShare {url:(doc:string|null)=>string;title:string;announce:(message:string)=>void}
 /** The project's icon in the top-left corner; clicking it returns to the big bloom. */
 export interface ReaderIcon {src:string;label:string}
-export interface ReaderOptions {share?:ReaderShare;doc?:string|null;icon?:ReaderIcon}
+export interface ReaderOptions {share?:ReaderShare;doc?:string|null;icon?:ReaderIcon;
+  /** RSS feed of this project, shown on journal and changelog readers. */
+  feed?:{url:string;label:string}}
+const FEED_ICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4" fill="currentColor"/></svg>';
 /** Detail is modal; big bloom itself belongs to the living grid. */
 export function createModuleDetails(onChange:(open:boolean,title?:string)=>void){
   let detail:HTMLDialogElement|null=null;
@@ -103,6 +106,11 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
     if(share){
       panel.classList.add('has-share');
       panel.append(renderShareButton(()=>({url:share.url(currentDoc),title:currentDoc?share.title+' · '+title.textContent:share.title}),share.title,share.announce,{focusable:true}));
+    }
+    if(options.feed){
+      const feed=document.createElement('a');feed.className='bloom-action bloom-feed';feed.href=options.feed.url;
+      feed.innerHTML=FEED_ICON;feed.setAttribute('aria-label',options.feed.label);feed.title=options.feed.label;
+      panel.classList.add('has-feed');panel.append(feed);
     }
     installReaderDismissal(view,backToBloom,panel);
     view.append(panel);document.body.append(view);restoreHeader=attachReaderHeader(view);view.showModal();disposeScroll=installReaderScroll(panel,scroller,content);

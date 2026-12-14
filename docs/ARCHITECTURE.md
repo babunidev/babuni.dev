@@ -847,3 +847,13 @@ Later the same day, `documentSections` (in `src/scripts/document-reader.ts`) gro
 - **Replays** (a shared link, a refresh, Back/Forward, a hand-typed hash) replace the current entry instead of pushing, until the target is reached, a dead end ends it, or 15 s pass. One Back from a shared link therefore returns to the page the visitor came from.
 - `clearDeepLink` no longer edits the address bar; the history controller owns it. A `hashchange` without the controller's state (typed by the visitor) is adopted as a new entry and replayed.
 - Tests: `tests/grid-history.test.mjs` (simulated history). Verified in headless Chrome on the dev server: open, deepen, Back ×3, Forward ×3, Escape, About, and shared-link arrival.
+
+## RSS feeds (2026-12-14)
+
+`src/lib/feeds.ts` turns the published development journals (`journal` modules) and changelogs (`changes` modules) into RSS 2.0 at build time; `src/lib/server/project-feeds.ts` reads them through `moduleBody`, so only already-published documents are used.
+
+- **Entries:** every `##`/`###` heading that contains a valid `YYYY-MM-DD` date, with the text up to the next heading of the same or higher level. Undated headings ("Unreleased") and their text are skipped; no date is ever invented. Headings inside code fences are ignored. Titles lose the date; excerpts are plain text, at most 320 characters.
+- **Duplicates:** a changelog entry is left out when the same project's journal has an entry on the same day.
+- **Feeds:** `/rss.xml` (all projects, newest 60) and `/projects/<id>/rss.xml` (newest 40) for each project with at least one dated entry. Order is newest first, stable within a day; `lastBuildDate` is the newest entry's date, so an unchanged build gives identical files. GUIDs are `https://www.babuni.dev/#<project>/<kind>/<date>/<title-slug>` (not permalinks); items link to the module's reader in the living grid.
+- **Discovery:** `SeoHead` adds `<link rel="alternate" type="application/rss+xml">` for the workshop feed on every page and the project feed on that project's reading pages. The homepage lists projects with a feed in `<meta name="babuni-feeds">`; journal and changelog readers in the grid then show an RSS button beside the share button. About mentions the workshop feed.
+- Tests: `tests/feeds.test.mjs`. `xmllint` validated all 25 feeds of the build.

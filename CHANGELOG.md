@@ -6,6 +6,11 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — RSS feeds for journals and changelogs (2026-12-14)
+- `/rss.xml` with the newest 60 dated journal and changelog entries of all projects, and `/projects/<id>/rss.xml` for each of the 24 projects with dated entries (`src/lib/feeds.ts`, `src/lib/server/project-feeds.ts`, `src/pages/rss.xml.ts`, `src/pages/projects/[project]/rss.xml.ts`). Undated entries are left out; a changelog entry yields to a journal entry of the same project and day.
+- Feed autodiscovery links on every page (`SeoHead.astro`), an RSS button in journal and changelog readers (`module-detail.ts`, `grid.ts`), and a "Follow by RSS" paragraph in About. Roadmap item 6.
+- Verification: `tests/feeds.test.mjs` (4 tests), `npm run test:grid` (253 passed), `npm run build` (public page check passed), `xmllint` on all generated feeds; RSS button and feed (200, `application/rss+xml`) checked in headless Chrome on the dev server. Claude Code (Claude Opus 5.5).
+
 ### Added — Browser Back/Forward through the living grid (2026-12-14)
 - `src/lib/grid-history.ts` (new) and `src/scripts/grid.ts`: one history entry per settled step. Back goes reader → big bloom → small bloom → grid → previous page; Forward reopens the recorded steps. The address bar shows the step's shareable link. Closing inside the site steps back instead of adding entries; a shared link replaces its arrival entry, so one Back leaves. Panning, shifts and hover add nothing. `GridDeepLink` gains an internal `card` for the big bloom's leading card. Roadmap item 8; details in `docs/ARCHITECTURE.md`.
 - Verification: `tests/grid-history.test.mjs` (7 tests), `npm run test:grid` (249 passed), type check; a 14-step headless-Chrome walkthrough on the dev server passed (Back ×3, Forward ×3, Escape, About, shared-link arrival). Not yet tested on a phone. Claude Code (Claude Opus 5.5).
