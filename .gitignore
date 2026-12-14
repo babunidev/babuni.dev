@@ -161,3 +161,4 @@ vite.config.ts.timestamp-*
 
 # Raw documentation notes, local only (AGENTS.md, "Capture now, write up later")
 docs/INBOX.md
+__pycache__/
