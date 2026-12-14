@@ -24,6 +24,8 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Test aggregate visitor statistics
+        run: python3 -m unittest discover -s deploy/statistics -p 'test_*.py'
       - name: Run grid and content tests
         run: npm run test:grid
       - name: Check content and build site
