@@ -6,6 +6,16 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-14 — Write to me, and the first count
+
+Late in the evening the last part of the roadmap was waiting for me: where contact messages should go and which account should send them. Messages now arrive at babuni@babuni.dev and are sent through the Porkbun mailbox alex@babuni.dev. When Claude Code (Claude Opus 5.5) said the delivery service could not run "until it exists", it wasn't clear to me what was missing, so asking was the next step. The service was already written and tested, but installing it on the server needed my administrator password, which the deploy key cannot replace. So I said: prompt me the password, install it. Two password boxes opened on my desktop, one for the mailbox and one for the server; what I typed went straight to the server, and Claude Code never saw it. The mailbox login was checked before anything was saved.
+
+That one step installed three things at once: the contact service, the receiver for the visitor statistics and the line that lets the server show the in-style 404 page for missing addresses. Nginx checked its new configuration before reloading, and the old one was kept as a backup. About now ends its personal part with "Write to me": a message field and an optional address for a reply. Nothing sent is stored on the website. Claude Code sent one test message, and it arrived in my inbox.
+
+On the phone everything works very well, and the statistics text that was already in About is right, so I approved counting. The admin's Statistics tab, built in Babuni Admin earlier the same day, needed a read-only command on the server; I approved installing it and typed my password once more. The tab first answered "NOT_FOUND", because my running admin was older than its new code. I asked Claude Code to just do the remaining steps: it restarted the admin and switched on statistics for publishes from it. The daily GitHub publish now builds with counting on too, so no routine rebuild switches it off again. Minutes later the tab showed the first real page view of the day, and a reader opened in Rocket Game 42.
+
+Checks: unit tests for the mail service, browser tests of the form at desktop and phone size against a simulated server, live checks of the 404 page and the refused requests, the test mail itself, and the admin page read in a browser. The share previews have still not been tried in a real messenger.
+
 ## 2026-12-14 — The roadmap becomes the website
 
 Earlier today the roadmap for finding and sharing work was only a list. In the evening I asked Claude Code (Claude Opus 5.5) to make a plan from it and then to build it. The plan began with everything that needs no server change, then search, then sharing; the contact form, the privacy notice and anything that touches the server come last, because they need my decisions. After my "start", Claude Code built six items and published each one as soon as its tests and a browser check had passed.

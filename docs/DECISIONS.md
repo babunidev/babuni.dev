@@ -10,6 +10,18 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2026-12-14 — Contact form delivery and switching statistics on
+
+**Status:** Accepted by Babuni. Choices marked *AI choice* were made by Claude Code (Claude Opus 5.5) and can be revised.
+
+- **Recipient and sender (Babuni):** messages go to babuni@babuni.dev and are sent through the Porkbun mailbox alex@babuni.dev over authenticated SMTP (smtp.porkbun.com:587). The domain's MX records point to Porkbun forwarding, so a real mailbox with a login was needed for sending. Addresses and login live only in `/etc/babuni-contact.env` (root, 0600) on the server, never in the public repository.
+- **Passwords (Babuni):** typed into desktop password boxes and piped straight to the server; the mailbox login was tested before it was saved.
+- **Service design (AI choice):** a small standard-library Python service behind one Nginx location, like the statistics collector; nothing stored, no request log; at most 3 messages per client per hour and 50 per day, held in memory; a hidden trap field quietly drops bots; the visitor sees success only after the SMTP server accepted the message. Alternative not taken: a hosted form service, which would send visitor messages through a third party.
+- **Form on by default (AI choice):** once the service ran, the form became part of every build; `PUBLIC_CONTACT_FORM=false` removes the form together with its "Write to me" section, so the page never promises a form that cannot deliver.
+- **Statistics on (Babuni):** Babuni approved the existing About text and collection after checking the site on a phone. All three publishing paths build with `PUBLIC_VISITOR_STATISTICS=true`: Babuni Admin's saved build setting, manual `scripts/publish-site.sh` runs and the daily GitHub job (*AI choice*, settling the open question from Babuni Admin that a scheduled rebuild would otherwise switch counting off).
+- **Admin access (Babuni approved):** Babuni Admin reads counts through babuni.admin's read-only `/usr/local/sbin/babuni-statistics-report`, which the deploy login may run through one exact sudo rule with no arguments; nothing else was granted.
+- **Not done:** a formal audit of the server's general access/error logs and of external embeds (video, newsletter forms, games). The About text describes the statistics and the form; it does not cover those.
+
 ## D-2026-12-14 — How the discovery roadmap was built
 
 **Status:** Accepted: Babuni approved the plan and asked for it to be carried out ("start"). The choices marked *AI choice* were made by Claude Code (Claude Opus 5.5) where the roadmap left a question open; they are implemented and live, but **not yet confirmed by Babuni** and can be revised.
@@ -21,7 +33,7 @@ Give the decision a date or stable identifier, status, human direction, alternat
 - **Search (AI choice):** a separate magnifier button rather than widening the Projects menu, which stays the direct navigation; the index is split per project and loads only when search opens; no query leaves the browser.
 - **Sharing (AI choice):** `/s/…` pages with their own previews, because messengers never see `#…` links; one preview card per project, reused by its modules, instead of one per module (333 PNGs, about 77 MB per release); a share button on the open tile.
 - **404 page:** built and published, but served only after an administrator adds `error_page` to the live Nginx configuration; scoped to `location /` so game paths keep their own handling.
-- **Waiting for Babuni:** the contact form's recipient and sending account; one administrator step on the server (404 line, statistics, contact endpoint); then the privacy notice, written from what actually runs.
+- **Waiting for Babuni:** the contact form's recipient and sending account; one administrator step on the server (404 line, statistics, contact endpoint); then the privacy notice, written from what actually runs. *Done later the same day; see "Contact form delivery and switching statistics on".*
 
 See [the 2026-12-14 journal entry](DEVLOG.md), [Architecture](ARCHITECTURE.md) and [the discovery roadmap](PORTFOLIO_DISCOVERY_ROADMAP.md).
 

@@ -11,6 +11,7 @@ The creative direction is recorded in [Concept](CONCEPT.md); accepted and supers
 - **RSS button:** journal and changelog readers show a round feed icon left of the share button.
 - **Missing page:** a single engraved stone tile with the dimmed BABUNI.DEV portal and "404" in the engraving, the heading "Nothing grows here", the requested path, a search field and "Back to the living grid".
 - **Share previews:** a 1200×630 card per project: the engraved tile in the project's pastel colour with its portal artwork on the left; "BABUNI.DEV", the project name and its summary on the right, on the site's dark ground.
+- **Contact form:** in About, right after the "Write to me" text and centred with it: labelled message field and optional e-mail field in the reader's dark field style with bronze borders, one "Send" button in the bloom-action style, and a short status line beside it ("Sending…", "Thank you, your message is on its way." or what went wrong). No pop-up.
 - **Back/Forward** follows the grid's own steps and reuses their normal transitions; nothing jumps or skips the tempo of a running shift.
 
 ## Current design direction — project assortment and activity (2026-10-30)

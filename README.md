@@ -16,7 +16,7 @@ Visitors can explore the site at four depths:
 3. **Big bloom:** A chosen module expands into a larger, grid-native arrangement with more substantial previews.
 4. **Full detail:** Documents, galleries, videos, and other material open in dedicated readable views.
 
-The persistent navigation provides search across everything the projects publish, direct access to projects, and the About page. Browser Back and Forward follow these depths, every step has a shareable link with its own preview, and each project's journal and changelog can be followed by RSS. The site preserves the playful, exploratory character of the original toy-box concept while making longer material readable.
+The persistent navigation provides search across everything the projects publish, direct access to projects, and the About page. Browser Back and Forward follow these depths, every step has a shareable link with its own preview, and each project's journal and changelog can be followed by RSS. About ends with a contact form, and the site counts page views and openings per day without following visitors. The site preserves the playful, exploratory character of the original toy-box concept while making longer material readable.
 
 ## Project status
 

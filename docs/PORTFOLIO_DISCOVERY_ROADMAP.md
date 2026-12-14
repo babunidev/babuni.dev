@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-14. **Status:** Roadmap; no feature implementation or deployment. Creative direction: Babuni. Technical approaches below are ChatGPT (GPT-6.2) proposals unless explicitly described as creative decisions.
 
-## Implementation status — 2026-12-14 (evening)
+## Implementation status — 2026-12-14 (late evening)
 
 Built by Claude Code (Claude Opus 5.5) after Babuni approved the plan; each item was published after its tests and a headless-browser check. Details in [Architecture](ARCHITECTURE.md), choices in [Decisions](DECISIONS.md).
 
@@ -10,9 +10,9 @@ Built by Claude Code (Claude Opus 5.5) after Babuni approved the plan; each item
 | --- | --- |
 | 1. Recent projects first | Live. BABUNI.DEV keeps the centre (open question). |
 | 2. Full-content search | Live: header magnifier, per-project index loaded on demand. |
-| 3. Contact form | Not started: needs recipient, sending account, administrator step. |
-| 4. Privacy information | Not started: after the administrator step. |
-| 5. Custom 404 | Page live at `/404.html`; needs the Nginx line to be served for missing pages. |
+| 3. Contact form | Live: "Write to me" in About, delivered to Babuni through a Porkbun mailbox; test message arrived. |
+| 4. Privacy information | About text on statistics and the form approved by Babuni; log and embed audit still open. Statistics counting is on. |
+| 5. Custom 404 | Live: missing pages return HTTP 404 with the in-style page. |
 | 6. RSS | Live: `/rss.xml` and `/projects/<id>/rss.xml`. |
 | 7. Social sharing | Live: `/s/…` links, one preview card per project. Not checked in real messengers. |
 | 8. Back/Forward | Live. |

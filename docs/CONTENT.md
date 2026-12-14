@@ -61,6 +61,10 @@ The repository has a validated JSON-backed module catalog, imported public-docum
 
 Editorial review remains ongoing. Optional MDX, future media hosting or image variants, and owner-controlled publishing permissions are **not** prerequisites already implemented by the current Markdown/media pipeline. In particular, hiding a project tile alone would not remove its public routes or generated assets; any future visibility control must cover all publication outputs. Do not infer an external project's live-client compatibility merely from imported documentation.
 
+## About: the contact form needs its heading (2026-12-14)
+
+The contact form is placed after the paragraphs under the About heading **"Write to me"** (`src/content/about.md`). Keep that exact heading text, or the form has nowhere to go and does not appear. Rewording the paragraphs below it is fine. The "Website statistics" section describes what the counter records; change it together with `deploy/statistics/` if counting ever changes.
+
 ## Derived outputs: search, feeds and share previews (2026-12-14)
 
 Search, RSS and share previews are built from published content only; nothing needs to be authored separately.

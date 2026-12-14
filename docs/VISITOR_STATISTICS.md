@@ -46,8 +46,8 @@ sudo python3 /opt/babuni-statistics/collector.py --db /var/lib/babuni-statistics
 sudo python3 /opt/babuni-statistics/collector.py --db /var/lib/babuni-statistics/counts.sqlite3 report --days 30
 ```
 
-JSON includes all-time page views, daily page views (missing days are zero or unobserved), and aggregate breakdown by public project/module and event kind for the selected period. A future local Babuni.admin dashboard may consume the report over authorized SSH rather than adding a public read endpoint. This branch does not implement that dashboard.
+JSON includes all-time page views, daily page views (missing days are zero or unobserved), and aggregate breakdown by public project/module and event kind for the selected period. Since 2026-12-14 the Statistics tab in Babuni Admin reads the counts over SSH as `babunideploy`, running only babuni.admin's read-only `sudo -n /usr/local/sbin/babuni-statistics-report` (one exact sudo rule, no arguments). There is still no public read endpoint.
 
 ## Verification
 
-Automated tests cover allowlisted identifiers, daily aggregation, reporting, and loopback HTTP accept/reject behavior; CI is configured to run them. The agent has not yet run the tests on the deployed VPS or verified actual browser/network behavior. Production deployment, logging audit, and final privacy review are outstanding.
+Automated tests cover allowlisted identifiers, daily aggregation, reporting, and loopback HTTP accept/reject behavior; CI is configured to run them. Deployed 2026-12-14: the invalid-event check returned 400 through the live endpoint, the report command found the collector running, the Nginx location present and the live release sending events, and Babuni Admin showed the first real page view. No synthetic event was sent to the production database. The audit of the server's general access/error logs remains outstanding.
