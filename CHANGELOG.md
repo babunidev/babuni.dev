@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Browser Back/Forward through the living grid (2026-12-14)
+- `src/lib/grid-history.ts` (new) and `src/scripts/grid.ts`: one history entry per settled step. Back goes reader → big bloom → small bloom → grid → previous page; Forward reopens the recorded steps. The address bar shows the step's shareable link. Closing inside the site steps back instead of adding entries; a shared link replaces its arrival entry, so one Back leaves. Panning, shifts and hover add nothing. `GridDeepLink` gains an internal `card` for the big bloom's leading card. Roadmap item 8; details in `docs/ARCHITECTURE.md`.
+- Verification: `tests/grid-history.test.mjs` (7 tests), `npm run test:grid` (249 passed), type check; a 14-step headless-Chrome walkthrough on the dev server passed (Back ×3, Forward ×3, Escape, About, shared-link arrival). Not yet tested on a phone. Claude Code (Claude Opus 5.5).
+
 ### Changed — Recently updated projects start nearest the centre (2026-12-14)
 - `src/lib/grid-projects.ts`: the random once-per-load shuffle is replaced by `orderProjectsForGrid`. BABUNI.DEV keeps the centre; the other projects follow the existing `projectsByActivity` order (newest verified public branch-head commit first, undated in catalog order), so they spiral outward from newest to oldest. Shifts, recycling and project IDs are unchanged; nothing waits for the network. Roadmap item 1 of [the portfolio discovery roadmap](docs/PORTFOLIO_DISCOVERY_ROADMAP.md).
 - Verification: `npm run test:grid` (242 passed), `npm run build` (335 pages); built site viewed in headless Chrome at 1440×900. Claude Code (Claude Opus 5.5).

@@ -6,7 +6,9 @@
  * `doc` names one document inside a folder reader by its repository path,
  * e.g. `&read=folder-lore&doc=lore/HEARTH.md`; it needs `read`.
  */
-export interface GridDeepLink {project:string;bloom:'small'|'big';read:string|null;doc:string|null}
+export interface GridDeepLink {project:string;bloom:'small'|'big';read:string|null;doc:string|null;
+  /** Internal (Back/Forward): which card leads the big bloom; never in a URL. */
+  card?:string|null}
 const SLUG=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DOC=/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.md$/;
 export function parseGridDeepLink(hash:string):GridDeepLink|null {

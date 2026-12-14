@@ -836,3 +836,14 @@ Revised later on 2026-11-25: for a `signup` module at big depth, `renderModulePr
 
 
 Later the same day, `documentSections` (in `src/scripts/document-reader.ts`) groups the top-level Markdown tokens of every interactive render into `section.document-section` cards, split at the document's main heading level (the next level when the only top heading is a leading title). Non-interactive bloom previews render without sections. Heading anchors and link resolution are unchanged.
+
+## Browser Back/Forward (2026-12-14)
+
+`src/lib/grid-history.ts` keeps browser history in step with the living grid. `grid.ts` reports the **settled** step (`GridView`: grid, small bloom, big bloom with its leading card, reader with module and document, or About) when a small bloom has opened, a big bloom has settled, the big bloom returned to small, the reader opened or closed, or a closed bloom is idle on the grid. Panning, shifts, hover and redraws never report.
+
+- **Entries:** a deeper step or a different project is `pushState` with the step's shareable hash (`#project=…`, `&bloom=big`, `&read=…&doc=…`, `#about`; the grid itself has no hash). Each entry stores its index and the trail of earlier steps, so this also works after a refresh.
+- **Closing inside the site** (close button, Escape, project icon) steps back with `history.go()` to the entry that already shows the shallower step, so Back never reopens what was just closed. Reports that arrive during that traversal wait for its `popstate`. If no such entry exists (arrived by a link), the current entry is replaced instead.
+- **Back/Forward** (`popstate`): `showView` moves the grid to the entry's step along the visitor's own paths: closing the reader, `requestSmallBloom`, `requestBigBloom`, `stopSelection`, or for anything else a replay through the deep-link path (`openProject` → `continueDeepLink` → `finishDeepLink`, which now also honours an internal `card` for the big bloom's leading card). Shifts keep their tempo; nothing is skipped.
+- **Replays** (a shared link, a refresh, Back/Forward, a hand-typed hash) replace the current entry instead of pushing, until the target is reached, a dead end ends it, or 15 s pass. One Back from a shared link therefore returns to the page the visitor came from.
+- `clearDeepLink` no longer edits the address bar; the history controller owns it. A `hashchange` without the controller's state (typed by the visitor) is adopted as a new entry and replayed.
+- Tests: `tests/grid-history.test.mjs` (simulated history). Verified in headless Chrome on the dev server: open, deepen, Back ×3, Forward ×3, Escape, About, and shared-link arrival.

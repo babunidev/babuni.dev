@@ -20,6 +20,7 @@ import { gridWindow, logicalCell, positiveModulo, tileSizeForWidth, resizedPan }
 import { easeInOut, SHIFT_DURATION_MS, planShiftRound, sourceCell, type ShiftEvent } from '../lib/grid-shifts';
 import {settledResidents} from '../lib/shift-settlement';
 import {parseGridDeepLink,type GridDeepLink} from '../lib/grid-deep-link';
+import {GridHistory,entryOf,viewFromHash,type GridView} from '../lib/grid-history';
 import { createManualPanState, panIsMoving, queuePointerTravel, stepManualPan } from '../lib/grid-controls';
 import { ProjectPlacement, spiralIndex, visibleCellBounds, type CellCoordinate } from '../lib/project-placement';
 import {gridProjects as demoProjects,recentlyUpdatedIds} from '../lib/grid-projects';
@@ -112,15 +113,25 @@ if (viewport && world && status) {
   // steps: select the tile, open its bloom, then open the reader. It uses the
   // same queued paths as a click, so active shifts keep their normal tempo.
   let deepLink:GridDeepLink|null=null;
-  // True once a link hash has been adopted, until the visitor closes what it
-  // opened; startup housekeeping must not erase a hash that is still unread.
-  let deepLinkInUrl=false;
-  function clearDeepLink():void {
-    deepLink=null;
-    if(!deepLinkInUrl)return;
-    deepLinkInUrl=false;
-    if(!parseGridDeepLink(location.hash))return;
-    try{window.history.replaceState(window.history.state,'',location.pathname+location.search);}catch{}
+  // The address bar and browser history follow settled steps (grid-history.ts).
+  function clearDeepLink():void {deepLink=null;}
+  let gridHistory:GridHistory|null=null;
+  let readerView:GridView|null=null;
+  /** The settled step the visitor sees now. */
+  function currentView():GridView {
+    if(detailOpen&&readerView)return readerView;
+    const project=selectedChoice?.projectId;
+    if(project&&bigBloomOpen)return {depth:'big',project,module:bigLayout[0]?.module.id??null};
+    if(project&&bloomModule)return {depth:'small',project};
+    return {depth:'grid'};
+  }
+  function reportView():void {gridHistory?.report(currentView());}
+  /** The bloom has closed back to the grid, unless another project follows. */
+  function reportGridWhenIdle():void {
+    setTimeout(()=>{
+      if(selectedChoice||pendingChoice||centering||bloomClosingTimer!==null||directNavigationTimer!==null||deepLink)return;
+      reportView();
+    },0);
   }
   function activity(message:string){
     if(!heading)return;
@@ -131,8 +142,8 @@ if (viewport && world && status) {
     detailOpen=open;
     readerActivity=open?(title==='About BABUNI.DEV'?'About BABUNI.DEV':`Reading ${projectName()} · ${title}`):null;
     activity(explorationStatus());
-    if(open){pauseBloomMedia();manualPan=createManualPanState();pauseMovement();}
-    else{clearDeepLink();surface.scrollTop=0;surface.scrollLeft=0;resumeMovement();if(!moving)nextRound(restWait);}
+    if(open){pauseBloomMedia();manualPan=createManualPanState();pauseMovement();reportView();}
+    else{clearDeepLink();readerView=null;surface.scrollTop=0;surface.scrollLeft=0;resumeMovement();if(!moving)nextRound(restWait);reportView();}
   });
 
   /** Open a project module's reader with a share button for exactly what it
@@ -141,6 +152,7 @@ if (viewport && world && status) {
     const projectId=selectedChoice?.projectId;
     if(!projectId){details.open(module,trigger);return;}
     countVisit('reader',projectId,module.id);
+    readerView={depth:'reader',project:projectId,module:module.id,doc};
     const artwork=demoProjects.find(project=>project.id===projectId)?.portalArtwork;
     details.open(module,trigger,{doc,
       icon:artwork?{src:artwork,label:'Back to '+projectName()}:undefined,
@@ -185,8 +197,7 @@ if (viewport && world && status) {
     // Links to a project merged into a collection open its folder there.
     const merged=mergedProjectTarget(parsed.project,parsed.read);
     const link:GridDeepLink=merged?{project:merged.project,bloom:'big',read:merged.read,doc:merged.doc??parsed.doc}:parsed;
-    deepLinkInUrl=true;
-    if(!demoProjects.some(project=>project.id===link.project)){clearDeepLink();return;}
+    if(!demoProjects.some(project=>project.id===link.project)){clearDeepLink();gridHistory?.endReplay();return;}
     deepLink=link;
     let waited=0;
     const start=()=>{
@@ -202,9 +213,10 @@ if (viewport && world && status) {
     if(!link||link.project!==projectId)return;
     if(link.bloom!=='big'){deepLink=null;return;}
     const modules=projectModuleLoader.get(projectId)??[];
-    const read=link.read&&modules.some(module=>module.id===link.read&&moduleHasContent(module))?link.read:null;
-    const target=read??bloomModules[0]?.dataset.moduleId;
-    if(!target){deepLink=null;return;}
+    const has=(id:string|null|undefined)=>!!id&&modules.some(module=>module.id===id&&moduleHasContent(module));
+    const read=has(link.read)?link.read:null;
+    const target=read??(has(link.card)?link.card:null)??bloomModules[0]?.dataset.moduleId;
+    if(!target){deepLink=null;gridHistory?.endReplay();return;}
     deepLink={...link,read};
     requestBigBloom(target);
   }
@@ -214,9 +226,9 @@ if (viewport && world && status) {
     if(!link||link.project!==projectId)return;
     deepLink=null;
     const card=bloomModules[0],entry=bigLayout[0];
-    if(!link.read||!card||entry?.module.id!==link.read)return;
+    if(!link.read||!card||entry?.module.id!==link.read){if(link.read)gridHistory?.endReplay();return;}
     // A sign-up card already shows its form; the big bloom is its full view.
-    if(entry.module.type==='signup')return;
+    if(entry.module.type==='signup'){gridHistory?.endReplay();return;}
     const open=()=>{
       if(!bigBloomOpen||bloomModules[0]!==card||details.isOpen())return;
       openReader(entry.module,card.querySelector<HTMLButtonElement>('.bloom-read-more')!,link.doc);
@@ -224,13 +236,51 @@ if (viewport && world && status) {
     // Let the selected card finish growing into place before the reader opens.
     if(prefersReduced.matches)open();else setTimeout(open,INTRO_SPAWN_DURATION_MS);
   }
-  installSiteNavigation(openProject,trigger=>{
+  function openAbout(trigger:HTMLButtonElement):void {
     if(directNavigationTimer!==null){clearTimeout(directNavigationTimer);directNavigationTimer=null;}
     countVisit('about');
+    readerView={depth:'about'};
     details.open({id:'about',type:'text',title:'About BABUNI.DEV',preview:'',
       body:aboutText,
       source:'https://github.com/babunidev/babuni.dev/blob/main/src/content/about.md'},trigger);
-  });
+  }
+  installSiteNavigation(openProject,openAbout);
+  /** Back/Forward: bring the grid to `target`, reusing the visitor's own paths. */
+  function showView(target:GridView):void {
+    const project=selectedChoice?.projectId??null;
+    if(target.depth==='about'){
+      const button=document.querySelector<HTMLButtonElement>('#about-toggle');
+      if(details.isOpen())details.close();
+      if(button)openAbout(button);else gridHistory?.endReplay();
+      return;
+    }
+    if(target.depth==='grid'){
+      if(details.isOpen())details.close();
+      if(selectedChoice||pendingChoice)stopSelection();else{gridHistory?.endReplay();reportView();}
+      return;
+    }
+    if(target.project===project&&!closeAfterShift){
+      if(target.depth==='small'){
+        if(details.isOpen())details.close();
+        if(bigBloomOpen)requestSmallBloom();else if(bloomModule){gridHistory?.endReplay();reportView();}
+        if(bigBloomOpen||bloomModule)return;
+      }else if(target.depth==='big'){
+        if(details.isOpen()&&bigBloomOpen){details.close();return;}
+        if(!bigBloomOpen&&bloomModule&&target.module){requestBigBloom(target.module);return;}
+        if(bigBloomOpen){gridHistory?.endReplay();reportView();return;}
+      }else if(target.depth==='reader'&&bigBloomOpen&&!details.isOpen()){
+        const index=bigLayout.findIndex(entry=>entry.module.id===target.module);
+        const trigger=bloomModules[index]?.querySelector<HTMLButtonElement>('.bloom-read-more');
+        if(index>=0&&trigger){openReader(bigLayout[index].module,trigger,target.doc);return;}
+      }
+    }
+    // Otherwise replay it like a shared link: select, bloom, then read.
+    if(details.isOpen())details.close();
+    deepLink=target.depth==='small'?{project:target.project,bloom:'small',read:null,doc:null}
+      :target.depth==='big'?{project:target.project,bloom:'big',read:null,doc:null,card:target.module}
+      :{project:target.project,bloom:'big',read:target.module,doc:target.doc};
+    openProject(target.project);
+  }
 
   function keyboardItems():KeyboardItem[]{
     const tiles=slots.filter(slot=>slot.projectIndex!==undefined&&slot.projectIndex<demoProjects.length)
@@ -827,8 +877,7 @@ if (viewport && world && status) {
         if(pendingChoice){
           const following=pendingChoice;pendingChoice=null;
           beginSelection(following);
-        }else if(moving)resumeMovement();
-        else nextRound(restWait);
+        }else{if(moving)resumeMovement();else nextRound(restWait);reportGridWhenIdle();}
       },BLOOM_SHIFT_DURATION_MS);
     }else if(nextChoice){
       pendingChoice=null;
@@ -836,6 +885,7 @@ if (viewport && world && status) {
     }else if(wasActive){
       if(!moving)nextRound(restWait);
       else resumeMovement();
+      reportGridWhenIdle();
     }
   }
 
@@ -894,6 +944,7 @@ if (viewport && world && status) {
       liveStatus.textContent=project.name+': '+modules.length+' preview modules opened.';
       for(const slot of slots)slot.element.style.removeProperty('transition');
       if(moving)resumeMovement();else nextRound(1500);
+      reportView();
       continueDeepLink(project.id);
     },prefersReduced.matches?0:BLOOM_SHIFT_DURATION_MS);
   }
@@ -994,6 +1045,7 @@ if (viewport && world && status) {
         activity(`Exploring ${project.name} · big bloom`);
         countVisit('section',project.id,moduleId);
         liveStatus.textContent=project.name+': '+bloomModules.length+' large modules in the living grid.';
+        reportView();
         finishDeepLink(project.id);
       });
     },bloomModules.find(panel=>panel.dataset.moduleId===moduleId)?.querySelector<HTMLElement>('.bloom-read-more')??null);
@@ -1016,6 +1068,7 @@ if (viewport && world && status) {
         activity(explorationStatus());
         if(keyboard.active())keyboard.focusElement(bloomModules.find(panel=>panel.dataset.moduleId===keyboardReturnModule)?.querySelector<HTMLButtonElement>('.bloom-read-more')??null);
         else surface.focus({preventScroll:true});liveStatus.textContent='Returned to the same small bloom.';
+        reportView();
       });
     });
   }
@@ -1319,6 +1372,18 @@ if (viewport && world && status) {
   scheduleAmbient(AMBIENT_INTERVAL_MS);
   new ResizeObserver(()=>rebuildPool()).observe(surface);
   rebuildPool();
-  applyDeepLink();
-  window.addEventListener('hashchange',applyDeepLink);
+  gridHistory=new GridHistory(window.history,()=>location.pathname+location.search,viewFromHash(location.hash));
+  if(location.hash==='#about'){const button=document.querySelector<HTMLButtonElement>('#about-toggle');if(button)openAbout(button);}
+  else applyDeepLink();
+  window.addEventListener('popstate',event=>{
+    const target=gridHistory?.popped(event.state,location.hash);
+    if(target)showView(target);
+  });
+  window.addEventListener('hashchange',()=>{
+    // Back/Forward between the site's own entries is handled by popstate.
+    if(entryOf(window.history.state))return;
+    gridHistory?.adoptNewEntry(viewFromHash(location.hash));
+    if(location.hash==='#about'){const button=document.querySelector<HTMLButtonElement>('#about-toggle');if(button)openAbout(button);}
+    else applyDeepLink();
+  });
 }
