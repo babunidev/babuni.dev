@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-14 — Counting visits without tracking people
+
+Curiosity about whether anyone was visiting the portfolio led me to ask for simple statistics, without intrusive tracking or a cookie consent banner for analytics. Knowing which parts of the site people explore would be useful too. ChatGPT (GPT-6.2) proposed daily aggregate counters and prepared a separate branch with a small collector, navigation hooks and private reporting. Counts deliberately cannot reconstruct a person's journey or distinguish repeat visits. Production activation, live logging checks and browser verification remain pending.
+
 ## 2026-12-14 — A clearer entrance to Morkahja
 
 For visitors arriving from browser game directories, I wanted the Play button to be larger and recognizable as part of Morkahja. ChatGPT (GPT-6.2) inspected the game's WordButton and adapted its red-and-gold cut-corner frame to the portfolio reader, choosing a responsive 320px maximum width and 64px minimum height. The destination and surrounding controls remain unchanged. Source review only; build, browser appearance and deployment remain unverified.
