@@ -7,7 +7,7 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 ## [Unreleased]
 
 ### Added — Aggregate visitor statistics (2026-12-14)
-- Add first-party daily page, project, section, reader and About counters, an isolated SQLite collector, private JSON reporting, deployment templates and collector tests. Events contain only fixed public content identifiers; no individual event records or analytics cookies. Production activation and privacy/logging audit remain pending.
+- Add first-party daily page, project, section, reader and About counters, an isolated SQLite collector, private JSON reporting, deployment templates and collector tests. Events contain only fixed public content identifiers; no individual event records or analytics cookies. Events are disabled by default; enable with PUBLIC_VISITOR_STATISTICS=true after server setup. Production activation and privacy/logging audit remain pending.
 
 ### Changed — Morkahja Play button (2026-12-14)
 - Enlarge the game link in the Play reader and use a red-and-gold cut-corner frame inspired by the game's WordButton. Preserve its destination, voting links and newsletter.
