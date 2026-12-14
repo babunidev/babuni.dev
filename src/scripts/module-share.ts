@@ -4,6 +4,13 @@ import {gridDeepLinkHash} from '../lib/grid-deep-link.ts';
 export function moduleShareUrl(projectId:string,moduleId:string,base:Location|URL=location,doc:string|null=null):string {
   return base.origin+base.pathname+gridDeepLinkHash({project:projectId,bloom:'big',read:moduleId,doc});
 }
+/** Server-readable share links with their own preview (2026-12-14). They open
+ * the same step in the living grid; `doc` picks one document of a folder reader. */
+export const shareLinks={
+  tile:(project:string,base:Location|URL=location)=>`${base.origin}/s/${project}/`,
+  card:(project:string,module:string,base:Location|URL=location)=>`${base.origin}/s/${project}/${module}/`,
+  reader:(project:string,module:string,base:Location|URL=location,doc:string|null=null)=>`${base.origin}/s/${project}/${module}/read/${doc?'?doc='+doc:''}`,
+};
 const ICON='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
 /** Top-right share control for a big-bloom card or the reader. Uses the system
  * share sheet where one exists (phones), otherwise copies the link to the

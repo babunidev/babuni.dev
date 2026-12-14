@@ -6,6 +6,13 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Share links with real previews (2026-12-14)
+- Share buttons now copy `/s/<project>/`, `/s/<project>/<module>/` or `/s/<project>/<module>/read/` (`?doc=` for a folder document). These static pages carry their own Open Graph/Twitter title, description and image, then open the same step in the living grid; previously every shared link previewed as the homepage. Old `#project=…` links still work. Roadmap item 7.
+- New share button on a project's tile while its small bloom is open.
+- Preview cards: one 1200×630 JPEG per project, drawn at build time from the engraved tile, its pastel colour and portal artwork (`src/lib/server/share-preview.ts`).
+- Grid links can name the big bloom's leading card (`&card=`), and Back/Forward entries keep it.
+- Verification: `npm run test:grid` (257 passed), type check, `npm run build` (27 previews, 639 share pages, 4.3 MB); headless Chrome on the built site: all three link kinds land on the right step without an extra history entry. Previews in real messengers not yet checked. Claude Code (Claude Opus 5.5).
+
 ### Added — Search across everything the projects publish (2026-12-14)
 - A magnifier button in the header opens a search panel over all published project text: module previews, journals, changelogs and every document in folder readers. Results show the project's portal, the module or document, the section heading and an excerpt with the matches marked; choosing one opens that reader (and document) in the living grid. Roadmap item 2.
 - Build: one search shard per project at `/search-index/<id>.json` (`src/lib/server/search-index.ts`, `src/pages/search-index/[project].json.ts`); loaded only when search opens. Browser: `src/lib/site-search.ts`, `src/scripts/site-search.ts`. Queries stay in the browser.

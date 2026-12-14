@@ -866,3 +866,19 @@ Later the same day, `documentSections` (in `src/scripts/document-reader.ts`) gro
 - **Missing page:** `404.html` has a search form that loads `/?q=…`; the panel opens with that query and removes `q` from the address.
 - No query is sent anywhere or counted. The Projects menu stays as direct navigation.
 - Tests: `tests/site-search.test.mjs`. Verified in headless Chrome on the dev server at desktop and phone size: results with marks, 27 shards loaded only after opening, a result opens its reader, `?q=` opens the panel.
+
+## Share links with previews (2026-12-14)
+
+Messengers and social sites never see a URL fragment, so `#project=…` links all previewed as the homepage. Share buttons now hand out server-readable links:
+
+- `/s/<project>/` — the project tile (small bloom). Shared from a share button on the selected tile while its small bloom is open (`highlightSelection` in `grid.ts`).
+- `/s/<project>/<module>/` — the big bloom led by that card (share button on each big-bloom card).
+- `/s/<project>/<module>/read/` (+ `?doc=<path>` for a folder document) — the reader (share button in the reader).
+
+Each is a static page (`src/components/ShareRedirect.astro`, routes in `src/pages/s/`) with Open Graph and Twitter tags (`summary_large_image`), `noindex` and a canonical link to the matching `/projects/` reading page. A small inline script replaces it with the grid link (`location.replace`, so no extra history entry); without JavaScript it links to the reading page. Old `#project=…` links keep working.
+
+The grid link contract gains `card=<module>` for a big bloom without a reader (`grid-deep-link.ts`); Back/Forward entries now record it too.
+
+Preview images: `src/lib/server/share-preview.ts` draws a 1200×630 JPEG per project with `sharp` (already installed with Astro): the project's engraved tile in its pastel colour with the portal artwork, and the project name and summary. Module and reader links reuse their project's image and carry their own title and summary in the tags. One image per project (27, about 2 MB) instead of one per module (333, 77 MB as PNG) keeps releases small, because every release copies changed files.
+
+Tests: `tests/grid-history.test.mjs` (card round trip); headless Chrome on the built site: reader, card and tile links land on the right step with no extra history entry, and the tile share button appears.

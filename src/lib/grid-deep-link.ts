@@ -5,9 +5,10 @@
  * and implies a big bloom, because the reader opens from a big-bloom card.
  * `doc` names one document inside a folder reader by its repository path,
  * e.g. `&read=folder-lore&doc=lore/HEARTH.md`; it needs `read`.
+ * `card` names the module leading a big bloom without its reader (2026-12-14).
  */
 export interface GridDeepLink {project:string;bloom:'small'|'big';read:string|null;doc:string|null;
-  /** Internal (Back/Forward): which card leads the big bloom; never in a URL. */
+  /** Which card leads a big bloom that has no reader open. */
   card?:string|null}
 const SLUG=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DOC=/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.md$/;
@@ -20,11 +21,13 @@ export function parseGridDeepLink(hash:string):GridDeepLink|null {
   const bloom=read||params.get('bloom')==='big'?'big':'small';
   const requestedDoc=params.get('doc');
   const doc=read&&requestedDoc&&DOC.test(requestedDoc)?requestedDoc:null;
-  return {project,bloom,read,doc};
+  const card=params.get('card');
+  return bloom==='big'&&!read&&card&&SLUG.test(card)?{project,bloom,read,doc,card}:{project,bloom,read,doc};
 }
-export function gridDeepLinkHash(link:{project:string;bloom?:'small'|'big';read?:string|null;doc?:string|null}):string {
+export function gridDeepLinkHash(link:{project:string;bloom?:'small'|'big';read?:string|null;doc?:string|null;card?:string|null}):string {
   const params=new URLSearchParams({project:link.project});
   if(link.bloom==='big'||link.read)params.set('bloom','big');
+  if(link.bloom==='big'&&!link.read&&link.card)params.set('card',link.card);
   if(link.read)params.set('read',link.read);
   if(link.read&&link.doc)params.set('doc',link.doc);
   // Slashes in a document path stay readable; they are safe inside a fragment.

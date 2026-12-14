@@ -64,7 +64,7 @@ test('a shared link replaces its arrival entry: one Back leaves the site',()=>{
   g.report(small);g.report(big);g.report(reader);
   assert.equal(h.entries.length,1);assert.ok(!g.replaying());
   g.report(big);                       // closing the reader: nothing to step back to
-  assert.equal(h.entries.length,1);assert.equal(h.url,'/#project=morkahja-rpg&bloom=big');
+  assert.equal(h.entries.length,1);assert.equal(h.url,'/#project=morkahja-rpg&bloom=big&card=overview');
   g.report(small);
   assert.equal(h.entries.length,1,'closing further also stays in place');
   g.report(big);
@@ -89,10 +89,12 @@ test('refresh keeps the trail stored in the entry',()=>{
   assert.equal(h.at,1,'closing after a refresh still steps back');
 });
 
-test('URLs and hashes round-trip; big-bloom cards are not part of the URL',()=>{
+test('URLs and hashes round-trip, including the big bloom\'s leading card',()=>{
   for(const view of [grid,small,reader,{depth:'about'},{...reader,doc:'lore/HEARTH.md'}])
     assert.ok(sameView(viewFromHash(viewUrl(view,'').replace(/^[^#]*/,'')),view),JSON.stringify(view));
   assert.ok(sameView(viewFromHash('#project=morkahja-rpg&bloom=big'),big));
-  assert.equal(viewUrl(big,'/'),'/#project=morkahja-rpg&bloom=big');
+  assert.equal(viewUrl(big,'/'),'/#project=morkahja-rpg&bloom=big&card=overview');
+  assert.ok(sameView(viewFromHash('#project=morkahja-rpg&bloom=big&card=overview'),big));
+  assert.ok(!sameView(viewFromHash('#project=morkahja-rpg&bloom=big&card=other'),big));
   assert.ok(!sameView(big,{...big,module:'other'}));
 });

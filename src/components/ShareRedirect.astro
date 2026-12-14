@@ -1,0 +1,50 @@
+---
+// A shared link that previews correctly and then opens the living grid
+// (Babuni, 2026-12-14). Messengers and social sites read the Open Graph tags;
+// people are sent on to the same step in the grid; without JavaScript the
+// page links to the readable fallback. Not indexed: the reading page is canonical.
+import {SITE_URL} from '../lib/site';
+interface Props {title:string;description:string;image:string;url:string;hash:string;canonical:string;readDoc?:boolean}
+const {title,description,image,url,hash,canonical,readDoc=false}=Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={SITE_URL+canonical} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Babuni.dev" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={SITE_URL+url} />
+  <meta property="og:image" content={SITE_URL+image} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={title} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={SITE_URL+image} />
+  <link rel="icon" type="image/webp" sizes="64x64" href="/favicon.webp?v=b-mark-1" />
+  <script is:inline define:vars={{hash,readDoc}}>
+    let target=hash;
+    if(readDoc){
+      const doc=new URLSearchParams(location.search).get('doc');
+      if(doc&&/^(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.md$/.test(doc))target+='&doc='+doc;
+    }
+    location.replace('/'+target);
+  </script>
+  <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#141518;color:#ead8bd;font:18px/1.6 system-ui,sans-serif;text-align:center}a{color:#ffe0a3}</style>
+</head>
+<body>
+  <main>
+    <p>Opening <strong>{title}</strong> in the living grid…</p>
+    <p><a href={canonical}>Read it here instead</a></p>
+  </main>
+</body>
+</html>

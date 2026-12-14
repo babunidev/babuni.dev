@@ -11,7 +11,7 @@ import {installInteractionFeedback} from './interaction-feedback';
 import {projectModuleLoader} from '../lib/project-module-loader';
 import {selectModules,MODULE_OFFSETS,moduleRevealPlan,moduleHasContent,type ProjectModule} from '../lib/project-modules';
 import {renderModulePreview} from './module-preview';
-import {moduleShareUrl,renderShareButton} from './module-share';
+import {shareLinks,renderShareButton} from './module-share';
 import {renderProjectIcon} from './project-icon';
 import {mergedProjectTarget} from '../lib/merged-projects';
 import {createModuleDetails} from './module-detail';
@@ -161,7 +161,7 @@ if (viewport && world && status) {
     details.open(module,trigger,{doc,feed,
       icon:artwork?{src:artwork,label:'Back to '+projectName()}:undefined,
       share:{
-      url:current=>moduleShareUrl(projectId,module.id,location,current),
+      url:current=>shareLinks.reader(projectId,module.id,location,current),
       title:projectName()+': '+module.title,
       announce:message=>{liveStatus.textContent=message;}
     }});
@@ -430,6 +430,19 @@ if (viewport && world && status) {
         &&source.row===choice.source.row
         &&demoProjects[slot.projectIndex??-1]?.id===choice.projectId;
       slot.element.classList.toggle('grid-tile--selected',selected);
+      // The tile of an open small bloom can be shared (2026-12-14).
+      const shareTile=selected&&!waiting&&!!bloomModule&&!bigBloomOpen&&!!selectedChoice;
+      const existing=slot.element.querySelector<HTMLButtonElement>('.tile-share');
+      if(shareTile&&existing?.dataset.project!==choice!.projectId){
+        existing?.remove();
+        const project=demoProjects.find(p=>p.id===choice!.projectId);
+        if(project){
+          const share=renderShareButton(shareLinks.tile(project.id),project.name,message=>{liveStatus.textContent=message;});
+          share.classList.add('tile-share');share.dataset.project=project.id;
+          share.addEventListener('pointerdown',event=>event.stopPropagation());
+          slot.element.querySelector('.tile-face')?.append(share);
+        }
+      }else if(!shareTile)existing?.remove();
       slot.element.classList.toggle('grid-tile--waiting',selected&&waiting);
       const button=slot.element.querySelector('.tile-select');
       const busy=String(selected&&waiting);if(button&&button.getAttribute('aria-busy')!==busy)button.setAttribute('aria-busy',busy);
@@ -1026,7 +1039,7 @@ if (viewport && world && status) {
       bloomModules=bigLayout.map(entry=>{
         const panel=renderModulePreview(entry.module,project.name,()=>openReader(entry.module,panel.querySelector<HTMLButtonElement>('.bloom-read-more')!),'big');
         panel.classList.add('big-bloom-card');
-        panel.append(renderShareButton(moduleShareUrl(project.id,entry.module.id),project.name+': '+entry.module.title,message=>{liveStatus.textContent=message;}));
+        panel.append(renderShareButton(shareLinks.card(project.id,entry.module.id),project.name+': '+entry.module.title,message=>{liveStatus.textContent=message;}));
         if(project.portalArtwork)panel.append(renderProjectIcon(project.portalArtwork,'Back to the small bloom of '+project.name,requestSmallBloom));
         if(entry.module.id===moduleId)panel.classList.add('big-bloom-card--selected');
         layer.append(panel);return panel;

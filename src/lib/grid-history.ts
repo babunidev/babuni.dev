@@ -38,7 +38,7 @@ export function viewUrl(view:GridView,path:string):string {
   if(view.depth==='grid')return path;
   if(view.depth==='about')return path+'#about';
   if(view.depth==='small')return path+gridDeepLinkHash({project:view.project});
-  if(view.depth==='big')return path+gridDeepLinkHash({project:view.project,bloom:'big'});
+  if(view.depth==='big')return path+gridDeepLinkHash({project:view.project,bloom:'big',card:view.module});
   return path+gridDeepLinkHash({project:view.project,bloom:'big',read:view.module,doc:view.doc});
 }
 export function viewFromHash(hash:string):GridView {
@@ -46,7 +46,7 @@ export function viewFromHash(hash:string):GridView {
   const link=parseGridDeepLink(hash);
   if(!link)return {depth:'grid'};
   if(link.read)return {depth:'reader',project:link.project,module:link.read,doc:link.doc};
-  return link.bloom==='big'?{depth:'big',project:link.project,module:null}:{depth:'small',project:link.project};
+  return link.bloom==='big'?{depth:'big',project:link.project,module:link.card??null}:{depth:'small',project:link.project};
 }
 export function entryOf(state:unknown):Entry|null {
   const entry=(state as Record<string,unknown>|null)?.[KEY] as Entry|undefined;

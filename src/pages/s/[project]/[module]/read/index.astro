@@ -1,0 +1,7 @@
+---
+import ShareRedirect from '../../../../../components/ShareRedirect.astro';
+import {shareModules,sharePaths,shareTargets,moduleSummary} from '../../../../../lib/server/share-pages';
+export function getStaticPaths(){return shareModules.map(({project,module})=>({params:{project:project.id,module:module.id},props:{project,module}}));}
+const {project,module}=Astro.props;
+---
+<ShareRedirect title={`${module.title} — ${project.name} | Babuni.dev`} description={moduleSummary(module)||project.shortSummary} image={sharePaths.moduleImage(project.id,module.id)} url={sharePaths.reader(project.id,module.id)} readDoc {...shareTargets.reader(project.id,module.id)} />
