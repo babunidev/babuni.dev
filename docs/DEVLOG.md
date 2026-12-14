@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-14 — Finding and sharing work inside the living grid
+
+A review of the portfolio with ChatGPT (GPT-6.2) led me back to the idea of placing recently updated projects first. Full-content search, an About contact form and privacy information, RSS, a missing-page screen, richer share previews and browser Back/Forward navigation all seemed worthwhile ways to make the existing experience easier to use. The assistant confirmed that the static project and module pages already provide a foundation for search; the conventional directory should remain part of that underlying structure rather than becoming a second browsing experience. Project status markers are still an idea to explore. These choices and the assistant's technical proposals are recorded on the roadmap; no feature code was changed.
+
 ## 2026-12-14 — Counting visits without tracking people
 
 Curiosity about whether anyone was visiting the portfolio led me to ask for simple statistics, without intrusive tracking or a cookie consent banner for analytics. Knowing which parts of the site people explore would be useful too. ChatGPT (GPT-6.2) proposed daily aggregate counters and prepared a separate branch with a small collector, navigation hooks and private reporting. Counts deliberately cannot reconstruct a person's journey or distinguish repeat visits. After discussing publication, I asked for the implementation on main and a roadmap entry in Babuni Admin so the local developer can continue the work. The assistant added a build-time activation flag to keep ordinary releases from sending events before the collector is ready. Production activation, live logging checks and browser verification remain pending.
