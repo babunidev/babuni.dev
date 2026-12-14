@@ -1,5 +1,11 @@
 # Development Roadmap
 
+## Visitor statistics — 2026-12-14
+
+- Aggregate page and navigation counters prepared on a review branch; production activation deferred.
+- Before activation: verify CI, browser event semantics, Nginx privacy/log configuration, isolated service, local privacy notice and existing third-party integrations.
+- Private CLI/JSON reporting first; Babuni.admin presentation is a possible subsequent step.
+
 ## Current status — 2026-11-04
 
 **Babuni.dev acceptance:** Milestones 1–4 are complete for the present design. Babuni.dev reports thorough physical testing on two devices, responsive checks on phone/laptop/wide desktop, satisfying keyboard and reduced-motion alternatives, working hover/tap/ambient topics, fullscreen/viewer use, and many-hour sessions. The current neutral stone tiles and striking portals are the accepted visual direction. These are human observations, not new AI device tests or a guarantee against future regressions. Performance can be reviewed again later.
