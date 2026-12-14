@@ -17,3 +17,8 @@ const canonical=new URL(path,SITE_URL).href;
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={new URL(image,SITE_URL).href} />
+
+<script>
+  import {countPage} from '../scripts/visitor-statistics';
+  countPage();
+</script>
