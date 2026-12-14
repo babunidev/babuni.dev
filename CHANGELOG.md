@@ -6,6 +6,12 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Search across everything the projects publish (2026-12-14)
+- A magnifier button in the header opens a search panel over all published project text: module previews, journals, changelogs and every document in folder readers. Results show the project's portal, the module or document, the section heading and an excerpt with the matches marked; choosing one opens that reader (and document) in the living grid. Roadmap item 2.
+- Build: one search shard per project at `/search-index/<id>.json` (`src/lib/server/search-index.ts`, `src/pages/search-index/[project].json.ts`); loaded only when search opens. Browser: `src/lib/site-search.ts`, `src/scripts/site-search.ts`. Queries stay in the browser.
+- The missing page (`404.html`) gets a search form; `/?q=…` opens the panel with that query. Help text mentions search.
+- Verification: `tests/site-search.test.mjs` (4 tests), `npm run test:grid` (257 passed), type check, `npm run build`; headless Chrome on the dev server (desktop and phone width): results, highlighting, opening a result's reader, `?q=`. Claude Code (Claude Opus 5.5).
+
 ### Added — In-style missing page (2026-12-14)
 - `src/pages/404.astro` builds `dist/404.html`: an engraved stone tile with a dimmed BABUNI.DEV portal and "404", the requested path, and a link back to the living grid; `noindex`, absolute links. Roadmap item 5.
 - `deploy/nginx-babuni.dev.conf`: `error_page 404 /404.html` inside `location /` only (game paths keep their own handling) and an `internal` `/404.html`. **Not active yet:** the live Nginx config needs this change and a reload by an administrator; until then missing pages still show Nginx's plain 404 (the status is a real 404 either way).

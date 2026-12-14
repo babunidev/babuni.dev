@@ -24,6 +24,10 @@
     <h1>Nothing grows here</h1>
     <p>This path doesn't lead to a project or a page. The living grid is still where you left it.</p>
     <p class="path" id="missing-path" hidden></p>
+    <form class="find" action="/" method="get" role="search">
+      <label for="missing-search">Or search everything on babuni.dev</label>
+      <div><input id="missing-search" name="q" type="search" maxlength="200" autocomplete="off" placeholder="Words from any project…" /><button type="submit">Search</button></div>
+    </form>
     <a class="back" href="/">Back to the living grid</a>
   </main>
   <script>
@@ -45,6 +49,10 @@
     h1{margin:0 0 8px;font:500 clamp(28px,6vw,40px)/1.2 Georgia,serif;letter-spacing:.03em;color:#f1e2c8}
     p{margin:0 0 14px}
     .path{font:14px/1.4 ui-monospace,monospace;color:#b9a98f;overflow-wrap:anywhere}
+    .find{margin:18px 0 8px;font-size:14px;color:#c9b99f}
+    .find div{display:flex;gap:8px;margin-top:8px}
+    .find input{flex:1;min-width:0;padding:10px;font:inherit;font-size:16px;background:#15151b;color:#ead8bd;border:1px solid #81715a}
+    .find button{padding:10px 14px;font:inherit;font-size:15px;color:#f1e2c8;background:#282730;border:1px solid #81715a;cursor:pointer}
     .back{display:inline-block;margin-top:10px;padding:10px 18px;border:1px solid #c9ad7d;border-radius:4px;color:#f1e2c8;text-decoration:none;background:#282730}
     .back:hover,.back:focus-visible{border-color:#ffe0a3;color:#ffe0a3;box-shadow:0 0 10px #ffd28244;outline:none}
   </style>

@@ -6,6 +6,7 @@ import {createSourceLookup,compileVacancies} from '../lib/grid-render-cache';
 import {installGridProfile} from './grid-profile';
 import aboutText from '../content/about.md?raw';
 import {installSiteNavigation} from './site-navigation';
+import {installSiteSearch} from './site-search';
 import {installInteractionFeedback} from './interaction-feedback';
 import {projectModuleLoader} from '../lib/project-module-loader';
 import {selectModules,MODULE_OFFSETS,moduleRevealPlan,moduleHasContent,type ProjectModule} from '../lib/project-modules';
@@ -248,6 +249,7 @@ if (viewport && world && status) {
       source:'https://github.com/babunidev/babuni.dev/blob/main/src/content/about.md'},trigger);
   }
   installSiteNavigation(openProject,openAbout);
+  installSiteSearch(view=>showView(view));
   /** Back/Forward: bring the grid to `target`, reusing the visitor's own paths. */
   function showView(target:GridView):void {
     const project=selectedChoice?.projectId??null;
