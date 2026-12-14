@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Privacy section in About (2026-12-14)
+- "Website statistics" in About became "Privacy": the counter, the server's standard access log (IP address, time, page, browser; deleted after 14 days), YouTube embeds loading when they appear, newsletter sign-ups and the games' own policies, in two short paragraphs. No server change.
+
 ### Changed — Documentation for the contact form and statistics (2026-12-14)
 - `docs/DEVLOG.md` (journal entry "Write to me, and the first count"), `docs/DECISIONS.md` (contact delivery and switching statistics on), `docs/ROADMAP.md` and `docs/PORTFOLIO_DISCOVERY_ROADMAP.md` (status; privacy audit still open), `docs/DESIGN.md` (form), `docs/CONTENT.md` (keep the "Write to me" heading), `docs/VISITOR_STATISTICS.md` (admin reading, live verification) and `README.md`.
 

@@ -11,7 +11,7 @@ Built by Claude Code (Claude Opus 5.5) after Babuni approved the plan; each item
 | 1. Recent projects first | Live. BABUNI.DEV keeps the centre (open question). |
 | 2. Full-content search | Live: header magnifier, per-project index loaded on demand. |
 | 3. Contact form | Live: "Write to me" in About, delivered to Babuni through a Porkbun mailbox; test message arrived. |
-| 4. Privacy information | About text on statistics and the form approved by Babuni; log and embed audit still open. Statistics counting is on. |
+| 4. Privacy information | Live: "Privacy" in About covers the counter, the 14-day server log, YouTube, newsletter forms and games. Statistics counting is on. |
 | 5. Custom 404 | Live: missing pages return HTTP 404 with the in-style page. |
 | 6. RSS | Live: `/rss.xml` and `/projects/<id>/rss.xml`. |
 | 7. Social sharing | Live: `/s/…` links, one preview card per project. Not checked in real messengers. |

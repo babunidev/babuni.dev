@@ -20,7 +20,7 @@ Give the decision a date or stable identifier, status, human direction, alternat
 - **Form on by default (AI choice):** once the service ran, the form became part of every build; `PUBLIC_CONTACT_FORM=false` removes the form together with its "Write to me" section, so the page never promises a form that cannot deliver.
 - **Statistics on (Babuni):** Babuni approved the existing About text and collection after checking the site on a phone. All three publishing paths build with `PUBLIC_VISITOR_STATISTICS=true`: Babuni Admin's saved build setting, manual `scripts/publish-site.sh` runs and the daily GitHub job (*AI choice*, settling the open question from Babuni Admin that a scheduled rebuild would otherwise switch counting off).
 - **Admin access (Babuni approved):** Babuni Admin reads counts through babuni.admin's read-only `/usr/local/sbin/babuni-statistics-report`, which the deploy login may run through one exact sudo rule with no arguments; nothing else was granted.
-- **Not done:** a formal audit of the server's general access/error logs and of external embeds (video, newsletter forms, games). The About text describes the statistics and the form; it does not cover those.
+- **Privacy notice (Babuni):** after the check of server logs and embeds, Babuni decided to keep the standard 14-day Nginx access log and the directly shown YouTube players, and to say so briefly instead of changing the server: the visitor-facing text should be short and honest, not exhaustive. The section was renamed from "Website statistics" to "Privacy".
 
 ## D-2026-12-14 — How the discovery roadmap was built
 

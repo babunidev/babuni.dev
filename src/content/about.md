@@ -67,6 +67,8 @@ Questions, ideas, feedback on a project or something that doesn't work? Write it
 
 New development journal and changelog entries from every project arrive in any feed reader through **[babuni.dev/rss.xml](https://www.babuni.dev/rss.xml)**. Each project has its own feed too: open its journal or changelog and use the RSS button at the top. No account, no e-mail address and no tracking.
 
-## Website statistics
+## Privacy
 
-When enabled, the portfolio counts page loads and openings of public projects, sections and readers. These counts are grouped by day; the statistics system does not store visitor identities, IP addresses, cookies, device fingerprints, referrers or individual navigation histories. Global Privacy Control and Do Not Track are respected by the counter. Ordinary server security logs and optional external media, newsletter forms and games are separate from these statistics and may have their own data practices.
+This website counts page loads and which projects, sections and readers are opened, grouped by day. The counter stores no identities, IP addresses, cookies, device fingerprints, referrers or individual journeys, and it respects Global Privacy Control and Do Not Track.
+
+Like almost every web server, this one keeps a standard access log (IP address, time, page and browser) for security and troubleshooting; it is deleted automatically after 14 days. Embedded YouTube videos load from YouTube as soon as they appear, newsletter sign-ups go to the service named in the form, and the games have their own privacy policies where needed.

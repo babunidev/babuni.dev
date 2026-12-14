@@ -63,7 +63,7 @@ Editorial review remains ongoing. Optional MDX, future media hosting or image va
 
 ## About: the contact form needs its heading (2026-12-14)
 
-The contact form is placed after the paragraphs under the About heading **"Write to me"** (`src/content/about.md`). Keep that exact heading text, or the form has nowhere to go and does not appear. Rewording the paragraphs below it is fine. The "Website statistics" section describes what the counter records; change it together with `deploy/statistics/` if counting ever changes.
+The contact form is placed after the paragraphs under the About heading **"Write to me"** (`src/content/about.md`). Keep that exact heading text, or the form has nowhere to go and does not appear. Rewording the paragraphs below it is fine. The "Privacy" section describes what the counter records, the server's 14-day access log, YouTube embeds, newsletter forms and the games; change it together with `deploy/statistics/` or the server's log rotation if either ever changes.
 
 ## Derived outputs: search, feeds and share previews (2026-12-14)
 
