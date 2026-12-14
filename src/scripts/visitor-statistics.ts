@@ -2,6 +2,7 @@
 type Kind='page'|'project'|'section'|'reader'|'about';
 const id=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 export function countVisit(kind:Kind,project='',module=''):void {
+  if(import.meta.env.PUBLIC_VISITOR_STATISTICS!=='true')return;
   if(location.protocol!=='https:'||location.hostname!=='www.babuni.dev')return;
   if((navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl===true||navigator.doNotTrack==='1')return;
   if(project&&!id.test(project)||module&&!id.test(module))return;
