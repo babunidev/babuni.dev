@@ -1,5 +1,19 @@
 # Development Roadmap
 
+## Portfolio discovery and interaction — 2026-12-14
+
+- [ ] Prioritize recently updated projects in initial living-grid placement (replace random assortment; anchor behavior open).
+- [ ] Website-wide public-content search with tile/module results opening the exact grid reader.
+- [ ] About contact/feedback form delivering email through an approved private configuration.
+- [ ] About privacy information at the bottom; audit external integrations and server logging.
+- [ ] Custom in-style 404 page retaining real HTTP 404 status.
+- [ ] RSS feeds for published development journal/changelog entries.
+- [ ] Share project tiles, bloom modules and readers with content-specific social previews.
+- [ ] Browser Back/Forward navigation through semantic grid depths.
+- [ ] Explore project status markers; taxonomy and visual implementation remain open.
+
+Keep the existing Projects dropdown and underlying search-engine-readable pages; do not introduce a conventional browsing interface. See [developer handoff](PORTFOLIO_DISCOVERY_ROADMAP.md) for source findings, acceptance criteria and open choices. All items are planned, not implemented.
+
 ## Visitor statistics — 2026-12-14
 
 - Aggregate page and navigation counters prepared for main; production activation deferred behind a build-time flag.
