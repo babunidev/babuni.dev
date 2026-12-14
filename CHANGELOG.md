@@ -6,6 +6,11 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Added — Contact form in About (2026-12-14)
+- New "Write to me" section in About with a message field, an optional reply address and a hidden spam trap (`src/scripts/contact-form.ts`). Success is shown only after the server confirms delivery; a failed delivery keeps the text. `PUBLIC_CONTACT_FORM=false` builds without the section.
+- New delivery service `deploy/contact/` (Python standard library, systemd unit, Nginx location): checks origin, size and reply address, limits 3 messages per client per hour and 50 per day in memory, and sends through an authenticated SMTP mailbox. Messages, addresses and request logs are not stored; the login lives only in a root-only file on the server. 9 unit tests.
+- Installed on the server together with the statistics receiver and the 404 Nginx line (sudo step approved by Babuni). Verified live: missing pages return the in-style 404, other origins are refused (403), and a test message was accepted for delivery (200). Statistics counting stays off in the build until the privacy check.
+
 ### Changed — Documentation for the discovery features (2026-12-14)
 - `docs/DEVLOG.md` (journal entry), `docs/DECISIONS.md` (how the roadmap was built, AI choices awaiting confirmation), `docs/ROADMAP.md` and `docs/PORTFOLIO_DISCOVERY_ROADMAP.md` (status per item), `docs/DESIGN.md` (search, share and RSS buttons, missing page, previews), `docs/CONTENT.md` (what search, feeds and previews draw on, and that only dated headings reach RSS), `README.md`. Written from the day's inbox notes. Claude Code (Claude Opus 5.5).
 

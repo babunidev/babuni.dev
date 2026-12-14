@@ -1,6 +1,6 @@
 # Minimal visitor statistics
 
-**Status (2026-12-14):** Source prepared for main; no production activation. The creative wants to know whether the portfolio is visited and which projects/sections are opened, without following individuals or adding a consent banner for analytics. ChatGPT (GPT-6.2) selected the implementation details below. No deployment approval is implied.
+**Status (2026-12-14):** Receiver installed on the server (service `babuni-statistics`, Nginx location) with Babuni's approval; counting is still off because builds run without `PUBLIC_VISITOR_STATISTICS=true` until the privacy check is done. The creative wants to know whether the portfolio is visited and which projects/sections are opened, without following individuals or adding a consent banner for analytics. ChatGPT (GPT-6.2) selected the implementation details below. No deployment approval is implied.
 
 ## Measurement
 

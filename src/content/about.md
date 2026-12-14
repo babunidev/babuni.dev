@@ -59,6 +59,10 @@ The shop for Anskar's digital artwork.
 **[Morkahja — Play online](https://www.babuni.dev/Morkahja/)**
 The playable online game Morkahja, in its new home on babuni.dev.
 
+## Write to me
+
+Questions, ideas, feedback on a project or something that doesn't work? Write it here and it reaches my inbox. Add your e-mail address only if you'd like an answer; nothing you send is stored on this website.
+
 ## Follow by RSS
 
 New development journal and changelog entries from every project arrive in any feed reader through **[babuni.dev/rss.xml](https://www.babuni.dev/rss.xml)**. Each project has its own feed too: open its journal or changelog and use the RSS button at the top. No account, no e-mail address and no tracking.

@@ -1,0 +1,21 @@
+[Unit]
+Description=Babuni.dev contact form delivery
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+# Holds the SMTP login; root-owned, mode 0600, never in the repository.
+EnvironmentFile=/etc/babuni-contact.env
+ExecStart=/usr/bin/python3 /opt/babuni-contact/contact.py --port 8792
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

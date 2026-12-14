@@ -4,15 +4,15 @@
 
 - [x] Prioritize recently updated projects in initial living-grid placement. *Live 2026-12-14; BABUNI.DEV keeps the centre until Babuni decides.*
 - [x] Website-wide public-content search with results opening the exact grid reader. *Live 2026-12-14 (magnifier in the header).*
-- [ ] About contact/feedback form delivering email through an approved private configuration. *Waiting for Babuni: recipient and sending account; needs the administrator step.*
+- [x] About contact/feedback form delivering email through an approved private configuration. *Live 2026-12-14: "Write to me" in About, sent through a Porkbun mailbox; recipient and login only on the server. A test message was accepted for delivery; arrival in the inbox still to be confirmed by Babuni.*
 - [ ] About privacy information at the bottom; audit external integrations and server logging. *After the administrator step, written from what actually runs.*
-- [~] Custom in-style 404 page retaining real HTTP 404 status. *Page live at `/404.html`; shown for missing pages only after the Nginx line in `deploy/nginx-babuni.dev.conf` is applied by an administrator.*
+- [x] Custom in-style 404 page retaining real HTTP 404 status. *Live 2026-12-14: missing pages return HTTP 404 with the in-style page.*
 - [x] RSS feeds for published development journal/changelog entries. *Live 2026-12-14: `/rss.xml` and one feed per project.*
 - [x] Share project tiles, bloom modules and readers with content-specific social previews. *Live 2026-12-14 (`/s/…` links); not yet checked in real messengers.*
 - [x] Browser Back/Forward navigation through semantic grid depths. *Live 2026-12-14.*
 - [ ] Explore project status markers; taxonomy and visual implementation remain open.
 
-**Next:** one administrator step on the server for the 404 line, statistics activation and the contact endpoint, then the contact form and the privacy notice. Still unverified: the new features on a physical phone, and share previews in real messengers. Choices made by Claude Code where the roadmap was open are listed in [Decisions](DECISIONS.md) ("How the discovery roadmap was built").
+**Next:** the administrator step was done on 2026-12-14 (404 line, contact service, statistics receiver). Statistics counting stays off in the build until the privacy check and notice are done. Still unverified: the new features on a physical phone, and share previews in real messengers. Choices made by Claude Code where the roadmap was open are listed in [Decisions](DECISIONS.md) ("How the discovery roadmap was built").
 
 Keep the existing Projects dropdown and underlying search-engine-readable pages; do not introduce a conventional browsing interface. See [developer handoff](PORTFOLIO_DISCOVERY_ROADMAP.md) for source findings, acceptance criteria and open choices.
 

@@ -10,6 +10,7 @@ import {renderDocument} from './document-reader';
 import {createDocumentBody} from './document-body';
 import {installReaderDismissal} from './reader-dismissal';
 import {renderShareButton} from './module-share';
+import {placeContactForm} from './contact-form';
 import {renderProjectIcon} from './project-icon';
 /** How the reader's share button links back to what is open. `doc` is the
  * folder document on screen, or null for the module itself. */
@@ -47,6 +48,7 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
         content.append(body.element);
         void body.load();
       }else content.append(renderDocument(module.body??'',module.source));
+      if(module.id==='about')placeContactForm(content);
     }
     if(module.type==='gallery')for(const item of module.images??[]){
       const figure=document.createElement('figure'),image=document.createElement('img'),caption=document.createElement('figcaption');
