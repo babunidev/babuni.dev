@@ -14,6 +14,8 @@ That one step installed three things at once: the contact service, the receiver 
 
 On the phone everything works very well, and the statistics text that was already in About is right, so I approved counting. The admin's Statistics tab, built in Babuni Admin earlier the same day, needed a read-only command on the server; I approved installing it and typed my password once more. The tab first answered "NOT_FOUND", because my running admin was older than its new code. Claude Code then did the remaining steps at my request: it restarted the admin and switched on statistics for publishes from it. The daily GitHub publish now builds with counting on too, so no routine rebuild switches it off again. Minutes later the tab showed the first real page view of the day, and a reader opened in Rocket Game 42.
 
+Last came privacy. Claude Code called the remaining work a "privacy check", and that needed explaining: the server keeps a standard access log with IP addresses for 14 days, YouTube players connect to YouTube as soon as they appear, and the Morkahja sign-up goes to EmailOctopus. None of that is something I collect, the games have their own policies, and too much text helps nobody. So nothing on the server changed; About's last section is now called "Privacy" and says it in two short paragraphs.
+
 Checks: unit tests for the mail service, browser tests of the form at desktop and phone size against a simulated server, live checks of the 404 page and the refused requests, the test mail itself, and the admin page read in a browser. The share previews have still not been tried in a real messenger.
 
 ## 2026-12-14 — The roadmap becomes the website
