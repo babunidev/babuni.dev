@@ -62,18 +62,13 @@ export function createModuleDetails(onChange:(open:boolean,title?:string)=>void)
     if(module.type==='resources')for(const item of module.links??[]){const link=document.createElement('a');link.href=item.href;link.textContent=item.label;link.className='bloom-action';if(module.id==='play'&&item.href==='https://www.babuni.dev/Morkahja/')link.classList.add('morkahja-play-action');link.target='_blank';link.rel='noopener noreferrer';content.append(link);}
     if(module.type==='resources')appendModuleQr(content,module);
     if(module.type==='resources'&&module.id==='play'&&module.links?.some(item=>item.href==='https://www.babuni.dev/Morkahja/')){
-      const vote=document.createElement('a');
-      vote.href='https://browsergames.cc/vote/253?code=bg-WGo3rtGy';
-      vote.title='Browsergame Links';vote.textContent='Vote4Us';
-      vote.style.cssText='display:inline-block;padding:4px 12px;background:#000;color:#08D97D;border:1px solid #08D97D;font-family:monospace;font-size:12px;text-decoration:none';
-      vote.rel='nofollow noopener noreferrer';vote.target='_blank';
       const row=document.createElement('div');row.style.cssText='margin-top:16px;text-align:center';
       const secondVote=document.createElement('a');
       secondVote.href='https://browsermmorpg.com/vote.php?id=2067';
       secondVote.title='Vote on BrowserMMORPG';secondVote.textContent='Vote on BrowserMMORPG';
-      secondVote.style.cssText='display:inline-block;padding:6px 12px;background:#6D28D9;color:#fff;border:1px solid #6D28D9;border-radius:6px;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;text-decoration:none;margin-left:8px;margin-top:4px';
+      secondVote.style.cssText='display:inline-block;padding:6px 12px;background:#6D28D9;color:#fff;border:1px solid #6D28D9;border-radius:6px;font-family:system-ui,sans-serif;font-size:12px;font-weight:600;text-decoration:none;margin-top:4px';
       secondVote.rel='nofollow noopener noreferrer';secondVote.target='_blank';
-      row.append(vote,document.createComment(' bg-WGo3rtGy '),secondVote);content.append(row);
+      row.append(secondVote);content.append(row);
       const follow=projectModuleLoader.get('morkahja-rpg')?.find(item=>item.id==='follow'&&item.type==='signup');
       const signup=follow&&renderSignup(follow);
       if(signup){

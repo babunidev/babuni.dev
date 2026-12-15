@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Removed — BrowserGames.cc backlink (2026-12-15)
+- Remove the Vote4Us link and verification comment from the Morkahja play reader; retain the BrowserMMORPG button and newsletter.
+
 ### Fixed — Documentation: only Babuni's ideas on the roadmap (2026-12-14)
 - BABUNI.DEV is always the centre tile; DECISIONS, ROADMAP, the discovery roadmap, DESIGN and the journal no longer call this open (the "open" wording came from ChatGPT's planning text).
 - Removed "project status markers" from ROADMAP and the discovery roadmap, and from the journal: it was ChatGPT's suggestion, not Babuni's idea.

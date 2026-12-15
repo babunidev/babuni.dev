@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-15 — Remove the unaccepted directory backlink
+
+After BrowserGames.cc declined the backlink placement and did not publish Morkahja, I chose to remove its button from the portfolio. ChatGPT (GPT-6.2) removed the link and verification comment, leaving the BrowserMMORPG vote, Play button and newsletter intact. Source inspection only; build, browser testing and deployment remain unverified.
+
 ## 2026-12-14 — Write to me, and the first count
 
 Late in the evening the last part of the roadmap was waiting for me: where contact messages should go and which account should send them. Messages now arrive at babuni@babuni.dev and are sent through the Porkbun mailbox alex@babuni.dev. When Claude Code (Claude Opus 5.5) said the delivery service could not run "until it exists", it wasn't clear to me what was missing, so asking was the next step. The service was already written and tested, but installing it on the server needed my administrator password, which the deploy key cannot replace. So I said: prompt me the password, install it. Two password boxes opened on my desktop, one for the mailbox and one for the server; what I typed went straight to the server, and Claude Code never saw it. The mailbox login was checked before anything was saved.

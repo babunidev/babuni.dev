@@ -50,6 +50,10 @@ See [the 2026-12-14 journal entry](DEVLOG.md), [Architecture](ARCHITECTURE.md) a
 ## D-2026-12-13 — Newsletter on Play Morkahja
 **Status:** Accepted direction. The creative requested the existing email subscription form below the voting links. AI chose to reuse the existing Follow module and sandboxed renderer rather than duplicate the mailing-list configuration. The standalone Follow module remains unchanged. Babuni subsequently approved the resulting layout visually; automated browser checks and submission behavior remain unverified.
 
+## D-2026-12-15 — Withdraw BrowserGames.cc backlink
+
+**Status:** Accepted. Because the directory did not accept my backlink placement or publish the game, I chose to remove its link rather than relocate it. This supersedes the BrowserGames.cc portion of the earlier directory decisions. ChatGPT (GPT-6.2) implemented the removal; the other voting link remains unchanged.
+
 ## D-2026-12-13 — Distinct directory button styling
 **Status:** Accepted direction. The creative requested distinct styling for BrowserMMORPG rather than matching BrowserGames.cc, suggesting purple. AI selected a violet fill, white text, rounded corners and system typography; exact visual treatment remains subject to review. The previous matching-style choice is superseded; links and script-free implementation remain unchanged.
 
