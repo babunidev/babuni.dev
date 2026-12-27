@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-27 — Keep the publication boundary explicit
+
+For the portfolio, technical transparency remains valuable to me, but internal material should not enter published files accidentally. ChatGPT (GPT-6.2) tightened the documentation import and asset selection checks and added security guidance for development agents. The work preserves the existing editorial selection; the assistant added regression tests. No production service or private project file was changed, and CI verification is pending.
+
 ## 2026-12-27 — Check the files that actually go public
 
 The security review also needs to account for generated output, not just tracked source. ChatGPT (GPT-6.2) added a check after the standard site build that compares public files with available server-side credential values without reporting them. The existing publication mechanism is unchanged apart from this additional check. Its scope is deliberately limited to configured credential values, not a complete content audit. CI verification is pending.

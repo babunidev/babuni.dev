@@ -30,6 +30,13 @@ export function validateConnections(connections,projectIds){
   }
   return errors;
 }
+// A document hidden from the UI must not remain in publicly served assets.
+export function publicationPathAllowed(connection,path){
+  const repository=connection.repository;
+  const standard=repositoryDocuments(repository).find(doc=>documentLocations(doc).includes(path));
+  if(standard)return documentSelected(connection,standard);
+  return repository===CHARACTER_STORY_REPOSITORY?characterStoryDocumentPath(path):folderDocumentPath(path,connectionFolders(connection));
+}
 export function validateSnapshots(connections,snapshots){
   const errors=[];
   if(!snapshots||typeof snapshots!=='object'||Array.isArray(snapshots))return ['repository snapshots must be an object'];
@@ -41,7 +48,7 @@ export function validateSnapshots(connections,snapshots){
     if(!Array.isArray(s.documents)||!s.documents.length){errors.push(`${repository}: no source documents`);continue;}
     const seen=new Set();
     for(const d of s.documents){
-      if(!d||!(standardDocumentPath(repository,d.path)||(repository===CHARACTER_STORY_REPOSITORY?characterStoryDocumentPath(d.path):folderDocumentPath(d.path,folders)))||seen.has(d.path)||typeof d.body!=='string'||!d.body.trim())errors.push(`${repository}: invalid, empty or duplicate document`);
+      if(!d||!publicationPathAllowed(connection,d.path)||seen.has(d.path)||typeof d.body!=='string'||!d.body.trim())errors.push(`${repository}: invalid, empty or duplicate document`);
       seen.add(d?.path);
     }
     if(s.images!==undefined){
@@ -92,7 +99,7 @@ export async function fetchSnapshot(connection,{fetcher=fetch,resolveCommit=publ
     // Only approved Markdown folders (and, for AmberbrewStory, its root-level
     // writing references) enter the public cache. Never follow document links.
     // Images are listed only when paired by name with an imported document.
-    const allowed=path=>repository===CHARACTER_STORY_REPOSITORY?characterStoryDocumentPath(path):folderDocumentPath(path,folders);
+    const allowed=path=>publicationPathAllowed(connection,path)&&(repository===CHARACTER_STORY_REPOSITORY?characterStoryDocumentPath(path):folderDocumentPath(path,folders));
     const listing=await request(`https://api.github.com/repos/${repository}/git/trees/${commit}?recursive=1`);
     if(!listing.ok)throw new Error(`${repository}: public file inventory unavailable (${listing.status})`);
     const inventory=await listing.json();

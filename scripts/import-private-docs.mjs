@@ -7,7 +7,8 @@
  * Example: node --experimental-strip-types scripts/import-private-docs.mjs tidningsrundan ~/Projects/GillStallarholmenLogistics
  * Review the result (privacy, names, positions) before committing; then content:check, test:grid, build.
  */
-import {existsSync,readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {readPublicationDocument} from './read-publication-document.mjs';
 import {dirname,join,normalize,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {REPOSITORY_DOCUMENTS,documentLocations,documentPreview} from '../src/lib/repository-content.ts';
@@ -35,12 +36,14 @@ export function importPrivateDocs(projectId,folder){
   const config=PRIVATE_PROJECTS[projectId];
   if(!config)throw new Error(`${projectId} is not listed in PRIVATE_PROJECTS`);
   const found=REPOSITORY_DOCUMENTS.flatMap(doc=>{
-    const path=documentLocations(doc).find(p=>existsSync(join(folder,p))&&readFileSync(join(folder,p),'utf8').trim());
-    return path?[{doc,path}]:[];
+    for(const path of documentLocations(doc)){
+      const raw=readPublicationDocument(folder,path);
+      if(raw?.trim())return [{doc,path,raw}];
+    }
+    return [];
   });
   const imported=new Map(found.map(({doc,path})=>[path,doc.id]));
-  return found.map(({doc,path})=>{
-    const raw=readFileSync(join(folder,path),'utf8');
+  return found.map(({doc,path,raw})=>{
     const body=presentDocument(rewriteLinks(raw,path,projectId,imported),path);
     return {id:doc.id,type:'text',title:doc.title,preview:documentPreview(body,path)||doc.title,body,credit:config.credit};
   });

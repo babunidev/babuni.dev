@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Public documentation boundaries (2026-12-27)
+- Enforce selected document paths during snapshot validation and local public asset generation; reject linked and non-regular local publication sources. Add regression tests and repository-local security guidance for development agents. Existing approved content remains unchanged; CI verification pending.
+
 ### Security — Public build credential check (2026-12-27)
 - Check generated site files against configured server-side credential values after each standard build, including CI and the existing publication script. Fail without exposing a matched value or filename. Add regression tests using fictional values; no production credential was inspected directly.
 

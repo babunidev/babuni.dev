@@ -1,8 +1,9 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,renameSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {REPOSITORY_DOCUMENTS,repositoryDocuments,documentLocations,findDocument,standardDocumentPath,documentPreview,characterStoryDocumentPath,CHARACTER_STORY_REPOSITORY,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl} from '../src/lib/repository-content.ts';
+import {REPOSITORY_DOCUMENTS,repositoryDocuments,documentLocations,documentSelected,findDocument,standardDocumentPath,documentPreview,characterStoryDocumentPath,CHARACTER_STORY_REPOSITORY,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl} from '../src/lib/repository-content.ts';
 import {existsSync} from 'node:fs';
+import {readPublicationDocument} from './read-publication-document.mjs';
 import {presentDocument} from '../src/lib/document-presentation.ts';
 import {moduleIntro} from '../src/lib/big-bloom.ts';
 import {demoProjects} from '../src/lib/demo-projects.ts';
@@ -35,7 +36,7 @@ export function prepareDocumentAssets(connections,snapshots,localDocuments,{imag
     const local=repository===LOCAL;
     const snapshot=local?null:snapshots[repository];
     const source=local
-      ?REPOSITORY_DOCUMENTS.map(d=>{const found=findDocument(d,path=>localDocuments[path]);return {path:found?.path??d.path,body:found?.value};})
+      ?REPOSITORY_DOCUMENTS.filter(d=>documentSelected(connection,d)).map(d=>{const found=findDocument(d,path=>localDocuments[path]);return {path:found?.path??d.path,body:found?.value};})
       :snapshot.documents;
     const documents=[];
     const folders=connectionFolders(connection);
@@ -66,8 +67,11 @@ export function prepareDocumentAssets(connections,snapshots,localDocuments,{imag
 /** babuni.dev's own standard documents, each from its first existing location. */
 export function readLocalDocuments(base=root){
   return Object.fromEntries(REPOSITORY_DOCUMENTS.flatMap(d=>{
-    const path=documentLocations(d).find(p=>existsSync(join(base,p)));
-    return path?[[path,readFileSync(join(base,path),'utf8')]]:[];
+    for(const path of documentLocations(d)){
+      const body=readPublicationDocument(base,path);
+      if(body!==undefined)return [[path,body]];
+    }
+    return [];
   }));
 }
 /** Build from checked-in snapshots only; no live GitHub calls or credentials.

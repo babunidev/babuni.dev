@@ -174,3 +174,11 @@ test('previews skip "**Label:** value" metadata and bylines before the descripti
  assert.equal(documentPreview('# Example\n\n**By:** Someone  \n**Target client:** 1.12\n\nA small addon that does one thing.\n'),'A small addon that does one thing.');
  assert.equal(documentPreview('**By Someone** · Formerly Other\n\nThe real description.\n'),'The real description.');
 });
+
+test('an explicitly excluded standard document cannot survive in a public snapshot',()=>{
+ const selected={...connection,paths:['README.md']};
+ const snapshot={repository:connection.repository,branch:connection.branch,commit,syncedAt:'2026-12-01T00:00:00Z',documents:[{path:'README.md',body:'# Reviewed'}]};
+ assert.deepEqual(validateSnapshots({x:selected},{[connection.repository]:snapshot}),[]);
+ const stale={...snapshot,documents:[...snapshot.documents,{path:'docs/ARCHITECTURE.md',body:'# Not selected'}]};
+ assert.ok(validateSnapshots({x:selected},{[connection.repository]:stale}).length);
+});
