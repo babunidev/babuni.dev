@@ -45,12 +45,15 @@ class Counters(unittest.TestCase):
             worker.start()
             url=f"http://127.0.0.1:{server.server_port}/_statistics/event"
             def send(body,origin="https://www.babuni.dev"):
-                req=Request(url,data=json.dumps(body).encode(),headers={"Content-Type":"application/json","Origin":origin},method="POST")
+                raw=body if isinstance(body,bytes) else json.dumps(body).encode()
+                req=Request(url,data=raw,headers={"Content-Type":"application/json","Origin":origin},method="POST")
                 try:
                     with urlopen(req,timeout=3) as res: return res.status
                 except HTTPError as exc: return exc.code
             try:
                 self.assertEqual(catalog(root),{"morkahja":{"devlog"}})
+                self.assertEqual(send(b"{"),400)
+                self.assertEqual(send(b"\xff"),400)
                 self.assertEqual(send({"kind":"reader","project":"morkahja","module":"devlog"}),204)
                 self.assertEqual(send({"kind":"reader","project":"morkahja","module":"unknown"}),400)
                 self.assertEqual(send({"kind":"page","project":"","module":""},"https://example.com"),403)

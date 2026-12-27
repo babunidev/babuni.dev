@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Public endpoint resilience (2026-12-27)
+- Harden request validation, concurrent contact delivery and resource bounds; close statistics database connections deterministically. Add regression tests for concurrent limits and malformed requests.
+- Repository changes only; installed service versions are unchanged until an authorized service update. CI verification pending.
+
 ### Security — Build and release verification (2026-12-27)
 - Pin checkout and Node setup actions to reviewed immutable revisions and disable persistent checkout credentials. Include contact-service tests and publishing-script syntax verification in CI.
 - Require the reusable secret scan before scheduled publication; restrict the existing publishing job to main. Build a fixed commit and reject an automatically published revision that differs from the checked revision. Manual publishing remains supported; no deployment run initiated.

@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-27 — Keep public services responsive
+
+Keeping the operation reliable is the priority of my security review. ChatGPT (GPT-6.2) hardened the contact and aggregate statistics services against invalid input and resource exhaustion, preserving the existing message limits and privacy behavior. The assistant added regression tests; CI and the eventual installed service versions must be verified separately. No production service was changed.
+
 ## 2026-12-27 — Verify the release revision
 
 Keeping the running projects safe also means separating verification from accidental publication. ChatGPT (GPT-6.2) pinned the CI actions, extended the existing checks and added a secret-scan prerequisite and a tested-revision check to the existing automatic publishing workflow. The manual release process remains available. These are repository changes; the publication schedule was left intact and no deployment was requested or executed.

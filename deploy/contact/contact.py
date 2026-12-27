@@ -15,7 +15,8 @@ import re
 import smtplib
 import ssl
 import time
-from collections import defaultdict, deque
+from collections import deque
+from threading import BoundedSemaphore, Lock
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -34,25 +35,68 @@ class Limiter:
 
     def __init__(self, per_client=3, window=3600, total=50, clock=time.monotonic):
         self.per_client, self.window, self.total, self.clock = per_client, window, total, clock
-        self.clients = defaultdict(deque)
+        self.clients = {}
         self.day = deque()
+        self.lock = Lock()
 
     def allow(self, client):
-        now = self.clock()
-        for key in list(self.clients):
-            times = self.clients[key]
-            while times and now - times[0] > self.window:
-                times.popleft()
-            if not times:
-                del self.clients[key]
-        while self.day and now - self.day[0] > 86_400:
-            self.day.popleft()
-        recent = self.clients[client]
-        if len(recent) >= self.per_client or len(self.day) >= self.total:
-            return False
-        recent.append(now)
-        self.day.append(now)
-        return True
+        with self.lock:
+            now = self.clock()
+            for key, times in list(self.clients.items()):
+                while times and now - times[0] > self.window:
+                    times.popleft()
+                if not times:
+                    del self.clients[key]
+            while self.day and now - self.day[0] > 86_400:
+                self.day.popleft()
+            if len(self.day) >= self.total:
+                return False
+            recent = self.clients.get(client)
+            if recent is not None and len(recent) >= self.per_client:
+                return False
+            if recent is None:
+                recent = self.clients[client] = deque()
+            recent.append(now)
+            self.day.append(now)
+            return True
+
+
+class ContactServer(ThreadingHTTPServer):
+    """Bound concurrent requests, including slow SMTP operations."""
+    request_queue_size = 32
+
+    def __init__(self, address, handler, max_workers=16):
+        self.workers = BoundedSemaphore(max_workers)
+        super().__init__(address, handler)
+
+    def process_request(self, request, client_address):
+        if not self.workers.acquire(blocking=False):
+            # A bounded, best-effort refusal; the reverse proxy may instead
+            # report an upstream failure if the client disconnects.
+            try:
+                request.settimeout(0.25)
+                request.sendall(b"HTTP/1.0 503 Service Unavailable\r\n"
+                                b"Content-Length: 0\r\nConnection: close\r\n\r\n")
+            except OSError:
+                pass
+            finally:
+                self.shutdown_request(request)
+            return
+        try:
+            super().process_request(request, client_address)
+        except BaseException:
+            self.workers.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self.workers.release()
+
+    def handle_error(self, request, client_address):
+        # Do not log request content or client addresses.
+        pass
 
 
 def validate(data):
@@ -63,6 +107,11 @@ def validate(data):
         return "spam"
     message, email = data.get("message"), data.get("email", "")
     if not isinstance(message, str) or not isinstance(email, str):
+        return "invalid"
+    try:
+        message.encode("utf-8")
+        email.encode("utf-8")
+    except UnicodeEncodeError:
         return "invalid"
     message = CONTROL.sub("", message.replace("\r\n", "\n")).strip()
     email = email.strip()
@@ -114,6 +163,10 @@ def make_handler(config, limiter, send=send_smtp):
         server_version = "contact"
         sys_version = ""
 
+        def setup(self):
+            self.request.settimeout(5)
+            super().setup()
+
         def log_message(self, *args):  # no request log
             pass
 
@@ -134,17 +187,20 @@ def make_handler(config, limiter, send=send_smtp):
                 return self.reply(404, "not-found")
             if self.headers.get("Origin") != ORIGIN:
                 return self.reply(403, "origin")
-            if not (self.headers.get("Content-Type") or "").startswith("application/json"):
+            if (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower() != "application/json":
                 return self.reply(415, "type")
-            try:
-                length = int(self.headers.get("Content-Length") or "0")
-            except ValueError:
+            lengths = self.headers.get_all("Content-Length", [])
+            if self.headers.get_all("Transfer-Encoding") or len(lengths) != 1 or not re.fullmatch(r"[0-9]{1,10}", lengths[0]):
                 return self.reply(400, "invalid")
+            length = int(lengths[0])
             if length <= 0 or length > MAX_BODY:
                 return self.reply(413, "too-long")
             try:
-                data = json.loads(self.rfile.read(length).decode("utf-8"))
-            except (UnicodeDecodeError, ValueError):
+                raw = self.rfile.read(length)
+                if len(raw) != length:
+                    return self.reply(400, "invalid")
+                data = json.loads(raw.decode("utf-8"))
+            except (UnicodeDecodeError, ValueError, RecursionError, TimeoutError):
                 return self.reply(400, "invalid")
             result = validate(data)
             if result == "spam":
@@ -168,7 +224,8 @@ def main():
     parser.add_argument("--port", type=int, default=8792)
     args = parser.parse_args()
     config = config_from_env()
-    ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(config, Limiter())).serve_forever()
+    with ContactServer(("127.0.0.1", args.port), make_handler(config, Limiter())) as server:
+        server.serve_forever()
 
 
 if __name__ == "__main__":

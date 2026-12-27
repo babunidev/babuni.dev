@@ -2,6 +2,7 @@
 """Private aggregate counters; no request logs, individual events or identities."""
 import argparse
 import datetime as dt
+from contextlib import closing
 import json
 import os
 from pathlib import Path
@@ -22,8 +23,12 @@ SCHEMA = """CREATE TABLE IF NOT EXISTS counts (
 
 def connect(path):
     conn = sqlite3.connect(path, timeout=5)
-    conn.execute(SCHEMA)
-    return conn
+    try:
+        conn.execute(SCHEMA)
+        return conn
+    except BaseException:
+        conn.close()
+        raise
 
 def catalog(root):
     """Only public, current-release project/module IDs can become database keys."""
@@ -57,14 +62,14 @@ def validate(data, allowed):
 
 def increment(db, event, day=None):
     day = day or dt.datetime.now(ZONE).date().isoformat()
-    with connect(db) as conn:
+    with closing(connect(db)) as conn, conn:
         conn.execute("""INSERT INTO counts VALUES (?,?,?,?,1)
             ON CONFLICT(day,kind,project,module) DO UPDATE SET count=count+1""",
             (day,*event))
 
 def report(db, days):
     start = (dt.datetime.now(ZONE).date()-dt.timedelta(days=days-1)).isoformat()
-    with connect(db) as conn:
+    with closing(connect(db)) as conn, conn:
         rows = conn.execute("""SELECT day,kind,project,module,count FROM counts
             WHERE day>=? ORDER BY day,kind,project,module""",(start,)).fetchall()
         total = conn.execute("SELECT COALESCE(SUM(count),0) FROM counts WHERE kind='page'").fetchone()[0]
@@ -121,14 +126,18 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(403); return
         if self.headers.get("Content-Type","").split(";")[0].strip()!="application/json":
             self.reply(415); return
-        if self.headers.get("Transfer-Encoding"):
+        lengths=self.headers.get_all("Content-Length", [])
+        if self.headers.get_all("Transfer-Encoding") or len(lengths)!=1 or not re.fullmatch(r"[0-9]{1,10}",lengths[0]):
             self.reply(400); return
         try:
-            size=int(self.headers.get("Content-Length","0"))
+            size=int(lengths[0])
             if not 0<size<=MAX_BODY:
                 self.reply(413); return
-            data=json.loads(self.rfile.read(size))
-        except (ValueError,UnicodeError,TimeoutError):
+            raw=self.rfile.read(size)
+            if len(raw)!=size:
+                self.reply(400); return
+            data=json.loads(raw.decode("utf-8"))
+        except (ValueError,UnicodeError,RecursionError,TimeoutError):
             self.reply(400); return
         event=validate(data,self.server.allowed_ids())
         if event is None:
@@ -157,7 +166,7 @@ def main():
         if not 1<=args.days<=3660: parser.error("days must be 1–3660")
         print(json.dumps(report(args.db,args.days),indent=2))
     else:
-        with connect(args.db): pass
+        with closing(connect(args.db)) as conn, conn: pass
         with Collector(("127.0.0.1",args.port),args.db,args.catalog) as server:
             server.serve_forever()
 

@@ -1,9 +1,9 @@
 import json
+from concurrent.futures import ThreadPoolExecutor
 import threading
 import unittest
 import urllib.request
 import urllib.error
-from http.server import ThreadingHTTPServer
 
 import contact
 
@@ -23,6 +23,19 @@ class Validation(unittest.TestCase):
         self.assertEqual(contact.validate({"message": "Hi", "email": "not an address"}), "email")
         self.assertEqual(contact.validate({"message": "Hi", "extra": 1}), "invalid")
         self.assertEqual(contact.validate({"message": "Hi", "website": "http://spam"}), "spam")
+
+    def test_invalid_unicode(self):
+        self.assertEqual(contact.validate({"message": "\ud800"}), "invalid")
+
+    def test_concurrent_limiter_preserves_budget(self):
+        limit = contact.Limiter(per_client=3, total=10)
+        clients = ["same"] * 30 + ["client-" + str(i) for i in range(50)]
+        with ThreadPoolExecutor(max_workers=16) as executor:
+            allowed = list(executor.map(limit.allow, clients))
+        self.assertLessEqual(sum(allowed[:30]), 3)
+        self.assertEqual(sum(allowed), 10)
+        self.assertEqual(sum(map(len, limit.clients.values())), 10)
+        self.assertTrue(all(limit.clients.values()))
 
     def test_headers_cannot_be_injected(self):
         mail = contact.compose("Subject: evil\n\nbody", "a@example.org", CONFIG)
@@ -51,16 +64,17 @@ class Endpoint(unittest.TestCase):
             if self.fail:
                 raise OSError("smtp down")
             self.sent.append(mail)
-        self.server = ThreadingHTTPServer(("127.0.0.1", 0), contact.make_handler(CONFIG, contact.Limiter(per_client=2), send))
+        self.server = contact.ContactServer(("127.0.0.1", 0), contact.make_handler(CONFIG, contact.Limiter(per_client=2), send))
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.url = f"http://127.0.0.1:{self.server.server_port}/_contact/send"
 
     def tearDown(self):
         self.server.shutdown(); self.server.server_close()
 
-    def post(self, data, origin=contact.ORIGIN, client="1.2.3.4"):
-        request = urllib.request.Request(self.url, data=json.dumps(data).encode(), method="POST",
-                                         headers={"Content-Type": "application/json", "Origin": origin, "X-Contact-Client": client})
+    def post(self, data, origin=contact.ORIGIN, client="1.2.3.4", content_type="application/json"):
+        body = data if isinstance(data, bytes) else json.dumps(data).encode()
+        request = urllib.request.Request(self.url, data=body, method="POST",
+                                         headers={"Content-Type": content_type, "Origin": origin, "X-Contact-Client": client})
         try:
             with urllib.request.urlopen(request) as response:
                 return response.status, json.load(response)["result"]
@@ -72,6 +86,13 @@ class Endpoint(unittest.TestCase):
         self.assertEqual(len(self.sent), 1)
         self.fail = True
         self.assertEqual(self.post({"message": "Hello"}, client="other"), (502, "delivery"))
+
+    def test_malformed_requests_do_not_consume_delivery_budget(self):
+        self.assertEqual(self.post({"message": "Hi"}, content_type="application/json-other"), (415, "type"))
+        self.assertEqual(self.post(b"[" * 1500 + b"]" * 1500), (400, "invalid"))
+        self.assertEqual(self.post(b'{"message":"\\ud800"}'), (400, "invalid"))
+        self.assertEqual(self.sent, [])
+        self.assertEqual(self.post({"message": "Hi"}, content_type="application/json; charset=utf-8"), (200, "sent"))
 
     def test_refusals(self):
         self.assertEqual(self.post({"message": "Hi"}, origin="https://evil.example"), (403, "origin"))
