@@ -23,12 +23,14 @@ if ! ssh-add -l 2>/dev/null | grep -q "babuni.dev deployment"; then
 fi
 
 previous="$($ssh_cmd -n "$server" "readlink $remote/current")"
+[[ "$previous" =~ ^releases/[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "INVALID_RELEASE_TARGET" >&2; exit 6; }
 echo "Live release: $previous"
 mkdir -p "$work/site" "$work/out"
-rsync -a --delete -e "$ssh_cmd" "$server:$remote/current/" "$work/site/"
+rsync -a --delete -e "$ssh_cmd" "$server:$remote/$previous/" "$work/site/"
 git show "origin/main:$path" > "$work/source.md"
 node --experimental-strip-types scripts/publish-document.mjs \
   --site "$work/site" --out "$work/out" --repo "$repo" --path "$path" --from "$work/source.md" >/dev/null
+node scripts/check-built-secrets.mjs "$work/out"
 
 changed=0
 echo "--- files this document feeds ---"
@@ -42,11 +44,21 @@ if [ "$apply" != "--apply" ]; then echo "Dry run: $changed file(s) would change.
 
 release="$(date +%Y%m%d-%H%M%S)-$(git rev-parse --short origin/main)-doc"
 echo "Creating release $release"
-$ssh_cmd -n "$server" "cd $remote/releases && cp -al \"\$(readlink -f ../current)\" $release"
-rsync -rt --chmod=F644,D755 -e "$ssh_cmd" "$work/out/" "$server:$remote/releases/$release/"
+$ssh_cmd -n "$server" "cd $remote && mkdir releases/$release && cp -al $previous/. releases/$release/"
+rsync -rtc --chmod=F644,D755 -e "$ssh_cmd" "$work/out/" "$server:$remote/releases/$release/"
 $ssh_cmd -n "$server" "cd $remote/releases/$release && printf '%s\n' $release > release.txt.tmp && mv -f release.txt.tmp release.txt && test -s index.html"
-$ssh_cmd -n "$server" "cd $remote && ln -s releases/$release .current-$release && mv -Tf .current-$release current"
-live="$(curl -fsS --max-time 20 "https://www.babuni.dev/release.txt?check=$(date +%s)")"
-test "$live" = "$release"
+$ssh_cmd "$server" bash -s -- "$remote" "$previous" "releases/$release" < scripts/switch-release.sh
+# Verify both the release marker and a successful public homepage response.
+# Only roll back if our own release is still current.
+live="$(curl -fsS --max-time 20 "https://www.babuni.dev/release.txt?check=$(date +%s)" || true)"
+homepage="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "https://www.babuni.dev/" || true)"
+if [ "$live" != "$release" ] || [ "$homepage" != 200 ]; then
+  if $ssh_cmd "$server" bash -s -- "$remote" "releases/$release" "$previous" < scripts/switch-release.sh; then
+    echo "VERIFY_FAILED: restored the previous release" >&2
+  else
+    echo "VERIFY_FAILED: automatic rollback refused; inspect current release" >&2
+  fi
+  exit 5
+fi
 echo "Published and verified: $release"
 echo "Rollback: ssh ... 'cd $remote && ln -s $previous .rb && mv -Tf .rb current'"

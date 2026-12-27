@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Release recovery safeguards (2026-12-27)
+- Use a shared, locked compare-and-switch operation for full and document releases, stage from a fixed previous release, and verify both public release identity and homepage response. Apply conditional rollback on failed verification without replacing a newer release. Add isolated recovery fixtures and check generated targeted document output for configured credentials. No live deployment performed.
+
 ### Security — Public documentation editorial review (2026-12-27)
 - Rewrite sensitive operational passages in the portfolio documentation while retaining the historical entries, technical decisions, authorship and verification status. Add a repository guideline to preserve public documentation through editorial security corrections. Documentation only; not a change to the running services.
 

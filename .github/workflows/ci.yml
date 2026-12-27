@@ -31,7 +31,11 @@ jobs:
       - name: Test contact delivery
         run: python3 -m unittest discover -s deploy/contact -p 'test_*.py'
       - name: Check publishing script syntax
-        run: bash -n scripts/publish-site.sh
+        run: |
+          bash -n scripts/publish-site.sh
+          bash -n scripts/publish-document.sh
+          bash -n scripts/switch-release.sh
+          bash tests/release-switch.test.sh
       - name: Run grid and content tests
         run: npm run test:grid
       - name: Check content and build site

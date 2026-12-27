@@ -37,6 +37,7 @@ fi
 
 commit="$(git rev-parse --short "$target")"
 previous="$($ssh_cmd -n "$server" "readlink $remote/current")"
+[[ "$previous" =~ ^releases/[A-Za-z0-9][A-Za-z0-9._-]*$ ]] || { echo "INVALID_RELEASE_TARGET" >&2; exit 6; }
 echo "Building origin/main $commit; live release: $previous"
 git worktree add -q --detach "$work/site" "$target"
 (cd "$work/site" && npm ci --silent && NODE_OPTIONS=--no-network-family-autoselection npm run build >"$work/build.log" 2>&1) \
@@ -44,7 +45,7 @@ git worktree add -q --detach "$work/site" "$target"
 echo "Build finished: $(find "$work/site/dist" -type f | wc -l) files"
 
 mkdir -p "$work/live"
-rsync -a --exclude=/screenshots -e "$ssh_cmd" "$server:$remote/current/" "$work/live/"
+rsync -a --exclude=/screenshots -e "$ssh_cmd" "$server:$remote/$previous/" "$work/live/"
 python3 scripts/keep-live-bundle.py "$work/live" "$work/site/dist"
 { diff -rq "$work/live" "$work/site/dist" --exclude=release.txt --exclude=screenshots || true; } \
   | sed -E "s#^Files $work/live/(.*) and .* differ\$#CHANGED  \1#; s#^Only in $work/site/dist/?(.*): (.*)\$#ADDED    \1/\2#; s#^Only in $work/live/?(.*): (.*)\$#REMOVED  \1/\2#" \
@@ -57,15 +58,21 @@ if [ "$apply" != "--apply" ]; then echo "Dry run: $count path(s) differ. Add --a
 
 release="$(date +%Y%m%d-%H%M%S)-$commit-site"
 echo "Creating release $release"
-$ssh_cmd -n "$server" "cd $remote/releases && cp -al \"\$(readlink -f ../current)\" $release"
-rsync -rt --delete --exclude=release.txt --exclude=/screenshots --chmod=F644,D755 -e "$ssh_cmd" "$work/site/dist/" "$server:$remote/releases/$release/"
+$ssh_cmd -n "$server" "cd $remote && mkdir releases/$release && cp -al $previous/. releases/$release/"
+rsync -rtc --delete --exclude=release.txt --exclude=/screenshots --chmod=F644,D755 -e "$ssh_cmd" "$work/site/dist/" "$server:$remote/releases/$release/"
 $ssh_cmd -n "$server" "ln -sfn $remote/shared/screenshots $remote/releases/$release/screenshots"
 $ssh_cmd -n "$server" "cd $remote/releases/$release && printf '%s\n' $release > release.txt.tmp && mv -f release.txt.tmp release.txt && test -s index.html"
-$ssh_cmd -n "$server" "cd $remote && ln -s releases/$release .current-$release && mv -Tf .current-$release current"
+$ssh_cmd "$server" bash -s -- "$remote" "$previous" "releases/$release" < scripts/switch-release.sh
+# Verify both the release marker and a successful public homepage response.
+# Only roll back if our own release is still current.
 live="$(curl -fsS --max-time 20 "https://www.babuni.dev/release.txt?check=$(date +%s)" || true)"
-if [ "$live" != "$release" ]; then
-  $ssh_cmd -n "$server" "cd $remote && ln -s $previous .rb-$release && mv -Tf .rb-$release current"
-  echo "VERIFY_FAILED: live site reported '${live:-nothing}'; switched back to $previous" >&2
+homepage="$(curl -sS --max-time 20 -o /dev/null -w '%{http_code}' "https://www.babuni.dev/" || true)"
+if [ "$live" != "$release" ] || [ "$homepage" != 200 ]; then
+  if $ssh_cmd "$server" bash -s -- "$remote" "releases/$release" "$previous" < scripts/switch-release.sh; then
+    echo "VERIFY_FAILED: restored the previous release" >&2
+  else
+    echo "VERIFY_FAILED: automatic rollback refused; inspect current release" >&2
+  fi
   exit 5
 fi
 echo "Published and verified: $release"

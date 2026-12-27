@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-27 — Make publication recoverable
+
+The security work continues with keeping the portfolio available when a publication fails. ChatGPT (GPT-6.2) unified the release activation and rollback checks for full and document publications and added tests in disposable directories. The existing release format and manual publication controls remain; the repository changes do not constitute a live recovery test or an independent backup.
+
 ## 2026-12-27 — Preserve the history, protect the operation
 
 Keeping the entire development story available matters to me. Rather than taking journals, roadmaps or architecture articles offline, I asked ChatGPT (GPT-6.2) to rewrite sensitive operational details into publication-appropriate explanations. The assistant retained the historical events, decisions and verification limits in the portfolio's own documents and added this approach to the agent rules. No website feature, service or existing Git history was changed by the editorial work.
