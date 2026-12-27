@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-27 — Detect public availability problems
+
+As part of my request to prioritize operational security, ChatGPT (GPT-6.2) added a lightweight public availability check to GitHub Actions. It checks the publicly served homepage, release marker and TLS certificate four times a day without any privileged access or production changes. Offline tests cover failures; a successful scheduled run remains to be verified separately.
+
 ## 2026-12-27 — Make publication recoverable
 
 The security work continues with keeping the portfolio available when a publication fails. ChatGPT (GPT-6.2) unified the release activation and rollback checks for full and document publications and added tests in disposable directories. The existing release format and manual publication controls remain; the repository changes do not constitute a live recovery test or an independent backup.

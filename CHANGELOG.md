@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Public availability monitoring (2026-12-27)
+- Add read-only scheduled HTTPS checks for homepage availability, release marker format and certificate expiry, with generic failure reporting and offline unit tests. No credentials, administrative endpoint or production mutation is used.
+
 ### Security — Release recovery safeguards (2026-12-27)
 - Use a shared, locked compare-and-switch operation for full and document releases, stage from a fixed previous release, and verify both public release identity and homepage response. Apply conditional rollback on failed verification without replacing a newer release. Add isolated recovery fixtures and check generated targeted document output for configured credentials. No live deployment performed.
 

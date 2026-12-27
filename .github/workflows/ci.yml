@@ -36,6 +36,8 @@ jobs:
           bash -n scripts/publish-document.sh
           bash -n scripts/switch-release.sh
           bash tests/release-switch.test.sh
+      - name: Test public availability checker (offline)
+        run: python3 -m unittest discover -s scripts -p 'test_check_public_health.py'
       - name: Run grid and content tests
         run: npm run test:grid
       - name: Check content and build site
