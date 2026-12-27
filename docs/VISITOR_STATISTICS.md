@@ -1,6 +1,6 @@
 # Minimal visitor statistics
 
-**Status (2026-12-14):** Receiver installed on the server (service `babuni-statistics`, Nginx location) with Babuni's approval; Babuni approved the About notice and collection the same day. Every publishing build now uses `PUBLIC_VISITOR_STATISTICS=true`: the daily GitHub job (set in `.github/workflows/daily-publish.yml`), manual `scripts/publish-site.sh` runs, and Babuni Admin's saved build setting (switched on in its Statistics tab). The read-only report command for Babuni Admin is installed (`/usr/local/sbin/babuni-statistics-report`, one exact sudo rule for `babunideploy`). The creative wants to know whether the portfolio is visited and which projects/sections are opened, without following individuals or adding a consent banner for analytics. ChatGPT (GPT-6.2) selected the implementation details below. No deployment approval is implied.
+**Status (2026-12-14):** Receiver installed on the server (service `babuni-statistics`, Nginx location) with Babuni's approval; Babuni approved the About notice and collection the same day. Every publishing build now uses `PUBLIC_VISITOR_STATISTICS=true`: the daily GitHub job (set in `.github/workflows/daily-publish.yml`), manual `scripts/publish-site.sh` runs, and Babuni Admin's saved build setting (switched on in its Statistics tab). The read-only report command for Babuni Admin is installed with narrowly scoped authorization. The creative wants to know whether the portfolio is visited and which projects/sections are opened, without following individuals or adding a consent banner for analytics. ChatGPT (GPT-6.2) selected the implementation details below. No deployment approval is implied.
 
 ## Measurement
 
@@ -46,7 +46,7 @@ sudo python3 /opt/babuni-statistics/collector.py --db /var/lib/babuni-statistics
 sudo python3 /opt/babuni-statistics/collector.py --db /var/lib/babuni-statistics/counts.sqlite3 report --days 30
 ```
 
-JSON includes all-time page views, daily page views (missing days are zero or unobserved), and aggregate breakdown by public project/module and event kind for the selected period. Since 2026-12-14 the Statistics tab in Babuni Admin reads the counts over SSH as `babunideploy`, running only babuni.admin's read-only `sudo -n /usr/local/sbin/babuni-statistics-report` (one exact sudo rule, no arguments). There is still no public read endpoint.
+JSON includes all-time page views, daily page views (missing days are zero or unobserved), and aggregate breakdown by public project/module and event kind for the selected period. Since 2026-12-14 the Statistics tab in Babuni Admin reads the counts over a restricted SSH connection using a dedicated read-only reporting operation. There is still no public read endpoint.
 
 ## Verification
 

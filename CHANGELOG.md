@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Public documentation editorial review (2026-12-27)
+- Rewrite sensitive operational passages in the portfolio documentation while retaining the historical entries, technical decisions, authorship and verification status. Add a repository guideline to preserve public documentation through editorial security corrections. Documentation only; not a change to the running services.
+
 ### Security — Public documentation boundaries (2026-12-27)
 - Enforce selected document paths during snapshot validation and local public asset generation; reject linked and non-regular local publication sources. Add regression tests and repository-local security guidance for development agents. Existing approved content remains unchanged; CI verification pending.
 
@@ -42,7 +45,7 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ### Added — Contact form in About (2026-12-14)
 - New "Write to me" section in About with a message field, an optional reply address and a hidden spam trap (`src/scripts/contact-form.ts`). Success is shown only after the server confirms delivery; a failed delivery keeps the text. `PUBLIC_CONTACT_FORM=false` builds without the section.
-- New delivery service `deploy/contact/` (Python standard library, systemd unit, Nginx location): checks origin, size and reply address, limits 3 messages per client per hour and 50 per day in memory, and sends through an authenticated SMTP mailbox. Messages, addresses and request logs are not stored; the login lives only in a root-only file on the server. 9 unit tests.
+- New delivery service `deploy/contact/` (Python standard library, systemd unit, Nginx location): validates origin, size and reply address, limits delivery rates in memory and sends through authenticated SMTP. Messages, addresses and request logs are not stored; credentials remain in protected server-side configuration. 9 unit tests.
 - Installed on the server together with the statistics receiver and the 404 Nginx line (sudo step approved by Babuni). Verified live: missing pages return the in-style 404, other origins are refused (403), and a test message was accepted for delivery (200). Statistics counting stays off in the build until the privacy check.
 
 ### Changed — Documentation for the discovery features (2026-12-14)
@@ -180,10 +183,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 - Verification: `npm run content:check`, `npm run test:grid` (239 passed) and `npm run build` passed; upload checked by checksum for all 1,229 listed files. Claude Code (Claude Opus 5.5).
 
 ### Changed — Screenshots moved out of Git into the server's media folder (2026-11-25)
-- Babuni decided that Git holds no screenshots. The 13 Button Game screenshots (with thumbnails) and the 67 verification captures from `public/media/babuni-dev/images/` (66 in `verification/`, plus `small-bloom.webp`) moved to `public/screenshots/<project-id>/…`, which Git ignores, and to `/var/www/babuni.dev/shared/screenshots/` on the server, served at `/screenshots/`. The verification captures were moved byte for byte.
+- Babuni decided that Git holds no screenshots. The 13 Button Game screenshots (with thumbnails) and the 67 verification captures from `public/media/babuni-dev/images/` (66 in `verification/`, plus `small-bloom.webp`) moved to `public/screenshots/<project-id>/…`, which Git ignores, and to shared server media storage served at `/screenshots/`. The verification captures were moved byte for byte.
 - `src/content/server-media.json` lists all 93 files with size and SHA-256; `scripts/server-media.mjs update` refreshes it. `npm run content:check` now requires every `/screenshots/` image in a module to be listed there.
 - `scripts/publish-screenshots.sh` uploads new files (never overwriting or deleting), compares every listed checksum with the server and checks one file over HTTPS. `npm run screenshots:import` now writes to `public/screenshots/` and updates the manifest.
-- `scripts/publish-site.sh` gives every release a `screenshots` link to `/var/www/babuni.dev/shared/screenshots` and leaves it out of the comparison and the `--delete` sync, so nginx serves the media folder with no configuration change and no administrator step. The link was also added to the live release.
+- `scripts/publish-site.sh` gives every release a `screenshots` link to the shared media directory and excludes that directory from release comparison and deletion, so nginx serves the media folder with no configuration change and no administrator step. The link was also added to the live release.
 - The reader's thumbnails, gallery paths, `docs/VISUAL_DOCUMENTATION.md`, `docs/MODULE_AUTHORING.md`, `AGENTS.md`, `docs/DECISIONS.md` and `docs/SCREENSHOT_PUBLISHING_PLAN.md` use the new paths. The ButtonGame journal links the new addresses (snapshot `de10e9e`).
 - Verification: upload of 93 files, all checksums matching on the server; over HTTPS a screenshot and a thumbnail returned 200 `image/webp` and a missing name 404; `npm run content:check`, `npm run test:grid` and `npm run build` passed. Claude Code (Claude Opus 5.5).
 
@@ -197,7 +200,7 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ### Added — Daily publish job (2026-11-25)
 - `.github/workflows/daily-publish.yml` runs every day at 04:17 UTC (and on demand): it installs locked dependencies, runs `npm run test:grid`, then `scripts/publish-site.sh --apply`, which rebuilds `origin/main` with fresh repository activity and publishes only if the result differs from the live site (timestamp-only activity changes keep the live bundle). The Projects menu order and the "Recently updated" badges therefore follow the latest commits within a day.
-- `scripts/publish-site.sh` accepts `DEPLOY_KEY=<path>` to use an unencrypted key file instead of the SSH agent. The job writes the key from the `BABUNI_DEPLOY_SSH_KEY` repository secret to the runner's temporary folder, pins the server's ED25519 host key and removes the key afterwards. The job's key is separate from Babuni's own deployment key.
+- `scripts/publish-site.sh` supports a separate deployment identity for unattended publication instead of the interactive SSH agent. The job obtains its credential from protected GitHub storage, verifies the server's pinned ED25519 host identity and removes temporary credential material afterwards. The automated identity is separate from Babuni's own deployment identity.
 - Verification: `bash -n` and a YAML parse passed; a local dry run of the changed script (agent path) passed. The job itself has not run yet: it needs the new key on the server and as a repository secret. Claude Code (Claude Opus 5.5).
 
 ### Changed — Reader text in section cards (2026-11-25)
@@ -226,7 +229,7 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 - `stopPlayers` moved to `src/scripts/module-preview.ts` and now resets only frames marked `data-player="video"`, so a sign-up form is not swapped for a video player while the reader closes. Claude Code (Claude Opus 5.5).
 
 ### Security — Sign-up without a third-party script (2026-11-25)
-- The sign-up uses a cross-origin frame, never EmailOctopus's script embed, because the Morkahja game on the same origin keeps players' private keys in `localStorage`. No script on babuni.dev handles the visitor's address. No Content-Security-Policy exists to change; one added later must allow `frame-src https://morkahja.eo.page`. Claude Code (Claude Opus 5.5).
+- The sign-up uses an isolated cross-origin frame, never EmailOctopus's script embed, to avoid unnecessary cross-application browser security risks. No script on babuni.dev handles the visitor's address. The existing header configuration was unchanged; future Content Security Policy changes must preserve the approved frame integration. Claude Code (Claude Opus 5.5).
 
 ### Changed — Projects menu sorted by latest update; About links as cards (2026-11-25)
 - The **Projects** menu is one list, most recently updated project first, instead of the category groups. Order comes from each connected repository's newest branch-head commit (`src/generated/project-activity.json`, refreshed by `activity:sync` on every production build); projects without a connected repository follow in catalog order. Each entry shows how long ago it was updated ("today", "3 days ago"). Search filters the same ordered list. `src/lib/project-groups.ts` and `groupedProjects` are removed.
