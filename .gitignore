@@ -162,3 +162,10 @@ vite.config.ts.timestamp-*
 # Raw documentation notes, local only (AGENTS.md, "Capture now, write up later")
 docs/INBOX.md
 __pycache__/
+
+# Private security work: never commit local audit notes or raw scanner reports.
+/BabuniDev-Sicherheitsplan.md
+/docs/BabuniDev-Sicherheitsplan.md
+/docs/private-security/
+/gitleaks-report.json
+/gitleaks-report.sarif

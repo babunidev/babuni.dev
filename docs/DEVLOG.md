@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-27 — Protect the operation first
+
+For the security review, the priority for me is protecting the running projects and their data rather than removing ordinary public contact details. ChatGPT (GPT-6.2) prepared an internal audit plan and added a repository-only secret scanning check, without publishing that plan or changing the live server. The check is designed to report only pass or failure publicly, with investigation kept private. The first workflow result and the broader infrastructure review remain separate from this source change.
+
 ## 2026-12-15 — Remove the unaccepted directory backlink
 
 After BrowserGames.cc declined the backlink placement and did not publish Morkahja, I chose to remove its button from the portfolio. ChatGPT (GPT-6.2) removed the link and verification comment, leaving the BrowserMMORPG vote, Play button and newsletter intact. Source inspection only; build, browser testing and deployment remain unverified.
