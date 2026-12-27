@@ -25,7 +25,7 @@
     "production:report": "node scripts/report-production-size.mjs",
     "activity:sync": "node --experimental-strip-types scripts/sync-project-activity.mjs",
     "search:check": "node scripts/check-public-pages.mjs",
-    "postbuild": "npm run search:check",
+    "postbuild": "node scripts/check-built-secrets.mjs && npm run search:check",
     "activity:prepare": "node --experimental-strip-types scripts/sync-project-activity.mjs --offline",
     "screenshots:import": "node scripts/import-screenshots.mjs"
   },

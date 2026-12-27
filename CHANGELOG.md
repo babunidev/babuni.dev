@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Public build credential check (2026-12-27)
+- Check generated site files against configured server-side credential values after each standard build, including CI and the existing publication script. Fail without exposing a matched value or filename. Add regression tests using fictional values; no production credential was inspected directly.
+
 ### Security — Public endpoint resilience (2026-12-27)
 - Harden request validation, concurrent contact delivery and resource bounds; close statistics database connections deterministically. Add regression tests for concurrent limits and malformed requests.
 - Repository changes only; installed service versions are unchanged until an authorized service update. CI verification pending.
