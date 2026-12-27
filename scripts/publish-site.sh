@@ -15,6 +15,13 @@ ssh_cmd="ssh -i $key -o IdentitiesOnly=yes -o BatchMode=yes"
 cd "$(dirname "$0")/.."
 repo="$PWD"
 git fetch -q origin main
+target="$(git rev-parse --verify origin/main^{commit})"
+# Scheduled publication must build exactly the revision its checks tested.
+# If main advanced during CI, abort before connecting or creating a release.
+if [ -n "${PUBLISH_EXPECTED_COMMIT:-}" ] && [ "$target" != "$PUBLISH_EXPECTED_COMMIT" ]; then
+  echo "PUBLISH_REVISION_CHANGED: main advanced since verification; run the checks again." >&2
+  exit 6
+fi
 work="$(mktemp -d /tmp/babuni-site-XXXXXX)"
 agent_started=0
 cleanup() {
@@ -28,10 +35,10 @@ if [ -z "${DEPLOY_KEY:-}" ] && ! ssh-add -l 2>/dev/null | grep -q "babuni.dev de
   eval "$(ssh-agent -s)" >/dev/null; agent_started=1; ssh-add "$key"
 fi
 
-commit="$(git rev-parse --short origin/main)"
+commit="$(git rev-parse --short "$target")"
 previous="$($ssh_cmd -n "$server" "readlink $remote/current")"
 echo "Building origin/main $commit; live release: $previous"
-git worktree add -q --detach "$work/site" origin/main
+git worktree add -q --detach "$work/site" "$target"
 (cd "$work/site" && npm ci --silent && NODE_OPTIONS=--no-network-family-autoselection npm run build >"$work/build.log" 2>&1) \
   || { echo "BUILD_FAILED" >&2; tail -n 20 "$work/build.log" >&2; exit 4; }
 echo "Build finished: $(find "$work/site/dist" -type f | wc -l) files"

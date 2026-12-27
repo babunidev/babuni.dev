@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Build and release verification (2026-12-27)
+- Pin checkout and Node setup actions to reviewed immutable revisions and disable persistent checkout credentials. Include contact-service tests and publishing-script syntax verification in CI.
+- Require the reusable secret scan before scheduled publication; restrict the existing publishing job to main. Build a fixed commit and reject an automatically published revision that differs from the checked revision. Manual publishing remains supported; no deployment run initiated.
+
 ### Security — Repository secret scanning (2026-12-27)
 - Add a dedicated, read-only GitHub Actions check for potential secrets in the fetched Git history and working tree, using a checksum-verified scanner release. Public logs report only success or failure; no findings or scan artifacts are published.
 - Ignore local security work documents and scanner reports. This does not remove any previously tracked content or rotate credentials. Initial CI verification pending; no deployment performed.

@@ -16,17 +16,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  secret-scan:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/secret-scan.yml
   publish:
+    if: github.ref == 'refs/heads/main'
+    needs: secret-scan
     name: Test, build and publish origin/main
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Set up Node.js
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: '24'
           cache: npm
@@ -46,6 +52,7 @@ jobs:
       - name: Build and publish if anything changed
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUBLISH_EXPECTED_COMMIT: ${{ github.sha }}
           DEPLOY_KEY: ${{ runner.temp }}/deploy_key
           # Babuni approved visitor statistics on 2026-12-14. Keep this in step
           # with Babuni Admin's build setting, or the daily rebuild turns counting off.

@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2026-12-27 — Verify the release revision
+
+Keeping the running projects safe also means separating verification from accidental publication. ChatGPT (GPT-6.2) pinned the CI actions, extended the existing checks and added a secret-scan prerequisite and a tested-revision check to the existing automatic publishing workflow. The manual release process remains available. These are repository changes; the publication schedule was left intact and no deployment was requested or executed.
+
 ## 2026-12-27 — Protect the operation first
 
 For the security review, the priority for me is protecting the running projects and their data rather than removing ordinary public contact details. ChatGPT (GPT-6.2) prepared an internal audit plan and added a repository-only secret scanning check, without publishing that plan or changing the live server. The check is designed to report only pass or failure publicly, with investigation kept private. The first workflow result and the broader infrastructure review remain separate from this source change.
