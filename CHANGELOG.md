@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Private operating notes stay private (2027-01-01)
+- Ignore `docs/private/` in Git and refuse it, at any depth, in the document import, the snapshot validation, image pairing and public asset generation, whatever folders or paths a project selects. Add regression tests with fictional content.
+- Add an agent rule: public documents describe operation in general terms, and host-specific details move to the ignored `docs/private/OPERATIONS.md` before a passage is reworded.
+
 ### Fixed — Smoother grid dragging (2027-01-01)
 - A drag now crosses its 9-pixel threshold once. Before, every pointer move after the threshold repeated a hit test (`elementFromPoint`) and the drag setup; the bloom-card part came in 2026-11-14.
 - `updateField` uses the viewport size kept by the ResizeObserver instead of reading the live rectangle, which forced a layout on every drag frame.

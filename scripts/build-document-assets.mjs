@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync,mkdirSync,rmSync,renameSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {REPOSITORY_DOCUMENTS,repositoryDocuments,documentLocations,documentSelected,findDocument,standardDocumentPath,documentPreview,characterStoryDocumentPath,CHARACTER_STORY_REPOSITORY,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl} from '../src/lib/repository-content.ts';
+import {REPOSITORY_DOCUMENTS,repositoryDocuments,documentLocations,documentSelected,findDocument,standardDocumentPath,privateDocumentPath,documentPreview,characterStoryDocumentPath,CHARACTER_STORY_REPOSITORY,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl} from '../src/lib/repository-content.ts';
 import {existsSync} from 'node:fs';
 import {readPublicationDocument} from './read-publication-document.mjs';
 import {presentDocument} from '../src/lib/document-presentation.ts';
@@ -14,7 +14,7 @@ const root=fileURLToPath(new URL('..',import.meta.url));
 const LOCAL='babunidev/babuni.dev';
 /** Deterministic, allowlisted URL names; no path from repository Markdown is used. */
 export function documentAssetName(repository,path,folders=[]){
-  if(!/^babunidev\/[\w.-]+$/.test(repository) || !(standardDocumentPath(repository,path)||repository===CHARACTER_STORY_REPOSITORY&&characterStoryDocumentPath(path)||folderDocumentPath(path,folders)))
+  if(!/^babunidev\/[\w.-]+$/.test(repository) || privateDocumentPath(path) || !(standardDocumentPath(repository,path)||repository===CHARACTER_STORY_REPOSITORY&&characterStoryDocumentPath(path)||folderDocumentPath(path,folders)))
     throw new Error('Invalid public document asset mapping');
   return repository.replace('/','--')+'/'+path.replaceAll('/','--');
 }

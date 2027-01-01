@@ -40,6 +40,11 @@ export function repositoryDocuments(repository:string):readonly RepositoryDocume
 export function documentLocations(doc:RepositoryDocument):string[]{
   return doc.legacyPath?[doc.path,doc.legacyPath]:[doc.path];
 }
+/** `docs/private/` holds git-ignored operating notes (AGENTS.md). It is never publishable, at any
+ * depth and in any spelling, whatever folders or paths a connection selects. */
+export function privateDocumentPath(path:string):boolean{
+  return /(?:^|[\\/])docs[\\/]+private(?:[\\/]|$)/i.test(path);
+}
 /** True for a current or legacy location of one of the repository's standard documents. */
 export function standardDocumentPath(repository:string,path:string):boolean{
   return repositoryDocuments(repository).some(doc=>documentLocations(doc).includes(path));
@@ -60,6 +65,7 @@ export const CHARACTER_STORY_FOLDERS=['assets','character','docs','family','jour
  * imported through the docs folder; their root names stay allowed as legacy locations. */
 export const CHARACTER_STORY_ROOT_FILES=['AGENTS.md','CANON.md','TIMELINE.md','WRITING-GUIDE.md'] as const;
 export function characterStoryDocumentPath(path:string):boolean {
+  if(privateDocumentPath(path))return false;
   return (CHARACTER_STORY_ROOT_FILES as readonly string[]).includes(path)
     ||/^(?:assets|character|docs|family|journal|lore|places|relationships|stories)\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.md$/.test(path);
 }
@@ -84,6 +90,7 @@ export function connectionFolders(connection:{repository?:string;folders?:readon
 }
 /** A Markdown file inside one of the given folders (any depth, conservative names). */
 export function folderDocumentPath(path:string,folders:readonly string[]):boolean {
+  if(privateDocumentPath(path))return false;
   const top=path.split('/')[0];
   return folders.includes(top)&&/^[A-Za-z0-9_-]+\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-]+\.md$/.test(path);
 }
@@ -92,7 +99,7 @@ export function pairedImages(markdownPaths:readonly string[],imagePaths:readonly
   const byStem=new Map<string,string>();
   const rank=(path:string)=>FOLDER_IMAGE_EXTENSIONS.indexOf(path.slice(path.lastIndexOf('.')+1).toLowerCase() as typeof FOLDER_IMAGE_EXTENSIONS[number]);
   for(const image of imagePaths){
-    if(rank(image)<0||!/^(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.[A-Za-z]+$/.test(image))continue;
+    if(rank(image)<0||privateDocumentPath(image)||!/^(?:[A-Za-z0-9_-]+\/)+[A-Za-z0-9_-]+\.[A-Za-z]+$/.test(image))continue;
     const stem=image.slice(0,image.lastIndexOf('.'));
     const current=byStem.get(stem);
     if(current===undefined||rank(image)<rank(current))byStem.set(stem,image);

@@ -163,6 +163,9 @@ vite.config.ts.timestamp-*
 docs/INBOX.md
 __pycache__/
 
+# Private operating notes (docs/private/OPERATIONS.md): host-specific details, never published (AGENTS.md)
+/docs/private/
+
 # Private security work: never commit local audit notes or raw scanner reports.
 /BabuniDev-Sicherheitsplan.md
 /docs/BabuniDev-Sicherheitsplan.md

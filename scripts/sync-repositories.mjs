@@ -3,7 +3,7 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
-import {repositoryDocuments,documentLocations,documentSelected,standardDocumentPath,CHARACTER_STORY_REPOSITORY,characterStoryDocumentPath,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl,FOLDER_NAME,FOLDER_IMAGE_EXTENSIONS} from '../src/lib/repository-content.ts';
+import {repositoryDocuments,documentLocations,documentSelected,standardDocumentPath,privateDocumentPath,CHARACTER_STORY_REPOSITORY,characterStoryDocumentPath,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl,FOLDER_NAME,FOLDER_IMAGE_EXTENSIONS} from '../src/lib/repository-content.ts';
 const run=promisify(execFile);
 const root=fileURLToPath(new URL('..',import.meta.url));
 export function validateConnections(connections,projectIds){
@@ -32,6 +32,7 @@ export function validateConnections(connections,projectIds){
 }
 // A document hidden from the UI must not remain in publicly served assets.
 export function publicationPathAllowed(connection,path){
+  if(typeof path!=='string'||privateDocumentPath(path))return false;
   const repository=connection.repository;
   const standard=repositoryDocuments(repository).find(doc=>documentLocations(doc).includes(path));
   if(standard)return documentSelected(connection,standard);

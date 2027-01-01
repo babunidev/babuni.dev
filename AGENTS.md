@@ -58,6 +58,7 @@ Preserve every public development journal entry, roadmap item and architecture a
 - Use only the access needed for the requested task. Never copy secret values into prompts, commits, public issues, logs, screenshots or documents. Keep audit evidence and the internal security plan outside tracked public content.
 - Production changes, credential rotation, destructive data operations, access changes and deployment require explicit authorization for that operation. Repository changes alone are not authorization to deploy.
 - Review imported documents and generated public output before publication. A public repository or allowlisted path is not by itself proof that every paragraph is suitable for the portfolio. Preserve creative and technical transparency without exposing operationally sensitive findings.
+- Public documents describe operation in general terms. Host-specific logins, paths, commands and run procedures belong in the git-ignored `docs/private/OPERATIONS.md`. Before rewording a public passage, move its details there first, so that nothing is lost. Never force-add that folder; the document import and the asset build refuse everything under `docs/private/`.
 - When a security check fails, investigate privately. Do not bypass the check, add broad exclusions or expose findings in public CI output merely to obtain a passing build.
 - Record security improvements at an appropriate level of detail; do not publish actionable evidence of unresolved vulnerabilities.
 

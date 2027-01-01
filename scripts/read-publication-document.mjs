@@ -1,11 +1,14 @@
 import {lstatSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {privateDocumentPath} from '../src/lib/repository-content.ts';
 
 // Source paths come from the explicit publication allowlist. Refuse linked
 // files/directories and special files rather than reading unrelated local data.
 export function readPublicationDocument(folder,path){
   const parts=path.split('/');
   if(!parts.length||parts.some(part=>!part||part==='.'||part==='..'||part.includes('\\')))throw new Error('Invalid publication document path');
+  // docs/private/ holds git-ignored operating notes; it is never a publication source.
+  if(privateDocumentPath(path))throw new Error('Private documents are never a publication source');
   let file=folder;
   for(let i=0;i<parts.length;i++){
     file=join(file,parts[i]);
