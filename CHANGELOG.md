@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — Oversized portal images at the 512 × 512 standard (2027-01-01)
+- ClearViewForever (1000 × 1000), Eldgrim and Tidningsrundan (900 × 900) resized to 512 × 512 with Lanczos and WebP quality 85, like the other portal images. Together about 314 KB → 163 KB, and less image memory on phones. WebP check and 273 grid tests pass.
+
 ### Changed — General descriptions of private operation (2027-01-01)
 - At Babuni's request, rewrite passages that describe their own server setup as general descriptions. Dates, decisions, results and attribution are unchanged; the original details are kept in the git-ignored `docs/private/OPERATIONS.md`. Claude Code (Claude Opus 5.6).
 
