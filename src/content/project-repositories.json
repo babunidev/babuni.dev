@@ -26,9 +26,9 @@
   },
   "azeroth-moments": {
     "status": "connected",
-    "repository": "babunidev/azeroth-moments",
+    "repository": "babunidev/Babuni.publisher",
     "branch": "main",
-    "note": "Azeroth Moments implementation and documentation repository, made public by Babuni on 2026-11-10. It replaces the separate AzerothMoments documentation shell."
+    "note": "Babuni.publisher implementation and documentation repository, named azeroth-moments until 2027-01-01. The project ID stays azeroth-moments."
   },
   "anskar-grotzschnapf": {
     "status": "connected",

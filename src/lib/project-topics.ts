@@ -109,12 +109,12 @@ export const projectKeywordPools:Readonly<Record<string,readonly string[]>>=Obje
     "Media automation",
     "Screenshots",
     "Automatic sharing",
-    "World of Warcraft",
+    "Development diary",
     "Gaming moments",
-    "Visual memories",
-    "Game captures",
+    "Instagram",
+    "Discord",
     "Media workflow",
-    "Azeroth"
+    "Azeroth Moments"
   ],
   "anskar-grotzschnapf": [
     "Generative art",

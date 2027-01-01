@@ -65,8 +65,8 @@ export const demoProjects:readonly DemoProject[]=[
   {
     "id": "azeroth-moments",
     "portalArtwork": "/portal-content/AzerothMoments.webp",
-    "name": "Azeroth Moments",
-    "shortSummary": "Automated screenshot/video posting from a local folder to social channels.",
+    "name": "Babuni.publisher",
+    "shortSummary": "Shares images and videos from my projects on Discord and Instagram, with one folder per project.",
     "evidence": "repo",
     "tint": "#db7859"
   },
@@ -201,7 +201,7 @@ export const demoProjects:readonly DemoProject[]=[
   {
     "id": "babuni-gaming",
     "name": "Babuni Gaming",
-    "shortSummary": "Gaming, streaming and sharing experiences across games, currently focused on World of Warcraft, with connections to add-on work and Azeroth Moments.",
+    "shortSummary": "Gaming, streaming and sharing experiences across games, currently focused on World of Warcraft, with connections to add-on work and Babuni.publisher.",
     "evidence": "human-confirmed",
     "tint": "#edaa35",
     "portalArtwork": "/portal-content/BabuniGaming.webp"

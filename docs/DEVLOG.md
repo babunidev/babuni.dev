@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2027-01-01 — Azeroth Moments becomes Babuni.publisher
+
+Sharing game captures was the start; now I want to show my development work the same way, with one folder per project. The project is therefore called Babuni.publisher, and Azeroth Moments is one of its folders. At my request, Claude Code (Claude Opus 5.6) updated the name, summary, topics and repository link on the website and imported the current documents. It kept the project ID so that existing links still work.
+
 ## 2027-01-01 — BabuniVibez shows only real quotations
 
 I removed the self-written reflections and every AI-generated text from BabuniVibez; each day now brings one real quotation from literature or a collection of sayings, with its source. Claude Code (Claude Opus 5.5) updated the project page so it no longer speaks of 1,000 woven texts, and pinned its source to the current BabuniVibez README.
