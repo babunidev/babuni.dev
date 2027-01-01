@@ -9,6 +9,7 @@
  */
 import {readFileSync,writeFileSync} from 'node:fs';
 import {readPublicationDocument} from './read-publication-document.mjs';
+import {assertPublicSnapshots} from './check-public-text.mjs';
 import {dirname,join,normalize,posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {REPOSITORY_DOCUMENTS,documentLocations,documentPreview} from '../src/lib/repository-content.ts';
@@ -55,6 +56,7 @@ if(process.argv[1]&&normalize(process.argv[1])===fileURLToPath(import.meta.url))
   const catalogPath=join(root,'src/content/project-modules.json');
   const catalog=JSON.parse(readFileSync(catalogPath,'utf8'));
   const modules=importPrivateDocs(projectId,folder);
+  assertPublicSnapshots({[projectId]:{repository:projectId,documents:modules.map(({id,body})=>({path:id,body}))}});
   // Non-text modules the site added by hand (galleries, links) stay after the documents.
   const kept=(catalog[projectId]??[]).filter(m=>m.type!=='text');
   catalog[projectId]=[...modules,...kept];

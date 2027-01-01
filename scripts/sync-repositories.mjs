@@ -3,6 +3,7 @@ import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
+import {assertPublicSnapshots} from './check-public-text.mjs';
 import {repositoryDocuments,documentLocations,documentSelected,standardDocumentPath,privateDocumentPath,CHARACTER_STORY_REPOSITORY,characterStoryDocumentPath,connectionFolders,folderDocumentPath,pairedImages,repositoryImageUrl,FOLDER_NAME,FOLDER_IMAGE_EXTENSIONS} from '../src/lib/repository-content.ts';
 const run=promisify(execFile);
 const root=fileURLToPath(new URL('..',import.meta.url));
@@ -175,6 +176,7 @@ async function main(){
   const snapshots=await syncSnapshots(connections,{
     onProgress:s=>console.log(`${s.repository}: ${s.documents.length} documents at ${s.commit.slice(0,8)}`)
   });
+  assertPublicSnapshots(snapshots);
   const target=resolve(root,'src/content/repository-documents.json'),temporary=target+'.tmp';
   const previous=JSON.parse(readFileSync(target,'utf8'));
   for(const snapshot of Object.values(snapshots))await storeRepositoryImages(snapshot,previous[snapshot.repository]);

@@ -12,7 +12,7 @@
     "test:grid": "node --experimental-strip-types --test tests/*.test.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "content:check": "node scripts/check-webp.mjs && node --experimental-strip-types scripts/content-tools.mjs",
+    "content:check": "node scripts/check-webp.mjs && node scripts/check-public-text.mjs src/content && node --experimental-strip-types scripts/content-tools.mjs",
     "content:template": "node --experimental-strip-types scripts/content-tools.mjs template",
     "prebuild": "npm run activity:sync -- --require-fresh && npm run content:check && npm run content:prepare",
     "content:sync": "node --experimental-strip-types scripts/sync-repositories.mjs",
@@ -25,7 +25,7 @@
     "production:report": "node scripts/report-production-size.mjs",
     "activity:sync": "node --experimental-strip-types scripts/sync-project-activity.mjs",
     "search:check": "node scripts/check-public-pages.mjs",
-    "postbuild": "node scripts/check-built-secrets.mjs && npm run search:check",
+    "postbuild": "node scripts/check-built-secrets.mjs && node scripts/check-public-text.mjs dist && npm run search:check",
     "activity:prepare": "node --experimental-strip-types scripts/sync-project-activity.mjs --offline",
     "screenshots:import": "node scripts/import-screenshots.mjs"
   },

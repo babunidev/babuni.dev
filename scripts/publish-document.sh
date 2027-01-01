@@ -31,6 +31,7 @@ git show "origin/main:$path" > "$work/source.md"
 node --experimental-strip-types scripts/publish-document.mjs \
   --site "$work/site" --out "$work/out" --repo "$repo" --path "$path" --from "$work/source.md" >/dev/null
 node scripts/check-built-secrets.mjs "$work/out"
+node scripts/check-public-text.mjs "$work/out"
 
 changed=0
 echo "--- files this document feeds ---"

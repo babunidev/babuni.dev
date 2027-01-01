@@ -3,6 +3,7 @@ import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {fetchSnapshot,validateSnapshots,storeRepositoryImages} from './sync-repositories.mjs';
+import {assertPublicSnapshots} from './check-public-text.mjs';
 
 const root=fileURLToPath(new URL('..',import.meta.url));
 const LOCAL='babunidev/babuni.dev';
@@ -92,6 +93,7 @@ async function main(){
   const merged=mergeSnapshots(snapshots,updates,connected);
   const errors=validateSnapshots(connections,merged);
   if(errors.length)throw new Error(errors.join('\n'));
+  assertPublicSnapshots(updates);
   for(const [repository,snapshot] of Object.entries(updates))await storeRepositoryImages(snapshot,snapshots[repository]);
   const temporary=file+'.tmp';
   writeFileSync(temporary,JSON.stringify(merged,null,2)+'\n');renameSync(temporary,file);

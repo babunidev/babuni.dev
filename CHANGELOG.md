@@ -6,6 +6,10 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Credential check for imported and generated text (2027-01-01)
+- Stop an import, the content check, the build and a single-document publication when public text looks like it contains a private key, a known token format, a password assignment or an address with a password. Public logs state only that the check failed; an optional local mode names the file and the kind of match, never the text.
+- Add tests with invented values assembled at run time. All current snapshots and the full build output pass.
+
 ### Security — Dependency maintenance (2027-01-01)
 - Update Astro to 7.4.7, Vite to 8.3.7 and semver to 7.8.6 with only the transitive changes these need. Same prepared content, byte-identical build output before and after.
 - Add a weekly, grouped Dependabot configuration for npm and GitHub Actions. It only opens pull requests; merging and publishing stay manual decisions.
