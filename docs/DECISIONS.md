@@ -10,6 +10,18 @@ This register records **why decisions were made**, what alternatives were consid
 
 Give the decision a date or stable identifier, status, human direction, alternatives (mark AI-originated suggestions), rationale, and relevant evidence. Keep entries focused on choices rather than reproducing test logs or entire conversations. When a choice changes, identify the successor and mark the old decision **Superseded**; never silently erase its original rationale.
 
+## D-2027-01-01 — General public descriptions, private operating details
+**Status:** Accepted creative direction; the technical choices are AI proposals, implemented in the repository, not yet confirmed by Babuni.
+**Creative direction (Babuni, 2027-01-01):** Lose no historical records, and publish nothing that could endanger my operations in future. Where a public text depends on my own setup, rewrite it as a general description and keep the original details in a git-ignored file in the project folder.
+**AI proposal (Claude Code, Claude Opus 5.6):**
+- **Private notes:** `docs/private/OPERATIONS.md` per project. The import and the asset build refuse `docs/private/` at any depth, even if a repository tracks it by mistake.
+- **Credential check:** match only high-confidence formats, so that ordinary technical writing passes. A failure never shows the matched text, and public logs do not name the file.
+- **Dependency audit:** CI blocks on critical advisories only. The packages run at build time on reviewed input, and a lower threshold would also fail on transitive advisories without a compatible fix. Dependabot proposes the rest weekly; it never merges or publishes.
+- **Browser headers:** start HSTS at one day for this host only, and observe the content policy in report-only mode without a report address, so that no visitor data is collected. Set them on the portfolio's pages only, because other applications share the host.
+**Alternatives:** Removing the affected documents (loses history); a general entropy-based scan (too many false alarms in technical journals); enforcing the content policy at once (could break embeds unnoticed).
+**Open:** installing the headers, which needs separate authorization; afterwards, a longer HSTS period and an enforced content policy.
+**Evidence:** `AGENTS.md`, `scripts/check-public-text.mjs`, `tests/public-text-check.test.mjs`, `tests/private-operations.test.mjs`, `.github/dependabot.yml`, `.github/workflows/ci.yml`, `deploy/nginx-babuni.dev.conf`.
+
 ## D-2026-12-14 — Contact form delivery and switching statistics on
 
 **Status:** Accepted by Babuni. Choices marked *AI choice* were made by Claude Code (Claude Opus 5.5) and can be revised.

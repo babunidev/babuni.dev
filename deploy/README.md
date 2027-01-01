@@ -36,6 +36,18 @@ Rollback: return `current` to the previous release, validate Nginx and reload on
 Publishing scope: the checked-in catalog contains **42 project identities** (2026-11-01); the creative approved publication of the then-current collection on 2026-10-29. Later additions or changed external source material still require their own source and publication checks. A future visibility control must remove content from routes, sitemap, module JSON and generated documents as well as the grid; robots.txt is not access control. New repositories/private material are not implicitly imported.
 
 
+## Browser security headers — prepared 2027-01-01, not installed
+
+Claude Code (Claude Opus 5.6) added the headers to `nginx-babuni.dev.conf`. Installing them is an authorized server change:
+
+1. Compare the template with the active site configuration. Add only the header lines to the existing page and 404 locations; keep the TLS lines, the redirects, the service includes and every location of another application.
+2. Confirm that other applications on this host have their own locations and work entirely over HTTPS. HSTS applies to the whole hostname, whichever page sends it.
+3. Run `nginx -t`, reload, and check the headers on a page, a missing page and another application's page.
+4. Open the grid, a video, the sign-up card and the contact form, and read the browser console for policy reports.
+5. After a quiet observation period, decide separately on a longer HSTS period and on enforcing the content policy.
+
+To undo, remove the added lines and reload. For HSTS, send `max-age=0` for a while first, so that browsers forget the rule.
+
 ## Access and update workflow — historical audit 2026-10-30
 
 The following predeployment assessment predates the 31 October VPS installation. Its claims that deployment, SSH access, DNS and TLS were still pending are preserved as history and are **superseded** by later dated sections.

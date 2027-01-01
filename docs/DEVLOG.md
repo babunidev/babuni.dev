@@ -6,6 +6,14 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2027-01-01 — Keep the history, guard the operation
+
+No historical record should be lost, and nothing should be published that could endanger my operations later. Both wishes guided this round of the security review, which I asked Claude Code to finish and to divide among subagents.
+
+Claude Code (Claude Opus 5.6) did the repository work. Details about how I run things on my own system now have a place in a local folder that Git ignores and the document import refuses, so public texts can describe operation in general terms without losing the original. Imported documents and the finished build are checked for credential-shaped text before anything is stored or published. Dependencies were updated to compatible releases; the build came out byte for byte the same. Weekly update proposals from Dependabot wait for a human decision.
+
+The assistant also prepared browser security headers in the nginx template and tried them on a local copy in headless Chrome: grid, readers, YouTube videos, the sign-up frame and the contact form all loaded without a policy violation. The contact service itself was not running there, so the form showed its normal error message. None of this is installed on the server yet, and my own devices have not tested it.
+
 ## 2027-01-01 — Azeroth Moments becomes Babuni.publisher
 
 Sharing game captures was the start; now I want to show my development work the same way, with one folder per project. The project is therefore called Babuni.publisher, and Azeroth Moments is one of its folders. At my request, Claude Code (Claude Opus 5.6) updated the name, summary, topics and repository link on the website and imported the current documents. It kept the project ID so that existing links still work.

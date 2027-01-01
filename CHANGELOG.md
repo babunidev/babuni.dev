@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Browser security headers prepared (2027-01-01)
+- Extend the nginx template's page locations with a one-day HSTS policy for this host, a same-origin framing rule, a Permissions-Policy and a report-only Content Security Policy. Other applications on the host do not inherit them. Syntax checked with nginx 1.28 and the built site exercised in headless Chrome. Template only; the server configuration is unchanged.
+
 ### Security — Credential check for imported and generated text (2027-01-01)
 - Stop an import, the content check, the build and a single-document publication when public text looks like it contains a private key, a known token format, a password assignment or an address with a password. Public logs state only that the check failed; an optional local mode names the file and the kind of match, never the text.
 - Add tests with invented values assembled at run time. All current snapshots and the full build output pass.

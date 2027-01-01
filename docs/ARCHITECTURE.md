@@ -73,6 +73,10 @@ Make transitions interruptible and recoverable. Persist optional viewing prefere
 
 Never commit private keys, environment secrets, tokens or VPS credentials. Keep deployment credentials in protected CI secrets and use least-privilege actions. No production publishing by an AI agent without a specifically authorized workflow.
 
+**Publication checks (2027-01-01).** `scripts/check-public-text.mjs` looks for credential formats, password assignments and addresses with passwords. It runs before imported documents are stored, in `content:check` on `src/content`, after the build on `dist`, and on the output of a single-document publication. `scripts/check-built-secrets.mjs` remains the separate comparison with configured values. `privateDocumentPath` in `src/lib/repository-content.ts` excludes `docs/private/` from every import and asset mapping.
+
+**Response headers (2027-01-01, prepared).** The page locations in `deploy/nginx-babuni.dev.conf` carry the browser policies. An nginx location with its own `add_header` inherits none from the server block, so the page and 404 locations repeat the complete list, while locations of other applications on the host stay unaffected. Inline scripts differ from page to page, so the content policy allows inline code and restricts origins. A new embed provider must be added to `frame-src`.
+
 ## Current known baseline
 
 GitHub `main` now contains the Astro starter (`package.json`, `src/pages/index.astro` and related files) and project documentation, integrated in merge commit `5902121`. Babuni.dev reported Node.js 24.18.0, npm 11.16.0 and the Astro 7.4.2 local dev server working. The starter displays an Astro heading; no grid implementation exists. An independent source-snapshot build against `ea90117` passed on 2026-10-26 using Node.js 24.22.1 and npm 11.9.0. Dependencies were installed with lifecycle scripts disabled. Browser behavior and dedicated type checking were not verified; see [foundation review](REVIEW-2026-10-26.md).

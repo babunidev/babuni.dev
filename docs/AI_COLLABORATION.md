@@ -13,7 +13,7 @@ Two rules hold this record together. Work is credited to whoever did it: the sto
 | **Babuni** | Creative: ideas, direction, decisions, corrections, playtesting and device checks | — |
 | **ChatGPT** | Chat assistant: ideas, research, code and text drafts in conversation | Not recorded |
 | **Codex** | Coding agent in the repository: research, code, documentation and tests | GPT-6 |
-| **Claude Code** | Coding agent in the repository: research, code, documentation and tests | Claude Opus 5.5 |
+| **Claude Code** | Coding agent in the repository: research, code, documentation and tests | Claude Opus 5.5, Claude Opus 5.6 |
 | **Earlier AI help** | Work that older entries describe only as “AI” | Tool and model not recorded |
 
 The journal and the changelog name the tool for each piece of AI work. A model that was not recorded stays unrecorded rather than guessed.

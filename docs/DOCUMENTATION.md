@@ -42,6 +42,7 @@ A small change may need only two or three sentences. Group related micro-steps. 
 | `docs/DESIGN.md` | What are the visual and interaction choices? |
 | `docs/CONTENT.md` | How is the material organized and published? |
 | `docs/AI_COLLABORATION.md` | How do I work with AI here, and who did what? |
+| `docs/private/OPERATIONS.md` (local only) | How is this project run on my own systems: host-specific logins, paths, commands and procedures? |
 | `docs/INBOX.md` (local only) | Which raw notes are still waiting to be written into the documents above? |
 | `AGENTS.md` | What must contributors and AI agents obey in this repository? |
 
