@@ -605,10 +605,12 @@ if (viewport && world && status) {
       const isVisible=x<rect.width&&x+tileSize>0&&y<rect.height&&y+tileSize>0;
       if(isVisible)visible.push(source);
       // Accessible only while the actual tile is inside the viewport.
-      slot.element.setAttribute('aria-hidden',String(!isVisible));
+      // Write only real changes: same-value writes still invalidate style.
+      const hidden=String(!isVisible);
+      if(slot.element.getAttribute('aria-hidden')!==hidden)slot.element.setAttribute('aria-hidden',hidden);
       const select=slot.element.querySelector<HTMLButtonElement>('.tile-select');
       if(select){
-        select.tabIndex=-1;
+        if(select.tabIndex!==-1)select.tabIndex=-1;
         if(!isVisible&&document.activeElement===select)select.blur();
       }
       if(!isVisible&&activeTopic===slot.element)hideTopic();
@@ -621,7 +623,9 @@ if (viewport && world && status) {
   }
   /** Move the whole layer for every drag event; repurpose only exiting pool slots. */
   function updateField(forceSync=false):void {
-    const rect=surface.getBoundingClientRect();
+    // The ResizeObserver keeps viewportWidth/Height current (rebuildPool).
+    // Reading the live rect here would force a layout on every drag frame.
+    const rect={width:viewportWidth,height:viewportHeight};
     if(!rect.width||!rect.height||!columns||!rows) return;
     const frame=gridWindow({width:rect.width,height:rect.height,tileSize,panX,panY,bufferCells,columnBufferCells});
     const dx=frame.firstColumn-firstColumn, dy=frame.firstRow-firstRow;
@@ -1298,7 +1302,9 @@ if (viewport && world && status) {
   });
   surface.addEventListener('pointermove',event=>{
     if(event.pointerId!==activePointer)return;
-    if(Math.hypot(event.clientX-pointerDownX,event.clientY-pointerDownY)>9){
+    // Cross the drag threshold once; repeating this per move forced a hit test
+    // (elementFromPoint) and layout on every pointer event of a drag.
+    if(!pointerDragged&&Math.hypot(event.clientX-pointerDownX,event.clientY-pointerDownY)>9){
       pointerDragged=true;surface.classList.add('is-dragging');
       if(bigBloomOpen||bigTransitioning){
         if(centering){centering=null;centerCompletion=null;if(centerFrame!==null)cancelAnimationFrame(centerFrame);centerFrame=null;}

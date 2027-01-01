@@ -6,6 +6,12 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Fixed — Smoother grid dragging (2027-01-01)
+- A drag now crosses its 9-pixel threshold once. Before, every pointer move after the threshold repeated a hit test (`elementFromPoint`) and the drag setup; the bloom-card part came in 2026-11-14.
+- `updateField` uses the viewport size kept by the ResizeObserver instead of reading the live rectangle, which forced a layout on every drag frame.
+- `syncProjects` writes `aria-hidden` and `tabIndex` only when they change.
+- Checks: 263 grid tests pass; a headless-Chrome drag and a tap behave as before. In a phone-like headless run, time spent in hit testing fell from about 1.2–1.4 s to 0.1–0.25 s per drag. Frame times could not be compared reliably because the machine was under heavy load from other tests.
+
 ### Changed — Azeroth Moments is now Babuni.publisher (2027-01-01)
 - Rename the project, rewrite its summary and topics, and read its documents from `babunidev/Babuni.publisher`. The project ID `azeroth-moments` is unchanged, so existing links keep working. The Babuni Gaming text refers to the new name.
 - Import the rewritten Babuni.publisher README, so its overview explains installation and use for anyone.
