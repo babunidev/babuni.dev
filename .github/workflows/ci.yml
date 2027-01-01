@@ -11,6 +11,29 @@ permissions:
   contents: read
 
 jobs:
+  dependency-audit:
+    name: Locked dependencies against known advisories
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      # Only critical advisories block. The site is static, so these packages run
+      # at build time on reviewed input, and a lower threshold would stay red for
+      # transitive advisories that have no compatible fix yet. Dependabot reports
+      # the lower levels. Details stay out of the public log: run `npm audit` locally.
+      - name: Fail on critical advisories
+        run: |
+          if ! npm audit --package-lock-only --audit-level=critical >/dev/null 2>&1; then
+            echo "::error::Critical advisory in the locked dependencies, or the registry was unreachable. Run npm audit locally."
+            exit 1
+          fi
   verify:
     name: Content, tests and production build
     runs-on: ubuntu-latest

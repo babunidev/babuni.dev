@@ -6,6 +6,11 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Security — Dependency maintenance (2027-01-01)
+- Update Astro to 7.4.7, Vite to 8.3.7 and semver to 7.8.6 with only the transitive changes these need. Same prepared content, byte-identical build output before and after.
+- Add a weekly, grouped Dependabot configuration for npm and GitHub Actions. It only opens pull requests; merging and publishing stay manual decisions.
+- Add a CI job that fails on a critical advisory in the locked dependencies.
+
 ### Security — Private operating notes stay private (2027-01-01)
 - Ignore `docs/private/` in Git and refuse it, at any depth, in the document import, the snapshot validation, image pairing and public asset generation, whatever folders or paths a project selects. Add regression tests with fictional content.
 - Add an agent rule: public documents describe operation in general terms, and host-specific details move to the ignored `docs/private/OPERATIONS.md` before a passage is reworded.
