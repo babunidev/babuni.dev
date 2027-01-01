@@ -6,6 +6,9 @@ Entries use concise, neutral technical language, grouped by **Added**, **Changed
 
 ## [Unreleased]
 
+### Changed — BabuniVibez page: only real quotations (2027-01-01)
+- `babunivibez` overview module and preview describe the quotation-only library (D017): one real quotation a day with its source, growing toward 1,000, AI translations marked. Overview source pinned to BabuniVibez commit 436bede. Content check, grid tests and build run before publication.
+
 ### Security — Public availability monitoring (2026-12-27)
 - Add read-only scheduled HTTPS checks for homepage availability, release marker format and certificate expiry, with generic failure reporting and offline unit tests. No credentials, administrative endpoint or production mutation is used.
 

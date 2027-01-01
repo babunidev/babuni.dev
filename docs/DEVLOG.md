@@ -6,6 +6,10 @@ The newest dated entries come first. Within each day, entries follow the reverse
 
 For specific decisions, implementation changes and technical measurements, see [Decisions](DECISIONS.md), [Changelog](../CHANGELOG.md), [Architecture](ARCHITECTURE.md) and [Visual documentation](VISUAL_DOCUMENTATION.md).
 
+## 2027-01-01 — BabuniVibez shows only real quotations
+
+I removed the self-written reflections and every AI-generated text from BabuniVibez; each day now brings one real quotation from literature or a collection of sayings, with its source. Claude Code (Claude Opus 5.5) updated the project page so it no longer speaks of 1,000 woven texts, and pinned its source to the current BabuniVibez README.
+
 ## 2026-12-27 — Detect public availability problems
 
 As part of my request to prioritize operational security, ChatGPT (GPT-6.2) added a lightweight public availability check to GitHub Actions. It checks the publicly served homepage, release marker and TLS certificate four times a day without any privileged access or production changes. Offline tests cover failures; a successful scheduled run remains to be verified separately.
